@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffcf22">
+  <title>เข้าสู่ระบบ | ระบบสืบค้นเอกสารรับรองหลักสูตร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body class="login-page" data-page="login">
+  <main class="login-shell">
+    <section class="login-intro">
+      <div class="login-brand">
+        <div class="brand-seal">MSU</div>
+        <div>
+          <div class="brand-name">มหาวิทยาลัยมหาสารคาม</div>
+          <div class="brand-subtitle">MAHASARAKHAM UNIVERSITY</div>
+        </div>
+      </div>
+      <div class="login-intro-copy">
+        
+        <h1>ระบบสืบค้น<br><span>เอกสารรับรองหลักสูตร</span></h1>
+        <p>ค้นหา ตรวจสอบ และจัดการเอกสารรับรองหลักสูตร ก.พ. และ ก.ค.ศ.</p>
+      </div>
+      <div class="login-graphic" aria-hidden="true">
+        <div class="graphic-sheet sheet-back"></div>
+        <div class="graphic-sheet sheet-front">
+          <div class="sheet-mark"></div><div class="sheet-line long"></div><div class="sheet-line"></div><div class="sheet-line medium"></div>
+          <div class="sheet-stamp">MSU</div>
+        </div>
+        <div class="graphic-circle"></div>
+      </div>
+      <div class="login-intro-footer">กองทะเบียนและประมวลผล · มหาวิทยาลัยมหาสารคาม</div>
+    </section>
+
+    <section class="login-main">
+      <form id="loginForm" class="login-card" autocomplete="on">
+        <div class="login-card-heading">
+          <div class="login-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.2 7 10 4.1-1.8 7-5.3 7-10V6l-7-3Z"/><path d="M9 12h6M12 9v6"/></svg></div>
+          <div>
+            <h2>เข้าสู่ระบบ</h2>
+            <p>กรุณาเข้าสู่ระบบเพื่อใช้งานคลังข้อมูล</p>
+          </div>
+        </div>
+        <label class="form-label" for="username">ชื่อผู้ใช้</label>
+        <div class="input-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.1-5.5 7-5.5s6.5 2 7 5.5"/></svg><input id="username" name="username" type="text" placeholder="กรอกชื่อผู้ใช้" autocomplete="username" required></div>
+        <label class="form-label" for="password">รหัสผ่าน</label>
+        <div class="input-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><input id="password" name="password" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required><button type="button" class="password-toggle" id="togglePassword" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
+        <div class="login-error" id="loginError" role="alert"></div>
+        <button class="btn btn-primary btn-login" type="submit">เข้าสู่ระบบ <span aria-hidden="true">→</span></button>
+        <div class="login-divider"><span>ระบบสำหรับบุคลากร</span></div>
+        <p class="login-note">การใช้งานระบบนี้สำหรับเจ้าหน้าที่ที่ได้รับอนุญาตเท่านั้น</p>
+      </form>
+      <div class="login-copyright">© มหาวิทยาลัยมหาสารคาม · Mahasarakham University</div>
+    </section>
+  </main>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
