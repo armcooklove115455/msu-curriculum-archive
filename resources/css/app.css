@@ -1,12 +1,162 @@
 /* Bootstrap CSS */
-@import 'bootstrap/dist/css/bootstrap.min.css';
+@import "bootstrap/dist/css/bootstrap.min.css";
 
 /* Bootstrap Icons */
-@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import "bootstrap-icons/font/bootstrap-icons.css";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+:root {
+    --msu-yellow: #ffcf24;
+    --msu-yellow-deep: #e2ad00;
+    --msu-yellow-hover: #f2c01c;
+    --msu-yellow-soft: #fff6d8;
+    --msu-ink: #33332f;
+    --msu-ink-2: #494949;
+    --msu-text: #353535;
+    --msu-text-bold: #5A554D;
+    --msu-muted: #858585;
+    --msu-canvas: #f6f6f3;
+    --msu-border: #e9e8e3;
 
-@theme {
-    --font-sans: 'IBM Plex Sans Thai', Tahoma, sans-serif;
+    --msu-danger: #bd4848;
+    --msu-danger-soft: #fff0ef;
+    --msu-danger-border: #f0d5d3;
+    --msu-danger-border-hover: #e6b7b3;
+    --msu-border-hover: #d8d5ca;
+}
+
+body {
+    background: var(--msu-canvas);
+    color: var(--msu-text);
+    font-family: "IBM Plex Sans Thai", Tahoma, sans-serif;
+}
+
+/* ========================================
+   MSU Button Variants
+======================================== */
+
+/* Primary - ปุ่มหลัก */
+.btn-msu-primary {
+    --bs-btn-color: var(--msu-ink);
+    --bs-btn-bg: var(--msu-yellow);
+    --bs-btn-border-color: var(--msu-yellow);
+
+    --bs-btn-hover-color: var(--msu-ink);
+    --bs-btn-hover-bg: var(--msu-yellow-hover);
+    --bs-btn-hover-border-color: var(--msu-yellow-hover);
+
+    --bs-btn-active-color: var(--msu-ink);
+    --bs-btn-active-bg: var(--msu-yellow-deep);
+    --bs-btn-active-border-color: var(--msu-yellow-deep);
+
+    --bs-btn-disabled-color: var(--msu-ink);
+    --bs-btn-disabled-bg: var(--msu-yellow);
+    --bs-btn-disabled-border-color: var(--msu-yellow);
+
+    --bs-btn-focus-shadow-rgb: 226, 173, 0;
+    --bs-btn-box-shadow: 0 1px 3px rgba(195, 153, 0, 0.08);
+    --bs-btn-active-shadow: none;
+}
+
+/* Secondary - ปุ่มรอง */
+.btn-msu-secondary {
+    --bs-btn-color: var(--msu-ink-2);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--msu-border);
+
+    --bs-btn-hover-color: var(--msu-ink-2);
+    --bs-btn-hover-bg: #faf9f4;
+    --bs-btn-hover-border-color: #d8d5ca;
+
+    --bs-btn-active-color: var(--msu-ink-2);
+    --bs-btn-active-bg: #f4f2eb;
+    --bs-btn-active-border-color: #d8d5ca;
+
+    --bs-btn-disabled-color: var(--msu-ink-2);
+    --bs-btn-disabled-bg: #ffffff;
+    --bs-btn-disabled-border-color: var(--msu-border);
+
+    --bs-btn-focus-shadow-rgb: 195, 153, 0;
+    --bs-btn-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --bs-btn-active-shadow: none;
+}
+
+/* Danger - ปุ่มลบ / อันตราย */
+.btn-msu-danger {
+    --bs-btn-color: var(--msu-danger);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--msu-danger-border);
+
+    --bs-btn-hover-color: var(--msu-danger);
+    --bs-btn-hover-bg: var(--msu-danger-soft);
+    --bs-btn-hover-border-color: var(--msu-danger-border-hover);
+
+    --bs-btn-active-color: var(--msu-danger);
+    --bs-btn-active-bg: #fce5e3;
+    --bs-btn-active-border-color: var(--msu-danger-border-hover);
+
+    --bs-btn-disabled-color: var(--msu-danger);
+    --bs-btn-disabled-bg: #ffffff;
+    --bs-btn-disabled-border-color: var(--msu-danger-border);
+
+    --bs-btn-focus-shadow-rgb: 189, 72, 72;
+    --bs-btn-box-shadow: 0 1px 3px rgba(189, 72, 72, 0.05);
+    --bs-btn-active-shadow: none;
+}
+
+/* ========================================
+   Curriculum Table
+======================================== */
+
+.curriculum-table-scroll {
+    max-height: min(640px, calc(100vh - 320px));
+}
+
+.curriculum-table {
+    table-layout: fixed;
+    min-width: 1400px;
+}
+
+/* Mobile: ให้หน้าเว็บ Scroll แนวตั้งตามปกติ */
+@media (max-width: 767.98px) {
+    .curriculum-table-scroll {
+        max-height: none;
+    }
+
+    .curriculum-table thead th {
+        position: static !important;
+    }
+}
+
+/* ========================================
+   MSU Pagination
+======================================== */
+
+.msu-pagination {
+    --bs-pagination-color: var(--msu-ink-2);
+    --bs-pagination-bg: #ffffff;
+    --bs-pagination-border-color: var(--msu-border);
+
+    --bs-pagination-hover-color: var(--msu-ink);
+    --bs-pagination-hover-bg: var(--msu-yellow-soft);
+    --bs-pagination-hover-border-color: var(--msu-border-hover);
+
+    --bs-pagination-focus-color: var(--msu-ink);
+    --bs-pagination-focus-bg: var(--msu-yellow-soft);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(226, 173, 0, 0.2);
+
+    --bs-pagination-active-color: var(--msu-ink);
+    --bs-pagination-active-bg: var(--msu-yellow);
+    --bs-pagination-active-border-color: var(--msu-yellow);
+
+    --bs-pagination-disabled-color: #c7c5bc;
+    --bs-pagination-disabled-bg: #ffffff;
+    --bs-pagination-disabled-border-color: var(--msu-border);
+}
+
+.msu-pagination .page-link {
+    min-width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }

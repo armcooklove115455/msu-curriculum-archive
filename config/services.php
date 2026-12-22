@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'google_sheets' => [
+        'credentials_path' => storage_path('app/private/google/service-account.json'),
+        'spreadsheet_id' => env('GOOGLE_SHEET_ID'),
+        'sheet_name' => env('GOOGLE_SHEET_NAME', 'ชีต1'),
+    ],
+
 ];
