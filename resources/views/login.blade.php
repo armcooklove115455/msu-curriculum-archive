@@ -79,6 +79,12 @@
                 <div class="card-body p-4 position-relative overflow-hidden rounded-top-4 p-4 p-md-5">
                     <div class="login-header-pattern" aria-hidden="true"></div>
 
+                    @if (session('status'))
+                        <div class="alert alert-success small py-2" role="alert">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+
                     <div class="position-relative text-center mb-3">
                         <div class="login-header-icon mx-auto mb-4">
                             <i class="bi bi-shield-lock" aria-hidden="true"></i>
@@ -184,6 +190,37 @@
 
     </main>
     <script src="assets/js/login.js"></script>
+    <script>
+        @if (session('email_login_token'))
+            <
+            script >
+                const checkLoginStatus = async () => {
+                    try {
+                        const response = await fetch("{{ route('email.status') }}", {
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (!response.ok) {
+                            return;
+                        }
+
+                        const data = await response.json();
+
+                        if (data.authenticated && data.redirect) {
+                            window.location.href = data.redirect;
+                        }
+                    } catch (error) {
+                        // รอรอบถัดไป
+                    }
+                };
+
+            const timer = setInterval(checkLoginStatus, 2000);
+            setTimeout(() => clearInterval(timer), 15 * 60 * 1000); <
+            />
+        @endif
+    </script>
 </body>
 
 </html>

@@ -13,116 +13,84 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Throwable;
 
 class EmailLoginController extends Controller
 {
-    private const int TOKEN_TTL_MINUTES = 10;
-
     public function send(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'email' => ['required', 'email'],
-        ], [
-            'email.required' => 'กรุณากรอกอีเมล',
-            'email.email' => 'รูปแบบอีเมลไม่ถูกต้อง',
         ]);
 
-        $email = strtolower(trim($validated['email']));
-        $user = User::where('email', $email)->first();
+        $email = strtolower($validated['email']);
+        $token = Str::random(40);
 
-        if (! $user) {
-            return back()
-                ->withInput()
-                ->with('error', 'ไม่พบบัญชีผู้ใช้นี้ในระบบ');
-        }
-
-        $token = Str::random(64);
-
-        Cache::put($this->cacheKey($token), [
-            'user_id' => $user->id,
-            'approved' => false,
-        ], now()->addMinutes(self::TOKEN_TTL_MINUTES));
-
-        $request->session()->put('email_login_token', $token);
-        $request->session()->put('email_login_address', $email);
+        Cache::put("email_login:{$token}", [
+            'status' => 'pending',
+            'email' => $email,
+        ], now()->addMinutes(15));
 
         $verifyUrl = URL::temporarySignedRoute(
             'email.verify',
-            now()->addMinutes(self::TOKEN_TTL_MINUTES),
-            ['token' => $token]
+            now()->addMinutes(15),
+            [
+                'email' => $email,
+                'token' => $token,
+            ],
         );
 
-        Mail::to($user->email)->send(new LoginLinkMail($verifyUrl));
+        try {
+            Mail::to($email)->send(new LoginLinkMail($verifyUrl));
+        } catch (Throwable $e) {
+            report($e);
+            Cache::forget("email_login:{$token}");
 
-        return redirect()->route('email.waiting');
-    }
-
-    public function waiting(Request $request): View|RedirectResponse
-    {
-        $token = $request->session()->get('email_login_token');
-
-        if (! is_string($token) || ! Cache::has($this->cacheKey($token))) {
             return redirect()->route('login')
-                ->with('error', 'คำขอยืนยันตัวตนหมดอายุ กรุณาลองใหม่อีกครั้ง');
+                ->withInput()
+                ->with('error', 'ไม่สามารถส่งอีเมลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง');
         }
 
-        return view('auth.email-waiting', [
-            'email' => $request->session()->get('email_login_address'),
-        ]);
+        $request->session()->put('email_login_token', $token);
+
+        return redirect()->route('login')
+            ->with('status', 'ส่งลิงก์สำหรับเข้าสู่ระบบไปยังอีเมลของคุณแล้ว กรุณาตรวจสอบกล่องจดหมาย (หน้านี้จะเปลี่ยนอัตโนมัติเมื่อคุณกดยืนยัน)');
     }
 
-    // public function verify(string $token): View
-    // {
-    //     $cacheKey = $this->cacheKey($token);
-    //     $payload = Cache::get($cacheKey);
-
-    //     if (! is_array($payload)) {
-    //         return view('auth.email-verified', [
-    //             'success' => false,
-    //             'message' => 'ลิงก์ยืนยันตัวตนหมดอายุหรือถูกใช้งานไปแล้ว',
-    //         ]);
-    //     }
-
-    //     $payload['approved'] = true;
-    //     Cache::put($cacheKey, $payload, now()->addMinutes(2));
-
-    //     return view('auth.email-verified', [
-    //         'success' => true,
-    //         'message' => 'ยืนยันตัวตนสำเร็จ สามารถกลับไปที่หน้าจอ PC ได้เลย',
-    //     ]);
-    // }
-
-        public function verify(Request $request, string $token): View|RedirectResponse
+    public function verify(Request $request): RedirectResponse
     {
-        $cacheKey = $this->cacheKey($token);
-        $payload = Cache::get($cacheKey);
-
-        if (! is_array($payload)) {
-            return view('auth.email-verified', [
-                'success' => false,
-                'message' => 'ลิงก์ยืนยันตัวตนหมดอายุหรือถูกใช้งานไปแล้ว',
-            ]);
+        if (! $request->hasValidSignature()) {
+            return redirect()->route('login')
+                ->with('error', 'ลิงก์เข้าสู่ระบบไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่อีกครั้ง');
         }
 
-        $user = User::find($payload['user_id'] ?? null);
+        $email = strtolower((string) $request->query('email', ''));
+        $token = (string) $request->query('token', '');
 
-        if (! $user) {
-            return view('auth.email-verified', [
-                'success' => false,
-                'message' => 'ไม่พบบัญชีผู้ใช้ในระบบ',
-            ]);
+        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return redirect()->route('login')
+                ->with('error', 'ข้อมูลอีเมลไม่ถูกต้อง');
         }
 
-        // อัปเดตสถานะใน Cache เพื่อให้หน้าจอ PC (email-waiting) รับรู้และล็อกอินตามไปด้วย
-        $payload['approved'] = true;
-        Cache::put($cacheKey, $payload, now()->addMinutes(2));
+        $user = User::firstOrCreate(
+            ['email' => $email],
+            [
+                'name' => strstr($email, '@', true) ?: $email,
+                'email_verified_at' => now(),
+            ],
+        );
 
-        if (! $user->email_verified_at) {
+        if ($user->email_verified_at === null) {
             $user->update(['email_verified_at' => now()]);
         }
 
-        // ล็อกอินให้อุปกรณ์ที่กดลิงก์ แล้วพาไปยังหน้า welcome
+        if ($token !== '' && Cache::has("email_login:{$token}")) {
+            Cache::put("email_login:{$token}", [
+                'status' => 'verified',
+                'user_id' => $user->id,
+            ], now()->addMinutes(5));
+        }
+
         Auth::login($user);
         $request->session()->regenerate();
 
@@ -131,48 +99,27 @@ class EmailLoginController extends Controller
 
     public function status(Request $request): JsonResponse
     {
-        $token = $request->session()->get('email_login_token');
+        $token = (string) $request->session()->get('email_login_token', '');
 
-        if (! is_string($token)) {
-            return response()->json(['status' => 'expired']);
+        if ($token === '') {
+            return response()->json(['authenticated' => false]);
         }
 
-        $cacheKey = $this->cacheKey($token);
-        $payload = Cache::get($cacheKey);
+        $data = Cache::get("email_login:{$token}");
 
-        if (! is_array($payload)) {
-            $request->session()->forget(['email_login_token', 'email_login_address']);
-
-            return response()->json(['status' => 'expired']);
+        if (! is_array($data) || ($data['status'] ?? null) !== 'verified') {
+            return response()->json(['authenticated' => false]);
         }
 
-        if (! ($payload['approved'] ?? false)) {
-            return response()->json(['status' => 'pending']);
-        }
+        Cache::forget("email_login:{$token}");
+        $request->session()->forget('email_login_token');
 
-        $user = User::find($payload['user_id'] ?? null);
-        Cache::forget($cacheKey);
-        $request->session()->forget(['email_login_token', 'email_login_address']);
-
-        if (! $user) {
-            return response()->json(['status' => 'expired']);
-        }
-
-        if (! $user->email_verified_at) {
-            $user->update(['email_verified_at' => now()]);
-        }
-
-        Auth::login($user);
+        Auth::loginUsingId($data['user_id']);
         $request->session()->regenerate();
 
         return response()->json([
-            'status' => 'approved',
+            'authenticated' => true,
             'redirect' => url('/welcome'),
         ]);
-    }
-
-    private function cacheKey(string $token): string
-    {
-        return 'email_login_token:' . hash('sha256', $token);
     }
 }
