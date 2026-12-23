@@ -4,12 +4,12 @@
 
 @section('content')
 
-    <div class="container-fluid px-4 py-4 {{ $isWorkspace ? 'vh-100' : 'flex-grow-1' }} d-flex flex-column">
+    <div class="container-fluid px-4 py-4 flex-grow-1 d-flex flex-column overflow-hidden" style="min-height: 0;">
 
-        <div class="d-flex flex-column gap-3 flex-grow-1 overflow-hidden">
+        <div class="d-flex flex-column gap-3 flex-grow-1 overflow-hidden" style="min-height: 0;">
 
             {{-- Header Bar --}}
-            <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
 
                 {{-- Heading section --}}
                 <div class="d-flex flex-column gap-2">
@@ -33,7 +33,7 @@
             </header>
 
             {{-- Search & Filter Bar --}}
-            <section class="card border rounded-3">
+            <section class="card border rounded-3 flex-shrink-0">
 
                 <div class="card-body p-2">
                     <form id="curriculumFilters" class="d-flex flex-column flex-md-row gap-2">
@@ -74,7 +74,7 @@
             </section>
 
             {{-- Results Summary Bar --}}
-            <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1">
+            <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1 flex-shrink-0">
                 <h6 class="mb-0 fw-bold" style="color: var(--msu-text-bold);" aria-live="polite" aria-atomic="true">
                     พบ <span data-curriculum-result-count>{{ number_format($curriculumCount) }}</span> หลักสูตร
                 </h6>
@@ -85,7 +85,7 @@
             </section>
 
             {{-- Curriculum Table --}}
-            <section class="card border shadow-sm rounded-4 overflow-hidden flex-grow-1">
+            <section class="card border shadow-sm rounded-4 overflow-hidden flex-grow-1" style="min-height: 0;">
 
                 <div class="overflow-auto flex-grow-1 curriculum-table-scroll" style="background-color: #eeeded">
                     <table class="table table-hover align-middle text-nowrap mb-0 curriculum-table">
@@ -233,7 +233,7 @@
                 </div>
 
                 {{-- Table Footer / Curriculum Pagination --}}
-                <div class="card-footer bg-white border-top px-3 py-3">
+                <div class="card-footer bg-white border-top px-3 py-3 flex-shrink-0">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
 
                         {{-- Results Range --}}
