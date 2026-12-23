@@ -9,3 +9,6 @@ import '@fontsource/ibm-plex-sans-thai/700.css';
 
 // Curriculum Search & Filter
 import './curricula/curricula.js';
+
+// Workspace Sidebar
+import './workspace/sidebar.js';

@@ -1,3 +1,4 @@
+
 /* Bootstrap CSS */
 @import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -177,4 +178,40 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+/* ========================================
+   Workspace Sidebar
+======================================== */
+
+.workspace-sidebar {
+    width: 252px;
+    flex: 0 0 252px;
+    min-height: 0;
+    overflow-y: auto;
+    background-color: #333432;
+    transition: width 0.2s ease, flex-basis 0.2s ease;
+}
+
+.workspace-sidebar.is-collapsed {
+    width: 72px;
+    flex-basis: 72px;
+}
+
+.workspace-sidebar [data-sidebar-label] {
+    white-space: nowrap;
+}
+
+.workspace-sidebar.is-collapsed [data-sidebar-label] {
+    display: none;
+}
+
+.workspace-sidebar.is-collapsed .workspace-sidebar-brand,
+.workspace-sidebar.is-collapsed .workspace-sidebar-link {
+    justify-content: center;
+}
+
+.workspace-sidebar.is-collapsed .workspace-sidebar-link {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
 }
