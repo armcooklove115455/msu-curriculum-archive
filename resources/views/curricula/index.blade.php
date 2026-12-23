@@ -30,39 +30,36 @@
             <section class="card border rounded-3">
 
                 <div class="card-body p-2">
-                    <form action="" class="d-flex flex-column flex-md-row gap-2">
+                    <form id="curriculumFilters" class="d-flex flex-column flex-md-row gap-2">
 
                         {{-- Search Input --}}
                         <div class="input-group flex-grow-1">
                             <span class="input-group-text bg-white border-end-0 rounded-start-3">
                                 <i class="bi bi-search" style="color: #9E9D94"></i>
                             </span>
-                            <input type="search" name="search" class="form-control border-start-0 rounded-end-3 ps-0 fs-sm"
-                                placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา...">
+                            <input type="search" id="curriculumSearch" name="search"
+                                class="form-control border-start-0 rounded-end-3 ps-0 fs-sm"
+                                placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา..." autocomplete="off">
                         </div>
 
                         {{-- Faculty Dropdown --}}
-                        <select name="faculty" class="form-select rounded-3 w-auto py-2"
+                        <select id="facultyFilter" name="faculty" class="form-select rounded-3 w-auto py-2"
                             style="min-width: 260px; color: var(--msu-ink-2);">
-
                             <option value="">ทุกคณะ/หน่วยงาน</option>
 
                             @foreach ($faculties as $faculty)
                                 <option value="{{ $faculty }}">{{ $faculty }}</option>
                             @endforeach
-
                         </select>
 
                         {{-- Degree Dropdown --}}
-                        <select name="degree" class="form-select rounded-3 w-auto py-2"
+                        <select id="degreeFilter" name="degree" class="form-select rounded-3 w-auto py-2"
                             style="min-width: 150px; color: var(--msu-ink-2);">
-
                             <option value="">ทุกระดับ</option>
 
                             @foreach ($degreeLevels as $degreeLevel)
                                 <option value="{{ $degreeLevel }}">{{ $degreeLevel }}</option>
                             @endforeach
-
                         </select>
 
                     </form>
@@ -72,9 +69,10 @@
 
             {{-- Results Summary Bar --}}
             <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1">
-                <h6 class="mb-0 fw-bold" style="color: var(--msu-text-bold);">
-                    พบ {{ number_format($curriculumCount ?? 0) }} หลักสูตร
+                <h6 class="mb-0 fw-bold" style="color: var(--msu-text-bold);" aria-live="polite" aria-atomic="true">
+                    พบ <span data-curriculum-result-count>{{ number_format($curriculumCount) }}</span> หลักสูตร
                 </h6>
+
                 <p class="mb-0 small" style="color: var(--msu-muted);">
                     เลือกหลักสูตรเพื่อดูข้อมูลและเอกสารรับรอง ก.พ. / ก.ค.ศ.
                 </p>
@@ -102,8 +100,10 @@
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">คณะ/หน่วยงาน</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">หลักสูตร-สาขาวิชา</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">ระดับ</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.</th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.
+                                </th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.
+                                </th>
                                 <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
                             </tr>
                         </thead>
@@ -111,7 +111,8 @@
                         <tbody>
 
                             @foreach ($curricula as $curriculum)
-                                <tr>
+                                <tr data-curriculum-row data-faculty="{{ $curriculum->faculty }}"
+                                    data-name="{{ $curriculum->name }}" data-degree-level="{{ $curriculum->degree_level }}">
                                     <th scope="row" class="text-center fw-semibold text-secondary">
                                         {{ $loop->iteration }}
                                     </th>
@@ -138,7 +139,7 @@
                                                 เปิดเอกสาร
                                             </a>
                                         @else
-                                            <span class="text-secondary text">ยังไม่มีเอกสาร</span>
+                                            <span class="text-secondary">ยังไม่มีเอกสาร</span>
                                         @endif
                                     </td>
 
@@ -172,8 +173,15 @@
                                         </div>
                                     </td>
                                 </tr>
-
                             @endforeach
+
+                            {{-- Empty State --}}
+                            <tr id="curriculumEmptyState" hidden>
+                                <td colspan="7" class="text-center text-secondary py-5">
+                                    <i class="bi bi-search fs-3 d-block mb-2"></i>
+                                    ไม่พบหลักสูตรที่ตรงกับเงื่อนไข
+                                </td>
+                            </tr>
 
                         </tbody>
                     </table>
@@ -183,16 +191,16 @@
                 <div class="card-footer bg-white border-top px-3 py-3">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
 
-                        {{-- ฝั่งซ้าย: แสดงช่วงรายการ --}}
+                        {{-- Results Count --}}
                         <p class="mb-0 small text-secondary">
-                            แสดง 1–10 จาก {{ number_format($curriculumCount) }} รายการ
+                            พบ <span data-curriculum-result-count>{{ number_format($curriculumCount) }}</span>
+                            รายการที่ตรงกับเงื่อนไข
                         </p>
 
-                        {{-- ฝั่งขวา: ปุ่มเปลี่ยนหน้า + ช่องกรอกเลขหน้า --}}
+                        {{-- Pagination (Phase 4) --}}
                         <nav aria-label="Curriculum Pagination"
                             class="d-flex flex-wrap justify-content-center align-items-center gap-2">
 
-                            {{-- ไปหน้าแรก, ก่อนหน้า, เลขหน้า --}}
                             <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination">
                                 <li class="page-item disabled">
                                     <a class="page-link rounded-3" href="#" aria-label="ไปหน้าแรก" tabindex="-1">&laquo;</a>
@@ -210,10 +218,8 @@
                                 <li class="page-item"><a class="page-link rounded-3" href="#">5</a></li>
                             </ul>
 
-                            {{-- จุดไข่ปลาย่อเลขหน้า --}}
                             <span class="small px-1 text-secondary">&hellip;</span>
 
-                            {{-- ช่องกรอกเลขหน้า + จำนวนหน้าทั้งหมด --}}
                             <form action="" method="GET" class="d-flex align-items-center gap-2">
                                 <input type="number" name="page" min="1" max="103"
                                     class="form-control form-control-sm rounded-3 text-center"
@@ -221,7 +227,6 @@
                                 <span class="small text-nowrap text-secondary">/ 103</span>
                             </form>
 
-                            {{-- หน้าถัดไป, ไปหน้าสุดท้าย --}}
                             <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination">
                                 <li class="page-item">
                                     <a class="page-link rounded-3" href="#" aria-label="หน้าถัดไป">&rsaquo;</a>
