@@ -26,7 +26,7 @@
 
             </header>
 
-            {{-- Search & Filter Bar--}}
+            {{-- Search & Filter Bar --}}
             <section class="card border rounded-3">
 
                 <div class="card-body p-2">
@@ -44,18 +44,25 @@
                         {{-- Faculty Dropdown --}}
                         <select name="faculty" class="form-select rounded-3 w-auto py-2"
                             style="min-width: 260px; color: var(--msu-ink-2);">
+
                             <option value="">ทุกคณะ/หน่วยงาน</option>
-                            <option value="science">คณะวิทยาศาสตร์</option>
-                            <option value="education">คณะศึกษาศาสตร์</option>
+
+                            @foreach ($faculties as $faculty)
+                                <option value="{{ $faculty }}">{{ $faculty }}</option>
+                            @endforeach
+
                         </select>
 
                         {{-- Degree Dropdown --}}
                         <select name="degree" class="form-select rounded-3 w-auto py-2"
                             style="min-width: 150px; color: var(--msu-ink-2);">
+
                             <option value="">ทุกระดับ</option>
-                            <option value="bachelor">ปริญญาตรี</option>
-                            <option value="master">ปริญญาโท</option>
-                            <option value="doctorate">ปริญญาเอก</option>
+
+                            @foreach ($degreeLevels as $degreeLevel)
+                                <option value="{{ $degreeLevel }}">{{ $degreeLevel }}</option>
+                            @endforeach
+
                         </select>
 
                     </form>
@@ -100,6 +107,7 @@
                                 <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
                             </tr>
                         </thead>
+
                         <tbody>
 
                             @foreach ($curricula as $curriculum)
@@ -227,7 +235,6 @@
 
                     </div>
                 </div>
-
 
             </section>
 

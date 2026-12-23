@@ -18,9 +18,23 @@ class CurriculumController extends Controller
             fn (array $row): Curriculum => Curriculum::fromArray($row)
         );
 
+        $faculties = $curricula
+            ->pluck('faculty')
+            ->filter(fn (?string $faculty): bool => filled($faculty))
+            ->unique()
+            ->values();
+
+        $degreeLevels = $curricula
+            ->pluck('degree_level')
+            ->filter(fn (?string $degreeLevel): bool => filled($degreeLevel))
+            ->unique()
+            ->values();
+
         return view('curricula.index', [
             'curricula' => $curricula,
             'curriculumCount' => $curricula->count(),
+            'faculties' => $faculties,
+            'degreeLevels' => $degreeLevels,
         ]);
     }
 }
