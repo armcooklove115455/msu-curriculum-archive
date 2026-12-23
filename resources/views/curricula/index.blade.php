@@ -100,80 +100,13 @@
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">คณะ/หน่วยงาน</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">หลักสูตร-สาขาวิชา</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">ระดับ</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.
-                                </th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.
-                                </th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.</th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.</th>
                                 <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
                             </tr>
                         </thead>
 
-                        <tbody>
-
-                            @foreach ($curricula as $curriculum)
-                                <tr data-curriculum-row data-faculty="{{ $curriculum->faculty }}"
-                                    data-name="{{ $curriculum->name }}" data-degree-level="{{ $curriculum->degree_level }}">
-                                    <th scope="row" class="text-center fw-semibold text-secondary">
-                                        {{ $loop->iteration }}
-                                    </th>
-
-                                    <td class="text-truncate">{{ $curriculum->faculty }}</td>
-
-                                    <td>
-                                        <div class="fw-semibold text-truncate" style="color: var(--msu-ink-2);">
-                                            {{ $curriculum->name }}
-                                        </div>
-                                        <div class="small text-secondary">
-                                            แถว Excel {{ $curriculum->id }}
-                                        </div>
-                                    </td>
-
-                                    <td class="text-truncate">{{ $curriculum->degree_level }}</td>
-
-                                    {{-- เอกสาร ก.พ. --}}
-                                    <td class="text-center">
-                                        @if ($curriculum->getOcscFileUrl())
-                                            <a href="{{ $curriculum->getOcscFileUrl() }}" target="_blank" rel="noopener noreferrer"
-                                                class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2">
-                                                <i class="bi bi-file-earmark-pdf"></i>
-                                                เปิดเอกสาร
-                                            </a>
-                                        @else
-                                            <span class="text-secondary">ยังไม่มีเอกสาร</span>
-                                        @endif
-                                    </td>
-
-                                    {{-- เอกสาร ก.ค.ศ. --}}
-                                    <td class="text-center">
-                                        @if ($curriculum->getOtepcFileUrl())
-                                            <a href="{{ $curriculum->getOtepcFileUrl() }}" target="_blank" rel="noopener noreferrer"
-                                                class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2">
-                                                <i class="bi bi-file-earmark-pdf"></i>
-                                                เปิดเอกสาร
-                                            </a>
-                                        @else
-                                            <span class="text-secondary">ยังไม่มีเอกสาร</span>
-                                        @endif
-                                    </td>
-
-                                    {{-- Actions --}}
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-
-                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
-                                                title="ดูรายละเอียด" aria-label="ดูรายละเอียด">
-                                                <i class="bi bi-eye"></i>
-                                            </button>
-
-                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
-                                                title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
-                                                <i class="bi bi-pencil"></i>
-                                            </button>
-
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
+                        <tbody id="curriculumTableBody">
 
                             {{-- Empty State --}}
                             <tr id="curriculumEmptyState" hidden>
@@ -185,56 +118,121 @@
 
                         </tbody>
                     </table>
+
+                    {{-- เก็บ HTML แถวหลักสูตรไว้สำหรับ JavaScript --}}
+                    <template id="curriculumRowsTemplate">
+                        <table>
+                            <tbody>
+
+                                @foreach ($curricula as $curriculum)
+                                    <tr data-curriculum-row data-faculty="{{ $curriculum->faculty }}"
+                                        data-name="{{ $curriculum->name }}" data-degree-level="{{ $curriculum->degree_level }}">
+
+                                        <th scope="row" class="text-center fw-semibold text-secondary"
+                                            data-curriculum-number>
+                                            {{ $loop->iteration }}
+                                        </th>
+
+                                        <td class="text-truncate">{{ $curriculum->faculty }}</td>
+
+                                        <td>
+                                            <div class="fw-semibold text-truncate" style="color: var(--msu-ink-2);">
+                                                {{ $curriculum->name }}
+                                            </div>
+                                            <div class="small text-secondary">
+                                                แถว Excel {{ $curriculum->id }}
+                                            </div>
+                                        </td>
+
+                                        <td class="text-truncate">{{ $curriculum->degree_level }}</td>
+
+                                        {{-- เอกสาร ก.พ. --}}
+                                        <td class="text-center">
+                                            @if ($curriculum->getOcscFileUrl())
+                                                <a href="{{ $curriculum->getOcscFileUrl() }}" target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2">
+                                                    <i class="bi bi-file-earmark-pdf"></i>
+                                                    เปิดเอกสาร
+                                                </a>
+                                            @else
+                                                <span class="text-secondary">ยังไม่มีเอกสาร</span>
+                                            @endif
+                                        </td>
+
+                                        {{-- เอกสาร ก.ค.ศ. --}}
+                                        <td class="text-center">
+                                            @if ($curriculum->getOtepcFileUrl())
+                                                <a href="{{ $curriculum->getOtepcFileUrl() }}" target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2">
+                                                    <i class="bi bi-file-earmark-pdf"></i>
+                                                    เปิดเอกสาร
+                                                </a>
+                                            @else
+                                                <span class="text-secondary">ยังไม่มีเอกสาร</span>
+                                            @endif
+                                        </td>
+
+                                        {{-- Actions --}}
+                                        <td class="text-center">
+                                            <div class="d-inline-flex gap-1">
+
+                                                <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                    title="ดูรายละเอียด" aria-label="ดูรายละเอียด">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+
+                                                <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                    title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+
+                            </tbody>
+                        </table>
+                    </template>
+
                 </div>
 
                 {{-- Table Footer / Curriculum Pagination --}}
                 <div class="card-footer bg-white border-top px-3 py-3">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
 
-                        {{-- Results Count --}}
-                        <p class="mb-0 small text-secondary">
-                            พบ <span data-curriculum-result-count>{{ number_format($curriculumCount) }}</span>
-                            รายการที่ตรงกับเงื่อนไข
+                        {{-- Results Range --}}
+                        <p class="mb-0 small text-secondary" id="curriculumRange">
+                            @if ($curriculumCount > 0)
+                                แสดง 1–{{ number_format(min($curriculumCount, 10)) }}
+                                จาก {{ number_format($curriculumCount) }} รายการ
+                            @else
+                                ไม่พบรายการ
+                            @endif
                         </p>
 
-                        {{-- Pagination (Phase 4) --}}
+                        {{-- Pagination --}}
                         <nav aria-label="Curriculum Pagination"
                             class="d-flex flex-wrap justify-content-center align-items-center gap-2">
 
-                            <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination">
-                                <li class="page-item disabled">
-                                    <a class="page-link rounded-3" href="#" aria-label="ไปหน้าแรก" tabindex="-1">&laquo;</a>
-                                </li>
-                                <li class="page-item disabled">
-                                    <a class="page-link rounded-3" href="#" aria-label="หน้าก่อนหน้า"
-                                        tabindex="-1">&lsaquo;</a>
-                                </li>
-                                <li class="page-item active" aria-current="page">
-                                    <span class="page-link rounded-3">1</span>
-                                </li>
-                                <li class="page-item"><a class="page-link rounded-3" href="#">2</a></li>
-                                <li class="page-item"><a class="page-link rounded-3" href="#">3</a></li>
-                                <li class="page-item"><a class="page-link rounded-3" href="#">4</a></li>
-                                <li class="page-item"><a class="page-link rounded-3" href="#">5</a></li>
+                            <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination"
+                                id="curriculumPagination">
                             </ul>
 
-                            <span class="small px-1 text-secondary">&hellip;</span>
-
-                            <form action="" method="GET" class="d-flex align-items-center gap-2">
-                                <input type="number" name="page" min="1" max="103"
+                            {{-- Jump to Page --}}
+                            <form id="curriculumPageJumpForm" class="d-flex align-items-center gap-2">
+                                <input type="number" name="page" min="1" step="1"
+                                    max="{{ max(1, (int) ceil($curriculumCount / 10)) }}"
                                     class="form-control form-control-sm rounded-3 text-center"
-                                    style="width: 68px; height: 34px;" placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ">
-                                <span class="small text-nowrap text-secondary">/ 103</span>
-                            </form>
+                                    style="width: 68px; height: 34px;"
+                                    placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ" required>
 
-                            <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination">
-                                <li class="page-item">
-                                    <a class="page-link rounded-3" href="#" aria-label="หน้าถัดไป">&rsaquo;</a>
-                                </li>
-                                <li class="page-item">
-                                    <a class="page-link rounded-3" href="#" aria-label="ไปหน้าสุดท้าย">&raquo;</a>
-                                </li>
-                            </ul>
+                                <span class="small text-nowrap text-secondary">
+                                    / <span id="curriculumPageCount">{{ number_format(max(1, (int) ceil($curriculumCount / 10))) }}</span>
+                                </span>
+                            </form>
 
                         </nav>
 
