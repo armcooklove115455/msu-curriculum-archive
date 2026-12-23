@@ -100,8 +100,10 @@
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">คณะ/หน่วยงาน</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">หลักสูตร-สาขาวิชา</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">ระดับ</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.</th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.
+                                </th>
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.
+                                </th>
                                 <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
                             </tr>
                         </thead>
@@ -110,9 +112,20 @@
 
                             {{-- Empty State --}}
                             <tr id="curriculumEmptyState" hidden>
-                                <td colspan="7" class="text-center text-secondary py-5">
-                                    <i class="bi bi-search fs-3 d-block mb-2"></i>
-                                    ไม่พบหลักสูตรที่ตรงกับเงื่อนไข
+                                <td colspan="7" class="text-center py-5">
+                                    <div class="d-flex flex-column align-items-center justify-content-center gap-2 py-3">
+                                        <div class="fw-bold" style="color: var(--msu-text-bold);">
+                                            ไม่พบหลักสูตร
+                                        </div>
+                                        <div class="small" style="color: var(--msu-muted);">
+                                            ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มหลักสูตรใหม่
+                                        </div>
+                                        <button type="button" class="btn btn-msu-secondary rounded-3 px-4 py-2 mt-2"
+                                            data-curriculum-add-button>
+                                            <i class="bi bi-plus-lg me-1"></i>
+                                            เพิ่มหลักสูตรใหม่
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
 
@@ -128,8 +141,7 @@
                                     <tr data-curriculum-row data-faculty="{{ $curriculum->faculty }}"
                                         data-name="{{ $curriculum->name }}" data-degree-level="{{ $curriculum->degree_level }}">
 
-                                        <th scope="row" class="text-center fw-semibold text-secondary"
-                                            data-curriculum-number>
+                                        <th scope="row" class="text-center fw-semibold text-secondary" data-curriculum-number>
                                             {{ $loop->iteration }}
                                         </th>
 
@@ -217,8 +229,7 @@
                         <nav aria-label="Curriculum Pagination"
                             class="d-flex flex-wrap justify-content-center align-items-center gap-2">
 
-                            <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination"
-                                id="curriculumPagination">
+                            <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination" id="curriculumPagination">
                             </ul>
 
                             {{-- Jump to Page --}}
@@ -226,11 +237,12 @@
                                 <input type="number" name="page" min="1" step="1"
                                     max="{{ max(1, (int) ceil($curriculumCount / 10)) }}"
                                     class="form-control form-control-sm rounded-3 text-center"
-                                    style="width: 68px; height: 34px;"
-                                    placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ" required>
+                                    style="width: 68px; height: 34px;" placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ"
+                                    required>
 
                                 <span class="small text-nowrap text-secondary">
-                                    / <span id="curriculumPageCount">{{ number_format(max(1, (int) ceil($curriculumCount / 10))) }}</span>
+                                    / <span
+                                        id="curriculumPageCount">{{ number_format(max(1, (int) ceil($curriculumCount / 10))) }}</span>
                                 </span>
                             </form>
 

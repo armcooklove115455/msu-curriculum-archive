@@ -108,7 +108,7 @@ body {
 ======================================== */
 
 .curriculum-table-scroll {
-    max-height: min(640px, calc(100vh - 320px));
+    min-height: 0;
 }
 
 .curriculum-table {
@@ -127,6 +127,24 @@ body {
     }
 }
 
+/* Empty State: ขยายแถวให้เต็มพื้นที่ตาราง */
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) .curriculum-table {
+    height: 100%;
+}
+
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) #curriculumEmptyState {
+    height: 100%;
+}
+
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) #curriculumEmptyState td {
+    height: 100%;
+}
+
+/* Empty State: Border */
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) #curriculumEmptyState td {
+    border-top: 0;
+    border-bottom: 0;
+}
 /* ========================================
    MSU Pagination
 ======================================== */
