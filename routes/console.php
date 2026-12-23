@@ -8,7 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// ตั้งเวลา 5 นาที รันคำสั่ง ดึงข้อมูลหลักสูตรจาก Google sheets
+// ตั้งเวลา 1 นาที รันคำสั่ง ดึงข้อมูลหลักสูตรจาก Google sheets
 Schedule::command('curricula:sync')
     ->everyMinute()
     ->withoutOverlapping(5);
