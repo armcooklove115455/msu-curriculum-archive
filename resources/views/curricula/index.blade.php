@@ -1,10 +1,10 @@
-@extends('layouts.app')
+@extends($isWorkspace ? 'layouts.workspace' : 'layouts.public')
 
 @section('title', 'คลังหลักสูตร')
 
 @section('content')
 
-    <div class="container-fluid px-4 py-4 vh-100 d-flex flex-column">
+    <div class="container-fluid px-4 py-4 {{ $isWorkspace ? 'vh-100' : 'flex-grow-1' }} d-flex flex-column">
 
         <div class="d-flex flex-column gap-3 flex-grow-1 overflow-hidden">
 
@@ -15,14 +15,20 @@
                 <div class="d-flex flex-column gap-2">
                     <h1 class="h3 fw-bold mb-0">คลังหลักสูตร</h1>
                     <p class="mb-0" style="color: var(--msu-muted);">
-                        ค้นหาและจัดการข้อมูลหลักสูตร พร้อมตรวจสอบเอกสารรับรองที่เกี่ยวข้อง
+                        @if ($isWorkspace)
+                            ค้นหาและจัดการข้อมูลหลักสูตร พร้อมตรวจสอบเอกสารรับรองที่เกี่ยวข้อง
+                        @else
+                            ค้นหาและดูข้อมูลหลักสูตร พร้อมตรวจสอบเอกสารรับรองที่เกี่ยวข้อง
+                        @endif
                     </p>
                 </div>
 
                 {{-- Add Curriculum Button --}}
-                <button type="button" class="btn btn-msu-primary fw-semibold rounded-3 px-4 py-2 shadow-sm">
-                    <i class="bi bi-plus-lg me-1"></i> เพิ่มหลักสูตรใหม่
-                </button>
+                @if ($isWorkspace)
+                    <button type="button" class="btn btn-msu-primary fw-semibold rounded-3 px-4 py-2 shadow-sm">
+                        <i class="bi bi-plus-lg me-1"></i> เพิ่มหลักสูตรใหม่
+                    </button>
+                @endif
 
             </header>
 
@@ -87,11 +93,14 @@
                         <colgroup>
                             <col style="width: 6%;"> {{-- ลำดับ --}}
                             <col style="width: 18%;"> {{-- คณะ/หน่วยงาน --}}
-                            <col style="width: 40%;"> {{-- หลักสูตร-สาขาวิชา --}}
+                            <col style="width: {{ $isWorkspace ? '40%' : '48%' }};"> {{-- หลักสูตร-สาขาวิชา --}}
                             <col style="width: 8%;"> {{-- ระดับ --}}
                             <col style="width: 10%;"> {{-- เอกสาร ก.พ. --}}
                             <col style="width: 10%;"> {{-- เอกสาร ก.ค.ศ. --}}
-                            <col style="width: 8%;"> {{-- จัดการ --}}
+
+                            @if ($isWorkspace)
+                                <col style="width: 8%;"> {{-- จัดการ --}}
+                            @endif
                         </colgroup>
 
                         <thead class="table-light">
@@ -104,7 +113,10 @@
                                 </th>
                                 <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.
                                 </th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
+
+                                @if ($isWorkspace)
+                                    <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
+                                @endif
                             </tr>
                         </thead>
 
@@ -112,19 +124,26 @@
 
                             {{-- Empty State --}}
                             <tr id="curriculumEmptyState" hidden>
-                                <td colspan="7" class="text-center py-5">
+                                <td colspan="{{ $isWorkspace ? 7 : 6 }}" class="text-center py-5">
                                     <div class="d-flex flex-column align-items-center justify-content-center gap-2 py-3">
                                         <div class="fw-bold" style="color: var(--msu-text-bold);">
                                             ไม่พบหลักสูตร
                                         </div>
                                         <div class="small" style="color: var(--msu-muted);">
-                                            ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มหลักสูตรใหม่
+                                            @if ($isWorkspace)
+                                                ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มหลักสูตรใหม่
+                                            @else
+                                                ลองเปลี่ยนคำค้นหาหรือตัวกรอง
+                                            @endif
                                         </div>
-                                        <button type="button" class="btn btn-msu-secondary rounded-3 px-4 py-2 mt-2"
-                                            data-curriculum-add-button>
-                                            <i class="bi bi-plus-lg me-1"></i>
-                                            เพิ่มหลักสูตรใหม่
-                                        </button>
+
+                                        @if ($isWorkspace)
+                                            <button type="button" class="btn btn-msu-secondary rounded-3 px-4 py-2 mt-2"
+                                                data-curriculum-add-button>
+                                                <i class="bi bi-plus-lg me-1"></i>
+                                                เพิ่มหลักสูตรใหม่
+                                            </button>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
@@ -187,21 +206,23 @@
                                         </td>
 
                                         {{-- Actions --}}
-                                        <td class="text-center">
-                                            <div class="d-inline-flex gap-1">
+                                        @if ($isWorkspace)
+                                            <td class="text-center">
+                                                <div class="d-inline-flex gap-1">
 
-                                                <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
-                                                    title="ดูรายละเอียด" aria-label="ดูรายละเอียด">
-                                                    <i class="bi bi-eye"></i>
-                                                </button>
+                                                    <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                        title="ดูรายละเอียด" aria-label="ดูรายละเอียด">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
 
-                                                <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
-                                                    title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
-                                                    <i class="bi bi-pencil"></i>
-                                                </button>
+                                                    <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                        title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
 
-                                            </div>
-                                        </td>
+                                                </div>
+                                            </td>
+                                        @endif
                                     </tr>
                                 @endforeach
 

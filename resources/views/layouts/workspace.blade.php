@@ -1,0 +1,23 @@
+@extends('layouts.app')
+
+@section('body')
+
+    <div class="d-flex flex-column vh-100 overflow-hidden">
+
+        {{-- Workspace Header: จะเพิ่มใน Phase ถัดไป --}}
+
+        <div class="d-flex flex-grow-1 overflow-hidden"
+            style="min-height: 0;">
+
+            {{-- พื้นที่ Sidebar จะเพิ่มใน Phase 3 --}}
+
+            <main class="flex-grow-1 d-flex flex-column overflow-hidden"
+                style="min-height: 0; min-width: 0;">
+                @yield('content')
+            </main>
+
+        </div>
+
+    </div>
+
+@endsection

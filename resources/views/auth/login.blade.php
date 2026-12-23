@@ -2,9 +2,9 @@
 
 @section('title', 'เข้าสู่ระบบเจ้าหน้าที่')
 
-@section('content')
+@section('body')
 
-    <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+    <main class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
 
         <div class="row justify-content-center w-100">
 
@@ -23,7 +23,7 @@
                         </p>
 
                         <a href="{{ route('curricula.index') }}"
-                            class="btn btn-warning text-dark fw-semibold rounded-3 w-100 py-2">
+                            class="btn btn-msu-primary fw-semibold rounded-3 w-100 py-2">
                             Login
                         </a>
 
@@ -35,6 +35,6 @@
 
         </div>
 
-    </div>
+    </main>
 
 @endsection
