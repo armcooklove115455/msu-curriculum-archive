@@ -3,16 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Curriculum;
-use App\Services\GoogleSheetService;
+use App\Services\CurriculumCacheService;
 use Illuminate\View\View;
 
 class CurriculumController extends Controller
 {
-    public function __construct(public GoogleSheetService $googleSheetService) {}
+    public function __construct(public CurriculumCacheService $curriculumCacheService) {}
 
     public function index(): View
     {
-        $rows = $this->googleSheetService->getCurricula();
+        $rows = $this->curriculumCacheService->getSnapshot()['curricula'];
 
         $curricula = collect($rows)->map(
             fn (array $row): Curriculum => Curriculum::fromArray($row)
