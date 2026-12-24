@@ -1,8 +1,8 @@
 <aside id="workspaceSidebar"
-    class="workspace-sidebar d-none d-lg-flex flex-column flex-shrink-0 text-white"
+    class="p-2 workspace-sidebar d-none d-lg-flex flex-column flex-shrink-0 text-white"
     aria-label="เมนู Workspace">
 
-    <div class="p-3 border-bottom border-secondary">
+    <div class="p-3" style="border-bottom: 1px solid rgba(255, 255, 255, .12);">
 
         <a href="{{ route('curricula.index') }}"
             class="workspace-sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-white">
@@ -14,8 +14,8 @@
 
             <span class="d-flex flex-column overflow-hidden"
                 data-sidebar-label>
-                <strong class="small text-truncate">
-                    ระบบสืบค้นเอกสารรับรองหลักสูตร
+                <strong class="small text-break lh-sm">
+                    ระบบสืบค้นเอกสาร<br>รับรองหลักสูตร
                 </strong>
                 <small class="text-secondary" style="font-size: 9px;">
                     MAHASARAKHAM UNIVERSITY
@@ -39,21 +39,40 @@
 
     </div>
 
-    <nav class="d-flex flex-column gap-2 p-3" aria-label="เมนูหลัก">
+    <nav class="d-flex flex-column gap-2 mt-3" aria-label="เมนูหลัก">
 
         <div class="small text-uppercase text-secondary px-2 mb-1"
             data-sidebar-label>
             WORKSPACE
         </div>
 
+        {{-- คลังหลักสูตร --}}
         <a href="{{ route('curricula.index') }}"
-            class="workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 fw-semibold text-dark"
-            style="background-color: var(--msu-yellow);"
-            aria-current="page"
+            @class([
+                'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                'bg-warning text-dark fw-bold' => request()->routeIs('curricula.*'),
+                'text-white' => !request()->routeIs('curricula.*'),
+            ])
+            @if (request()->routeIs('curricula.*')) aria-current="page" @endif
             title="คลังหลักสูตร">
 
             <i class="bi bi-journal-bookmark fs-5" aria-hidden="true"></i>
             <span data-sidebar-label>คลังหลักสูตร</span>
+
+        </a>
+
+        {{-- คลังเอกสาร --}}
+        <a href="{{ route('documents.index') }}"
+            @class([
+                'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                'bg-warning text-dark fw-bold' => request()->routeIs('documents.*'),
+                'text-white' => !request()->routeIs('documents.*'),
+            ])
+            @if (request()->routeIs('documents.*')) aria-current="page" @endif
+            title="คลังเอกสาร">
+
+            <i class="bi bi-folder2-open fs-5" aria-hidden="true"></i>
+            <span data-sidebar-label>คลังเอกสาร</span>
 
         </a>
 
