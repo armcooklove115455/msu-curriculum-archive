@@ -95,30 +95,6 @@
                     </div>
                     <div class="form-floating">
 
-
-
-
-                        {{-- <p class="text-end mt-1">
-                            <a href="{{ route('register') }}" class="text-decoration-none">
-                                สมัครสมาชิก
-                            </a>
-                        </p>
-
-                        <button class="btn btn-dark btn-lg w-100 mt-2 shadow-lg google-login-btn" type="submit">
-                            <span class="google-login-content">
-                                <i class="bi bi-envelope google-login-icon" aria-hidden="true"></i>
-                                <span>เข้าสู่ระบบ</span>
-                            </span>
-                        </button> --}}
-
-                        {{-- <a href="http://" class="btn btn-dark btn-lg w-100 mt-2 shadow-lg google-login-btn"
-                            type="submit">
-                            <span class="google-login-content">
-                                <i class="bi bi-envelope google-login-icon" aria-hidden="true"></i>
-                                <span>เข้าสู่ระบบ</span>
-                            </span>
-                        </a> --}}
-
                         @if (session('error'))
                             <div class="alert alert-danger small py-2" role="alert">
                                 {{ session('error') }}
@@ -129,10 +105,11 @@
                             @csrf
 
                             <div class="mb-3">
-                                <label for="email"
-                                    class="form-label fw-semibold small"><strong>อีเมล</strong></label>
+                                <label for="email" class="form-label fw-semibold">
+                                    <h5>อีเมล</h5>
+                                </label>
                                 <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                    class="form-control rounded-pill @error('email') is-invalid @enderror"
+                                    class="form-control p-2 @error('email') is-invalid @enderror"
                                     placeholder="name@msu.ac.th" required autofocus>
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -156,7 +133,7 @@
                         <a href="{{ route('google.redirect') }}"
                             class="btn btn-white btn-lg w-100  mb-2 shadow-lg google-login-btn" type="submit">
                             <span class="google-login-content ">
-                                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"
+                                <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"
                                     class="google-login-icon">
                                     <path fill="#EA4335"
                                         d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
