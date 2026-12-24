@@ -32,7 +32,7 @@ class EmailLoginController extends Controller
         ], now()->addMinutes(15));
 
         $verifyUrl = URL::temporarySignedRoute(
-            'email.verify',
+            'auth.email.verify',
             now()->addMinutes(15),
             [
                 'email' => $email,

@@ -10,17 +10,14 @@
 </head>
 
 <body>
-    <main
-        class="container-fluid min-vh-100 d-flex flex-column flex-md-row
+    <main class="container-fluid min-vh-100 d-flex flex-column flex-md-row
              justify-content-center align-items-stretch p-3 p-md-4 bg-left-login">
 
 
         <!-- ฝั่งซ้าย -->
-        <section
-            class="col-12 col-md-6 min-vh-0 min-vh-md-100
+        <section class="col-12 col-md-6 min-vh-0 min-vh-md-100
                     d-block flex-column position-relative overflow-hidden
-                    p-4 p-md-5 bg-white bg-opacity-75 rounded-4 align-items-center"
-            style="max-height: 950px;">
+                    p-4 p-md-5 bg-white bg-opacity-75 rounded-4 align-items-center" style="max-height: 950px;">
 
             <!-- แบรนด์ -->
             <header class="position-relative d-flex align-items-center gap-3 ms-lg-4 ">
@@ -70,8 +67,7 @@
         </section>
 
         <!-- ฝั่งขวา -->
-        <section
-            class="col-12 col-md-6 min-vh-0 min-vh-md-100
+        <section class="col-12 col-md-6 min-vh-0 min-vh-md-100
                     d-flex flex-column align-items-center justify-content-center
                     p-3 p-md-4 ">
             <div class="card w-100 rounded-4 shadow-lg" style="max-width: 420px; min-width:350px;">
@@ -167,37 +163,35 @@
 
     </main>
     <script src="assets/js/login.js"></script>
-    <script>
-        @if (session('email_login_token'))
-            <
-            script >
-                const checkLoginStatus = async () => {
-                    try {
-                        const response = await fetch("{{ route('email.status') }}", {
-                            headers: {
-                                'Accept': 'application/json'
-                            }
-                        });
 
-                        if (!response.ok) {
-                            return;
+    @if (session('email_login_token'))
+        <script>
+            const checkLoginStatus = async () => {
+                try {
+                    const response = await fetch("{{ route('auth.email.status') }}", {
+                        headers: {
+                            'Accept': 'application/json'
                         }
+                    });
 
-                        const data = await response.json();
-
-                        if (data.authenticated && data.redirect) {
-                            window.location.href = data.redirect;
-                        }
-                    } catch (error) {
-                        // รอรอบถัดไป
+                    if (!response.ok) {
+                        return;
                     }
-                };
+
+                    const data = await response.json();
+
+                    if (data.authenticated && data.redirect) {
+                        window.location.href = data.redirect;
+                    }
+                } catch (error) {
+                    // รอรอบถัดไป
+                }
+            };
 
             const timer = setInterval(checkLoginStatus, 2000);
-            setTimeout(() => clearInterval(timer), 15 * 60 * 1000); <
-            />
-        @endif
-    </script>
-</body>
+            setTimeout(() => clearInterval(timer), 15 * 60 * 1000);
+            < />
+    @endif
+</body >
 
-</html>
+</html >
