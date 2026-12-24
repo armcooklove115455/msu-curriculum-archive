@@ -1,4 +1,3 @@
-
 /* Bootstrap CSS */
 @import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -186,38 +185,45 @@ body {
 ======================================== */
 
 .workspace-sidebar {
+    --bs-dark-rgb: 51, 52, 50;
+    --bs-offcanvas-width: 252px;
+
     width: 252px;
     flex: 0 0 252px;
     min-height: 0;
-    overflow-y: auto;
-    background-color: #333432;
     transition: width 0.2s ease, flex-basis 0.2s ease;
 }
 
-.workspace-sidebar.is-collapsed {
-    width: 72px;
-    flex-basis: 72px;
+.workspace-sidebar .offcanvas-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .workspace-sidebar [data-sidebar-label] {
     white-space: nowrap;
 }
 
-.workspace-sidebar.is-collapsed [data-sidebar-label] {
-    display: none;
+@media (min-width: 992px) {
+    .workspace-sidebar.is-collapsed {
+        width: 72px;
+        flex-basis: 72px;
+    }
+
+    .workspace-sidebar.is-collapsed [data-sidebar-label] {
+        display: none;
+    }
+
+    .workspace-sidebar.is-collapsed .workspace-sidebar-brand,
+    .workspace-sidebar.is-collapsed .workspace-sidebar-link {
+        justify-content: center;
+    }
+
+    .workspace-sidebar.is-collapsed .workspace-sidebar-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
 }
-
-.workspace-sidebar.is-collapsed .workspace-sidebar-brand,
-.workspace-sidebar.is-collapsed .workspace-sidebar-link {
-    justify-content: center;
-}
-
-.workspace-sidebar.is-collapsed .workspace-sidebar-link {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-}
-
-
 
 /* ========================================
    Login Page Style
@@ -310,6 +316,7 @@ body {
 .login-header-icon .bi {
     font-size: 2.5rem;
 }
+
 .google-login-btn {
     position: relative;
     overflow: hidden;

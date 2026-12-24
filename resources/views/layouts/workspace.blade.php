@@ -4,7 +4,10 @@
 
     <div class="d-flex flex-column vh-100 overflow-hidden">
 
-        {{-- Workspace Header: จะเพิ่มใน Phase ถัดไป --}}
+        {{-- Temporary Workspace Sidebar Toggle --}}
+        <div class="d-lg-none flex-shrink-0 p-2 border-bottom bg-white">
+            @include('layouts.partials.workspace-sidebar-toggle')
+        </div>
 
         <div class="d-flex flex-grow-1 overflow-hidden" style="min-height: 0;">
 

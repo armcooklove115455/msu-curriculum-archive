@@ -1,5 +1,5 @@
 const workspaceSidebar = document.querySelector('#workspaceSidebar');
-const sidebarToggleButton = document.querySelector('[data-sidebar-toggle]');
+const sidebarToggleButton = document.querySelector('[data-sidebar-toggle');
 
 if (workspaceSidebar && sidebarToggleButton) {
     sidebarToggleButton.addEventListener('click', () => {
@@ -32,6 +32,24 @@ if (workspaceSidebar && sidebarToggleButton) {
             toggleText.textContent = isCollapsed
                 ? 'ขยายเมนู'
                 : 'ย่อเมนู';
+        }
+    });
+}
+
+if (workspaceSidebar) {
+    const desktopBreakpoint = window.matchMedia('(min-width: 992px)');
+
+    const offcanvasCloseButton = workspaceSidebar.querySelector(
+        '[data-bs-dismiss="offcanvas"]'
+    );
+
+    desktopBreakpoint.addEventListener('change', (event) => {
+        const isOffcanvasOpen =
+            workspaceSidebar.classList.contains('show') ||
+            workspaceSidebar.classList.contains('showing');
+
+        if (event.matches && isOffcanvasOpen) {
+            offcanvasCloseButton?.click();
         }
     });
 }
