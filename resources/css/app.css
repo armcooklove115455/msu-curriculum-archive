@@ -146,6 +146,7 @@ body {
     border-top: 0;
     border-bottom: 0;
 }
+
 /* ========================================
    MSU Pagination
 ======================================== */
@@ -214,4 +215,143 @@ body {
 .workspace-sidebar.is-collapsed .workspace-sidebar-link {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
+}
+
+
+
+/* ========================================
+   Login Page Style
+======================================== */
+
+/* .bg-left-login{
+    background-image: url(../images/banner-login.jpeg);
+    background-color: rgba(255, 204, 0, 0.103);
+} */
+
+.bg-left-login {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #ffcc00;
+}
+
+.bg-left-login::before {
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: url("../images/banner-login.png") center / cover no-repeat;
+    filter: blur(4px);
+    content: "";
+}
+
+.login-intro h1 {
+    text-shadow: 3px 3px 1px rgba(0, 0, 0, 0.3);
+}
+
+.login-card-header {
+    isolation: isolate;
+    color: #292300;
+    background:
+        linear-gradient(135deg, #fff9dc 0%, #ffe98a 58%, #f6d447 100%);
+    border-bottom: 1px solid rgba(116, 88, 0, 0.18);
+}
+
+.login-card-header::before,
+.login-card-header::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border: 1px solid rgba(117, 88, 0, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-card-header::before {
+    top: -76px;
+    right: -42px;
+    width: 190px;
+    height: 190px;
+    box-shadow:
+        0 0 0 18px rgba(255, 255, 255, 0.12),
+        0 0 0 38px rgba(255, 255, 255, 0.08);
+}
+
+.login-card-header::after {
+    bottom: -105px;
+    left: -55px;
+    width: 170px;
+    height: 170px;
+    box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.1);
+}
+
+.login-header-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    background-image: radial-gradient(#8a6a00 0.7px, transparent 0.7px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(135deg, transparent 15%, #000 100%);
+    pointer-events: none;
+}
+
+.login-header-icon {
+    display: grid;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    color: #fffdf2;
+    background: linear-gradient(145deg, #4d4217, #292510);
+    /* border: 3px solid rgba(255, 255, 255, 0.72); */
+    border-radius: 20px;
+    /* box-shadow: 0 8px 18px rgba(77, 61, 0, 0.2); */
+}
+
+.login-header-icon .bi {
+    font-size: 2.5rem;
+}
+.google-login-btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.google-login-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.google-login-icon {
+    transition: transform 180ms ease;
+}
+
+.google-login-btn:hover {
+    transform: translateY(-2px);
+    background-color: #bcbcbc;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+}
+
+.google-login-btn:hover .google-login-icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.google-login-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.google-login-btn:focus-visible {
+    outline: 3px solid #e8bd27;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .google-login-btn,
+    .google-login-icon {
+        transition: none;
+    }
 }
