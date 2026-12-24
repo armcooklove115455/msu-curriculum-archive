@@ -52,6 +52,6 @@ class GoogleLoginController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/welcome');
+        return redirect('/curricula');
     }
 }

@@ -38,20 +38,19 @@
                         <span class="text-warning">เอกสารรับรอง<br>หลักสูตร</span>
                     </h1>
 
-                    <p class="fs-5 text-dark mb-0 "
-                        style="max-width: 28rem; text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);">
+                    <p class="fs-4 text-dark mb-0 " text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);">
                         ค้นหา ตรวจสอบ และจัดการเอกสารรับรองหลักสูตร ก.พ. และ ก.ค.ศ.
                     </p>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2 mt-4">
-                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2">
+                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2 fs-6">
                         ค้นหาเอกสาร
                     </span>
-                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2">
+                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2 fs-6">
                         ตรวจสอบหลักสูตร
                     </span>
-                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2">
+                    <span class="badge rounded-pill bg-dark bg-opacity-75 text-white px-3 py-2 fs-6">
                         จัดการข้อมูล
                     </span>
                 </div>
@@ -59,10 +58,10 @@
 
             <!-- ส่วนท้าย -->
             <footer class="position-relative border-top border-dark border-opacity-25 pt-3 ms-lg-4">
-                <div class="small fw-medium">
+                <div class="small fw-medium fs-6">
                     กองทะเบียนและประมวลผล
                 </div>
-                <div class="small text-dark opacity-75">
+                <div class="small text-dark opacity-75 fs-6">
                     มหาวิทยาลัยมหาสารคาม
                 </div>
             </footer>
@@ -86,8 +85,10 @@
                     @endif
 
                     <div class="position-relative text-center mb-3">
-                        <div class="login-header-icon mx-auto mb-4">
-                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                        <div class="mx-auto mb-4">
+                            <img src="{{ Vite::asset('resources/images/Logo MSU CI-22.png') }}"
+                                style="width: 150px; height : 150px;">
+                            {{-- <i class="bi bi-shield-lock" aria-hidden="true"></i> --}}
                         </div>
 
                         <h2 class="h3 fw-bold mb-2">เข้าสู่ระบบ</h2>
@@ -149,14 +150,14 @@
                             </span>
                         </a>
 
-                        <p class="small text-secondary text-center mb-0 mt-2">
+                        <p class="small text-secondary text-center mb-0 mt-2 fs-7">
                             การใช้งานระบบนี้สำหรับเจ้าหน้าที่ที่ได้รับอนุญาตเท่านั้น
                         </p>
                     </div>
                 </div>
             </div>
             <div
-                class="small text-secondary text-center mt-4 rounded-pill bg-light bg-opacity-75 text-dark px-3 py-2 d-none d-md-block">
+                class="small text-secondary text-center mt-4 rounded-pill bg-light bg-opacity-75 text-dark px-3 py-2 d-none d-md-block fs-6">
                 © มหาวิทยาลัยมหาสารคาม · Mahasarakham University
             </div>
             {{-- </form> --}}
@@ -166,38 +167,37 @@
 
 
     </main>
-    <script src="assets/js/login.js"></script>
-    <script>
-        @if (session('email_login_token'))
-            <
-            script >
-                const checkLoginStatus = async () => {
-                    try {
-                        const response = await fetch("{{ route('email.status') }}", {
-                            headers: {
-                                'Accept': 'application/json'
-                            }
-                        });
 
-                        if (!response.ok) {
-                            return;
+    @if (session('email_login_token'))
+        <script>
+            const checkLoginStatus = async () => {
+                try {
+                    const response = await fetch("{{ route('auth.email.status') }}", {
+                        headers: {
+                            'Accept': 'application/json'
                         }
+                    });
 
-                        const data = await response.json();
-
-                        if (data.authenticated && data.redirect) {
-                            window.location.href = data.redirect;
-                        }
-                    } catch (error) {
-                        // รอรอบถัดไป
+                    if (!response.ok) {
+                        return;
                     }
-                };
+
+                    const data = await response.json();
+
+                    if (data.authenticated && data.redirect) {
+                        window.location.href = data.redirect;
+                    }
+                } catch (error) {
+                    console.log(error);
+                    // รอรอบถัดไป
+                }
+            };
 
             const timer = setInterval(checkLoginStatus, 2000);
-            setTimeout(() => clearInterval(timer), 15 * 60 * 1000); <
-            />
-        @endif
-    </script>
+            setTimeout(() => clearInterval(timer), 15 * 60 * 1000); < script
+        </script>
+    @endif
+
 </body>
 
 </html>
