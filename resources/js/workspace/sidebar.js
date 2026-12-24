@@ -1,5 +1,5 @@
 const workspaceSidebar = document.querySelector('#workspaceSidebar');
-const sidebarToggleButton = document.querySelector('[data-sidebar-toggle');
+const sidebarToggleButton = document.querySelector('[data-sidebar-toggle]');
 
 if (workspaceSidebar && sidebarToggleButton) {
     sidebarToggleButton.addEventListener('click', () => {
