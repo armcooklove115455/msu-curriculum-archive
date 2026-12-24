@@ -9,7 +9,7 @@
         <div class="d-flex flex-column gap-3 flex-grow-1 overflow-hidden" style="min-height: 0;">
 
             {{-- Header Bar --}}
-            <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
+            <header class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
 
                 {{-- Heading section --}}
                 <div class="d-flex flex-column gap-2">

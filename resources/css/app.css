@@ -46,6 +46,18 @@ body {
     font-family: "IBM Plex Sans Thai", Tahoma, sans-serif;
 }
 
+/* Page Heading */
+.page-heading h1::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: .72em;
+    margin-right: .55em;
+    border-radius: 1px;
+    background: var(--msu-yellow);
+    vertical-align: .02em;
+}
+
 /* ========================================
    MSU Button Variants
 ======================================== */
