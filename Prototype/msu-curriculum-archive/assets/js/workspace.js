@@ -1121,7 +1121,7 @@
         selectedDocumentFile = null;
         getElementById('documentForm').reset();
         getElementById('documentEditId').value = documentRecord ? documentRecord.id : '';
-            getElementById('documentModalTitle').textContent = documentRecord ? 'แก้ไขรายละเอียดเอกสาร' : 'เพิ่มเอกสารเข้าคลังกลาง';
+        getElementById('documentModalTitle').textContent = documentRecord ? 'แก้ไขรายละเอียดเอกสาร' : 'เพิ่มเอกสารเข้าคลังกลาง';
         getElementById('documentFileCurrent').textContent = documentRecord ? `ไฟล์ปัจจุบัน: ${documentRecord.fileName || 'ลิงก์ Google Drive'} · หากเลือกไฟล์ใหม่ ระบบจะสร้างเอกสารฉบับใหม่และเก็บฉบับเดิมไว้` : 'ยังไม่มีไฟล์ที่เลือก';
         if (documentRecord) {
             getElementById('documentTitle').value = documentRecord.title || '';

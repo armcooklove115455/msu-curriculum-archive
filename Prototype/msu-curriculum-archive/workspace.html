@@ -1,120 +1,659 @@
 <!doctype html>
 <html lang="th">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffcf22">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffcf22">
   <title>ระบบสืบค้นเอกสารรับรองหลักสูตร | มมส.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/workspace.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/workspace.css">
 </head>
+
 <body data-page="workspace">
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand"><div class="brand-seal small">MSU</div><div class="sidebar-brand-text"><strong>ระบบสืบค้นเอกสารรับรองหลักสูตร</strong><span>MAHASARAKHAM UNIVERSITY</span></div></div>
-    <nav class="side-nav" aria-label="เมนูหลัก">
-      <div class="nav-caption">WORKSPACE</div>
-      <button class="nav-link active" data-view="dashboard"><span class="nav-icon"><i class="bi bi-grid-1x2" aria-hidden="true"></i></span><span>ภาพรวม</span></button>
-      <button class="nav-link" data-view="curricula"><span class="nav-icon"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span><span>คลังหลักสูตร</span><span class="nav-count" id="navCurriculumCount">—</span></button>
-      <button class="nav-link" data-view="documents"><span class="nav-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><span>คลังเอกสาร</span><span class="nav-count" id="navDocumentCount">—</span></button>
-      <button class="nav-link" data-view="quality"><span class="nav-icon"><i class="bi bi-clipboard2-check" aria-hidden="true"></i></span><span>ตรวจสอบข้อมูล</span><span class="nav-count" id="navIssueCount">—</span></button>
-      <div class="nav-caption admin-only hidden">ADMINISTRATION</div>
-      <button class="nav-link admin-only hidden" data-view="users"><span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span><span>จัดการผู้ใช้งาน</span></button>
-      <button class="nav-link admin-only hidden" data-view="audit"><span class="nav-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span><span>ประวัติการทำงาน</span></button>
-      <button class="nav-link admin-only hidden" data-view="settings"><span class="nav-icon"><i class="bi bi-gear" aria-hidden="true"></i></span><span>ตั้งค่าระบบ</span></button>
-    </nav>
-    <div class="sidebar-bottom"><div class="sidebar-org">กองทะเบียนและประมวลผล<br>มหาวิทยาลัยมหาสารคาม</div><button class="sidebar-logout" id="logoutBtn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> ออกจากระบบ</button></div>
-  </aside>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-seal small">MSU</div>
+        <div class="sidebar-brand-text"><strong>ระบบสืบค้นเอกสารรับรองหลักสูตร</strong><span>MAHASARAKHAM
+            UNIVERSITY</span></div>
+      </div>
+      <nav class="side-nav" aria-label="เมนูหลัก">
+        <div class="nav-caption">WORKSPACE</div>
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon"><i class="bi bi-grid-1x2"
+              aria-hidden="true"></i></span><span>ภาพรวม</span></button>
+        <button class="nav-link" data-view="curricula"><span class="nav-icon"><i class="bi bi-journal-bookmark"
+              aria-hidden="true"></i></span><span>คลังหลักสูตร</span><span class="nav-count"
+            id="navCurriculumCount">—</span></button>
+        <button class="nav-link" data-view="documents"><span class="nav-icon"><i class="bi bi-folder2-open"
+              aria-hidden="true"></i></span><span>คลังเอกสาร</span><span class="nav-count"
+            id="navDocumentCount">—</span></button>
+        <button class="nav-link" data-view="quality"><span class="nav-icon"><i class="bi bi-clipboard2-check"
+              aria-hidden="true"></i></span><span>ตรวจสอบข้อมูล</span><span class="nav-count"
+            id="navIssueCount">—</span></button>
+        <div class="nav-caption admin-only hidden">ADMINISTRATION</div>
+        <button class="nav-link admin-only hidden" data-view="users"><span class="nav-icon"><i class="bi bi-people"
+              aria-hidden="true"></i></span><span>จัดการผู้ใช้งาน</span></button>
+        <button class="nav-link admin-only hidden" data-view="audit"><span class="nav-icon"><i
+              class="bi bi-clock-history" aria-hidden="true"></i></span><span>ประวัติการทำงาน</span></button>
+        <button class="nav-link admin-only hidden" data-view="settings"><span class="nav-icon"><i class="bi bi-gear"
+              aria-hidden="true"></i></span><span>ตั้งค่าระบบ</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-org">กองทะเบียนและประมวลผล<br>มหาวิทยาลัยมหาสารคาม</div><button class="sidebar-logout"
+          id="logoutBtn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> ออกจากระบบ</button>
+      </div>
+    </aside>
 
-  <main class="main-area">
-    <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู"><i class="bi bi-list" aria-hidden="true"></i></button><div class="breadcrumb"><span>MSU</span><b>/</b><strong id="breadcrumbCurrent">ภาพรวม</strong></div></div><div class="topbar-right"><div class="topbar-date" id="topbarDate"></div><div class="topbar-divider"></div><div class="top-user-switcher"><button class="top-user top-user-menu" id="topUserMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="userSwitchMenu"><div class="top-user-avatar" id="topAvatar">S</div><div><strong id="topUserName">เจ้าหน้าที่</strong><span id="topUserRole">Staff</span></div><span class="top-user-chevron"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></button><div class="user-switch-menu hidden" id="userSwitchMenu" role="menu"></div></div></div></header>
-    <div class="content-wrap">
-      <section class="view-section" id="view-dashboard">
-        <div class="page-heading workspace-dashboard-heading">
-          <div><h1>ระบบสืบค้นเอกสารรับรองหลักสูตร</h1><p>ค้นหาหลักสูตร ตรวจสอบเอกสารรับรอง และจัดการข้อมูลได้ในระบบเดียว</p></div>
-          <div class="heading-actions dashboard-primary-actions"><button class="btn btn-outline" id="dashboardAddCourse"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตร</button><button class="btn btn-primary" id="dashboardAddDocument"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มเอกสารใหม่</button></div>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู"><i class="bi bi-list"
+              aria-hidden="true"></i></button>
+          <div class="breadcrumb"><span>MSU</span><b>/</b><strong id="breadcrumbCurrent">ภาพรวม</strong></div>
         </div>
-        <article class="surface-card workspace-dashboard-search-card">
-          <div class="workspace-dashboard-search-copy"><span class="workspace-search-symbol"><i class="bi bi-search" aria-hidden="true"></i></span><div><h2>ค้นหาหลักสูตร</h2><p>ค้นหาจากชื่อหลักสูตร สาขาวิชา คณะ หรือระดับปริญญา เพื่อเปิดดูข้อมูลและเอกสารรับรอง</p></div></div>
-          <form class="workspace-dashboard-search-form" id="dashboardSearchForm"><input id="dashboardCourseSearch" type="search" placeholder="พิมพ์ชื่อหลักสูตร สาขาวิชา หรือคณะ…" aria-label="ค้นหาหลักสูตร"><button class="btn btn-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> ค้นหาหลักสูตร</button></form>
-          <div class="workspace-dashboard-search-foot"><span>ค้นหาแล้วเลือกหลักสูตรเพื่อดูเอกสาร ก.พ. และ ก.ค.ศ.</span><button class="text-action" type="button" data-go="curricula">เปิดคลังหลักสูตร <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
-        </article>
-        <div class="workspace-source-banner" id="sourceBanner"><span class="source-dot"></span><span id="sourceBannerText">กำลังอ่านแหล่งข้อมูล…</span><button class="text-action" data-go="quality">ตรวจสอบข้อมูลต้นทาง <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
-        <div class="stat-grid workspace-stat-grid">
-          <article class="stat-card"><div class="stat-head"><span>เอกสารในคลังกลาง</span><span class="stat-icon gold"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span></div><strong class="stat-number" id="statDocuments">—</strong><small>เอกสารที่จัดเก็บไม่ซ้ำกัน</small></article>
-          <article class="stat-card"><div class="stat-head"><span>หลักสูตรในทะเบียน</span><span class="stat-icon gray"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span></div><strong class="stat-number" id="statCurricula">—</strong><small>รายการหลักสูตรทั้งหมด</small></article>
-          <article class="stat-card"><div class="stat-head"><span>หลักสูตรมีเอกสารแล้ว</span><span class="stat-icon pale"><i class="bi bi-link-45deg" aria-hidden="true"></i></span></div><strong class="stat-number" id="statLinked">—</strong><small>หลักสูตรที่มีเอกสารอย่างน้อย 1 ฉบับ</small></article>
-          <article class="stat-card"><div class="stat-head"><span>เอกสารยังไม่เชื่อมโยง</span><span class="stat-icon gray"><i class="bi bi-link-45deg" aria-hidden="true"></i></span></div><strong class="stat-number" id="statUnlinked">—</strong><small>เอกสารที่รอเลือกหลักสูตร</small></article>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbarDate"></div>
+          <div class="topbar-divider"></div>
+          <div class="top-user-switcher"><button class="top-user top-user-menu" id="topUserMenu" type="button"
+              aria-haspopup="true" aria-expanded="false" aria-controls="userSwitchMenu">
+              <div class="top-user-avatar" id="topAvatar">S</div>
+              <div><strong id="topUserName">เจ้าหน้าที่</strong><span id="topUserRole">Staff</span></div><span
+                class="top-user-chevron"><i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+            </button>
+            <div class="user-switch-menu hidden" id="userSwitchMenu" role="menu"></div>
+          </div>
         </div>
-        <div class="dashboard-grid workspace-dashboard-grid">
-          <article class="surface-card workspace-card"><div class="surface-heading"><div><h2>เอกสารที่เพิ่มล่าสุด</h2><p>เปิดอ่าน ดาวน์โหลด หรือจัดการหลักสูตรที่เกี่ยวข้อง</p></div><button class="text-action" data-go="documents">ดูคลังเอกสาร <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div><div id="recentDocuments" class="workspace-recent-list"></div></article>
-          <article class="surface-card workspace-card"><div class="surface-heading"><div><h2>ภาพรวมการเชื่อมโยง</h2><p>สถานะการจัดการเอกสารและหลักสูตร</p></div></div><div id="linkSummary" class="workspace-link-summary"></div><div class="workspace-card-foot">เอกสารหนึ่งฉบับเชื่อมโยงได้หลายหลักสูตร และหลักสูตรหนึ่งรายการมีเอกสารได้หลายฉบับ</div></article>
-        </div>
-      </section>
-
-      <section class="view-section hidden" id="view-documents">
-        <div class="page-heading"><div><h1>คลังเอกสาร</h1><p>เอกสาร PDF ที่จัดเก็บไว้ในคลังกลาง และรายการหลักสูตรที่เชื่อมโยง</p></div><button class="btn btn-primary" id="addDocumentBtn"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มเอกสารใหม่</button></div>
-        <div class="repository-toolbar surface-card workspace-toolbar"><div class="search-box"><span><i class="bi bi-search" aria-hidden="true"></i></span><input id="documentSearch" type="search" placeholder="ค้นหาชื่อหนังสือ เลขที่หนังสือ หรือชื่อไฟล์…"></div><select id="documentCategory"><option value="">เอกสารทุกประเภท</option><option value="gp">ก.พ.</option><option value="kks">ก.ค.ศ.</option><option value="other">อื่น ๆ</option></select><select id="documentLinkState"><option value="">ทุกสถานะ</option><option value="linked">เชื่อมโยงแล้ว</option><option value="unlinked">ยังไม่เชื่อมโยง</option></select></div>
-        <div class="workspace-list-meta"><strong id="documentCountLabel">— รายการ</strong><span>เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร</span></div>
-        <div class="workspace-document-grid" id="documentRows"></div><div class="empty-state hidden" id="documentsEmpty"><div class="empty-icon">PDF</div><strong>ไม่พบเอกสาร</strong><span>ลองเปลี่ยนคำค้นหาหรือนำเอกสารเข้าสู่คลังกลาง</span></div>
-      </section>
-
-      <section class="view-section hidden" id="view-document-detail">
-        <div class="page-heading workspace-detail-heading"><div><button class="text-action" id="backFromDocumentDetail"><i class="bi bi-arrow-left" aria-hidden="true"></i> กลับไปคลังเอกสาร</button><div class="workspace-document-title-row"><h1 id="documentDetailTitle">รายละเอียดเอกสาร</h1><span class="workspace-document-type-badge" id="documentDetailTypeBadge">ก.พ.</span></div><p id="documentDetailMeta">PDF · เอกสารในคลังกลาง</p></div><div class="heading-actions"><button class="btn btn-outline" id="editDocumentBtn">แก้ไขรายละเอียด</button></div></div>
-        <div class="workspace-document-detail-grid">
-          <article class="surface-card workspace-viewer-card"><div class="workspace-panel-heading"><div><h2>เอกสาร PDF</h2><p id="pdfViewerFilename">เปิดอ่านหนังสือฉบับนี้</p></div><div class="heading-actions"><button class="btn btn-outline btn-sm" id="openPdfNewTab"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> เปิดแท็บใหม่</button><button class="btn btn-outline btn-sm" id="downloadCurrentPdf"><i class="bi bi-download" aria-hidden="true"></i> ดาวน์โหลด PDF</button></div></div><div class="workspace-pdf-viewer" id="documentPdfViewer"><div class="pdf-fallback">เลือกเอกสารเพื่อเปิดดู</div></div></article>
-          <article class="surface-card workspace-link-panel"><div class="workspace-panel-heading"><div><h2>หลักสูตรที่เชื่อมโยง</h2><p>ค้นหาและเลือกหลักสูตรได้หลายรายการ</p></div><span class="workspace-selected-count" id="selectedCourseCount">เลือกแล้ว 0</span></div>
-            <div class="workspace-course-search"><input id="courseSearchForDocument" type="search" placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา…"><span><i class="bi bi-search" aria-hidden="true"></i></span></div>
-            
-            <div class="workspace-recent-curricula hidden" id="recentCurriculumSection"><div class="workspace-selected-heading"><strong>หลักสูตรที่เพิ่มล่าสุด</strong><span>ยังไม่เลือกอัตโนมัติ</span></div><div id="recentCurriculumList" class="workspace-recent-curriculum-list"></div></div>
-            <div class="workspace-selected-heading workspace-existing-curricula-heading"><strong>หลักสูตรที่มี</strong></div>
-            <div id="coursePickerResults" class="workspace-course-picker"></div>
-            <button class="btn btn-primary workspace-add-course-btn" id="addCourseFromDocument"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button>
-            <div class="workspace-selected-section"><div class="workspace-selected-heading"><strong>รายการที่เลือกไว้</strong><span id="selectedCourseHint">ยังไม่ได้เลือกหลักสูตร</span></div><div id="selectedCourseList" class="workspace-selected-list"></div></div>
-            <button class="btn btn-primary workspace-save-links" id="saveDocumentLinks">บันทึกข้อมูล</button>
+      </header>
+      <div class="content-wrap">
+        <section class="view-section" id="view-dashboard">
+          <div class="page-heading workspace-dashboard-heading">
+            <div>
+              <h1>ระบบสืบค้นเอกสารรับรองหลักสูตร</h1>
+              <p>ค้นหาหลักสูตร ตรวจสอบเอกสารรับรอง และจัดการข้อมูลได้ในระบบเดียว</p>
+            </div>
+            <div class="heading-actions dashboard-primary-actions"><button class="btn btn-outline"
+                id="dashboardAddCourse"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตร</button><button
+                class="btn btn-primary" id="dashboardAddDocument"><i class="bi bi-plus-lg" aria-hidden="true"></i>
+                เพิ่มเอกสารใหม่</button></div>
+          </div>
+          <article class="surface-card workspace-dashboard-search-card">
+            <div class="workspace-dashboard-search-copy"><span class="workspace-search-symbol"><i class="bi bi-search"
+                  aria-hidden="true"></i></span>
+              <div>
+                <h2>ค้นหาหลักสูตร</h2>
+                <p>ค้นหาจากชื่อหลักสูตร สาขาวิชา คณะ หรือระดับปริญญา เพื่อเปิดดูข้อมูลและเอกสารรับรอง</p>
+              </div>
+            </div>
+            <form class="workspace-dashboard-search-form" id="dashboardSearchForm"><input id="dashboardCourseSearch"
+                type="search" placeholder="พิมพ์ชื่อหลักสูตร สาขาวิชา หรือคณะ…" aria-label="ค้นหาหลักสูตร"><button
+                class="btn btn-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i>
+                ค้นหาหลักสูตร</button></form>
+            <div class="workspace-dashboard-search-foot"><span>ค้นหาแล้วเลือกหลักสูตรเพื่อดูเอกสาร ก.พ. และ
+                ก.ค.ศ.</span><button class="text-action" type="button" data-go="curricula">เปิดคลังหลักสูตร <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
           </article>
+          <div class="workspace-source-banner" id="sourceBanner"><span class="source-dot"></span><span
+              id="sourceBannerText">กำลังอ่านแหล่งข้อมูล…</span><button class="text-action"
+              data-go="quality">ตรวจสอบข้อมูลต้นทาง <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="stat-grid workspace-stat-grid">
+            <article class="stat-card">
+              <div class="stat-head"><span>เอกสารในคลังกลาง</span><span class="stat-icon gold"><i
+                    class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span></div><strong class="stat-number"
+                id="statDocuments">—</strong><small>เอกสารที่จัดเก็บไม่ซ้ำกัน</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>หลักสูตรในทะเบียน</span><span class="stat-icon gray"><i
+                    class="bi bi-journal-bookmark" aria-hidden="true"></i></span></div><strong class="stat-number"
+                id="statCurricula">—</strong><small>รายการหลักสูตรทั้งหมด</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>หลักสูตรมีเอกสารแล้ว</span><span class="stat-icon pale"><i
+                    class="bi bi-link-45deg" aria-hidden="true"></i></span></div><strong class="stat-number"
+                id="statLinked">—</strong><small>หลักสูตรที่มีเอกสารอย่างน้อย 1 ฉบับ</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-head"><span>เอกสารยังไม่เชื่อมโยง</span><span class="stat-icon gray"><i
+                    class="bi bi-link-45deg" aria-hidden="true"></i></span></div><strong class="stat-number"
+                id="statUnlinked">—</strong><small>เอกสารที่รอเลือกหลักสูตร</small>
+            </article>
+          </div>
+          <div class="dashboard-grid workspace-dashboard-grid">
+            <article class="surface-card workspace-card">
+              <div class="surface-heading">
+                <div>
+                  <h2>เอกสารที่เพิ่มล่าสุด</h2>
+                  <p>เปิดอ่าน ดาวน์โหลด หรือจัดการหลักสูตรที่เกี่ยวข้อง</p>
+                </div><button class="text-action" data-go="documents">ดูคลังเอกสาร <i class="bi bi-arrow-right"
+                    aria-hidden="true"></i></button>
+              </div>
+              <div id="recentDocuments" class="workspace-recent-list"></div>
+            </article>
+            <article class="surface-card workspace-card">
+              <div class="surface-heading">
+                <div>
+                  <h2>ภาพรวมการเชื่อมโยง</h2>
+                  <p>สถานะการจัดการเอกสารและหลักสูตร</p>
+                </div>
+              </div>
+              <div id="linkSummary" class="workspace-link-summary"></div>
+              <div class="workspace-card-foot">เอกสารหนึ่งฉบับเชื่อมโยงได้หลายหลักสูตร
+                และหลักสูตรหนึ่งรายการมีเอกสารได้หลายฉบับ</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-documents">
+          <div class="page-heading">
+            <div>
+              <h1>คลังเอกสาร</h1>
+              <p>เอกสาร PDF ที่จัดเก็บไว้ในคลังกลาง และรายการหลักสูตรที่เชื่อมโยง</p>
+            </div><button class="btn btn-primary" id="addDocumentBtn"><i class="bi bi-plus-lg" aria-hidden="true"></i>
+              เพิ่มเอกสารใหม่</button>
+          </div>
+          <div class="repository-toolbar surface-card workspace-toolbar">
+            <div class="search-box"><span><i class="bi bi-search" aria-hidden="true"></i></span><input
+                id="documentSearch" type="search" placeholder="ค้นหาชื่อหนังสือ เลขที่หนังสือ หรือชื่อไฟล์…"></div>
+            <select id="documentCategory">
+              <option value="">เอกสารทุกประเภท</option>
+              <option value="gp">ก.พ.</option>
+              <option value="kks">ก.ค.ศ.</option>
+              <option value="other">อื่น ๆ</option>
+            </select><select id="documentLinkState">
+              <option value="">ทุกสถานะ</option>
+              <option value="linked">เชื่อมโยงแล้ว</option>
+              <option value="unlinked">ยังไม่เชื่อมโยง</option>
+            </select>
+          </div>
+          <div class="workspace-list-meta"><strong id="documentCountLabel">—
+              รายการ</strong><span>เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร</span></div>
+          <div class="workspace-document-grid" id="documentRows"></div>
+          <div class="empty-state hidden" id="documentsEmpty">
+            <div class="empty-icon">PDF</div>
+            <strong>ไม่พบเอกสาร</strong><span>ลองเปลี่ยนคำค้นหาหรือนำเอกสารเข้าสู่คลังกลาง</span>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-document-detail">
+          <div class="page-heading workspace-detail-heading">
+            <div><button class="text-action" id="backFromDocumentDetail"><i class="bi bi-arrow-left"
+                  aria-hidden="true"></i> กลับไปคลังเอกสาร</button>
+              <div class="workspace-document-title-row">
+                <h1 id="documentDetailTitle">รายละเอียดเอกสาร</h1><span class="workspace-document-type-badge"
+                  id="documentDetailTypeBadge">ก.พ.</span>
+              </div>
+              <p id="documentDetailMeta">PDF · เอกสารในคลังกลาง</p>
+            </div>
+            <div class="heading-actions"><button class="btn btn-outline" id="editDocumentBtn">แก้ไขรายละเอียด</button>
+            </div>
+          </div>
+          <div class="workspace-document-detail-grid">
+            <article class="surface-card workspace-viewer-card">
+              <div class="workspace-panel-heading">
+                <div>
+                  <h2>เอกสาร PDF</h2>
+                  <p id="pdfViewerFilename">เปิดอ่านหนังสือฉบับนี้</p>
+                </div>
+                <div class="heading-actions"><button class="btn btn-outline btn-sm" id="openPdfNewTab"><i
+                      class="bi bi-box-arrow-up-right" aria-hidden="true"></i> เปิดแท็บใหม่</button><button
+                    class="btn btn-outline btn-sm" id="downloadCurrentPdf"><i class="bi bi-download"
+                      aria-hidden="true"></i> ดาวน์โหลด PDF</button></div>
+              </div>
+              <div class="workspace-pdf-viewer" id="documentPdfViewer">
+                <div class="pdf-fallback">เลือกเอกสารเพื่อเปิดดู</div>
+              </div>
+            </article>
+            <article class="surface-card workspace-link-panel">
+              <div class="workspace-panel-heading">
+                <div>
+                  <h2>หลักสูตรที่เชื่อมโยง</h2>
+                  <p>ค้นหาและเลือกหลักสูตรได้หลายรายการ</p>
+                </div><span class="workspace-selected-count" id="selectedCourseCount">เลือกแล้ว 0</span>
+              </div>
+              <div class="workspace-course-search"><input id="courseSearchForDocument" type="search"
+                  placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา…"><span><i class="bi bi-search"
+                    aria-hidden="true"></i></span></div>
+
+              <div class="workspace-recent-curricula hidden" id="recentCurriculumSection">
+                <div class="workspace-selected-heading">
+                  <strong>หลักสูตรที่เพิ่มล่าสุด</strong><span>ยังไม่เลือกอัตโนมัติ</span>
+                </div>
+                <div id="recentCurriculumList" class="workspace-recent-curriculum-list"></div>
+              </div>
+              <div class="workspace-selected-heading workspace-existing-curricula-heading">
+                <strong>หลักสูตรที่มี</strong>
+              </div>
+              <div id="coursePickerResults" class="workspace-course-picker"></div>
+              <button class="btn btn-primary workspace-add-course-btn" id="addCourseFromDocument"><i
+                  class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button>
+              <div class="workspace-selected-section">
+                <div class="workspace-selected-heading"><strong>รายการที่เลือกไว้</strong><span
+                    id="selectedCourseHint">ยังไม่ได้เลือกหลักสูตร</span></div>
+                <div id="selectedCourseList" class="workspace-selected-list"></div>
+              </div>
+              <button class="btn btn-primary workspace-save-links" id="saveDocumentLinks">บันทึกข้อมูล</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-curricula">
+          <div class="page-heading">
+            <div>
+              <h1>คลังหลักสูตร</h1>
+              <p>ค้นหาและจัดการข้อมูลหลักสูตร พร้อมตรวจสอบเอกสารรับรองที่เกี่ยวข้อง</p>
+            </div>
+            <div class="heading-actions"><button class="btn btn-primary" id="addCurriculumBtn"><i class="bi bi-plus-lg"
+                  aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button></div>
+          </div>
+          <div class="repository-toolbar surface-card workspace-toolbar">
+            <div class="search-box"><span><i class="bi bi-search" aria-hidden="true"></i></span><input
+                id="curriculumSearch" type="search" placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา…"></div><select
+              id="curriculumFaculty">
+              <option value="">ทุกคณะ/หน่วยงาน</option>
+            </select><select id="curriculumDegree">
+              <option value="">ทุกระดับ</option>
+            </select>
+          </div>
+          <div class="workspace-list-meta"><strong id="curriculumCountLabel">—
+              รายการ</strong><span>เลือกหลักสูตรเพื่อดูข้อมูลและเอกสารรับรอง ก.พ. / ก.ค.ศ.</span></div>
+          <div class="surface-card table-surface">
+            <div class="table-scroll" id="curriculumTableScroll">
+              <table class="data-table workspace-curriculum-table">
+                <colgroup>
+                  <col class="col-row-number">
+                  <col class="col-faculty">
+                  <col class="col-program">
+                  <col class="col-degree">
+                  <col class="col-gp">
+                  <col class="col-kks">
+                  <col class="col-actions">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="text-center">ลำดับ</th>
+                    <th>คณะ/หน่วยงาน</th>
+                    <th>หลักสูตร-สาขาวิชา</th>
+                    <th>ระดับ</th>
+                    <th>เอกสาร ก.พ.</th>
+                    <th>เอกสาร ก.ค.ศ.</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="curriculumRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="curriculaEmpty">
+              <strong>ไม่พบหลักสูตร</strong><span>ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มหลักสูตรใหม่</span><button
+                class="btn btn-outline" type="button" id="addCurriculumFromEmpty"><i class="bi bi-plus-lg"
+                  aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button>
+            </div>
+            <div class="table-footer"><span id="curriculumRange"></span>
+              <div class="pagination" id="curriculumPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-course-detail">
+          <div class="page-heading workspace-detail-heading">
+            <div><button class="text-action" data-go="curricula"><i class="bi bi-arrow-left" aria-hidden="true"></i>
+                กลับไปคลังหลักสูตร</button>
+              <h1 id="courseDetailTitle">รายละเอียดหลักสูตร</h1>
+              <p id="courseDetailSubtitle">ข้อมูลหลักสูตรและประวัติเอกสาร</p>
+            </div>
+            <div class="heading-actions"><button class="btn btn-outline"
+                id="showOriginalDataBtn">ดูข้อมูลต้นฉบับ</button><button class="btn btn-danger"
+                id="deleteCurriculumBtn">ลบจาก Browser</button><button class="btn btn-primary"
+                id="editCurriculumBtn">แก้ไขข้อมูล</button></div>
+          </div>
+          <div class="workspace-course-detail-layout">
+            <article class="surface-card workspace-course-info">
+              <div class="workspace-panel-heading">
+                <div>
+                  <h2>ข้อมูลหลักสูตร</h2>
+                  <p>ค่าแสดงผลปัจจุบัน</p>
+                </div><span id="courseSourceBadge" class="workspace-source-tag">ข้อมูลต้นทาง</span>
+              </div>
+              <div id="courseInfoFields" class="workspace-course-fields"></div>
+              <div class="workspace-original-panel hidden" id="originalDataPanel">
+                <div class="workspace-panel-heading">
+                  <div>
+                    <h2>เปรียบเทียบข้อมูล</h2>
+                    <p>ข้อมูลต้นฉบับเทียบกับข้อมูลปัจจุบัน</p>
+                  </div>
+                </div>
+                <div id="originalCompareRows"></div>
+              </div>
+              <div class="workspace-change-history">
+                <h3>ประวัติการแก้ไข</h3>
+                <div id="courseChangeHistory"></div>
+              </div>
+            </article>
+            <article class="surface-card workspace-course-documents">
+              <div class="workspace-panel-heading">
+                <div>
+                  <h2>เอกสารที่เกี่ยวข้อง</h2>
+                  <p>แสดงหนังสือทุกฉบับที่เชื่อมโยงกับหลักสูตรนี้</p>
+                </div>
+                <div class="heading-actions"><button class="btn btn-primary btn-sm hidden"
+                    id="saveCourseDocumentChanges" type="button"><i class="bi bi-save" aria-hidden="true"></i>
+                    บันทึกข้อมูล</button><button class="btn btn-primary btn-sm" id="linkDocumentToCourse"><i
+                      class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มเอกสาร</button></div>
+              </div>
+              <div id="courseDocumentsList" class="workspace-course-doc-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-quality">
+          <div class="page-heading">
+            <div>
+              <h1>ตรวจสอบและแก้ไขข้อมูล</h1>
+              <p>ตรวจหารายการที่น่าสงสัย โดยไม่แก้ไขข้อมูลต้นฉบับอัตโนมัติ</p>
+            </div><button class="btn btn-outline" id="reloadExcelBtn"><i class="bi bi-arrow-clockwise"
+                aria-hidden="true"></i> อ่าน Excel ใหม่</button>
+          </div>
+          <div class="workspace-quality-intro"><strong>การจัดเก็บข้อมูลต้นแบบ</strong><span>การเพิ่ม แก้ไข
+              และลบหลักสูตรเก็บใน Browser นี้ ไม่ได้เขียนกลับไฟล์ Excel · เมื่อกด “อ่าน Excel ใหม่” ข้อมูลหลักสูตรใน
+              Browser จะถูกแทนด้วยข้อมูลล่าสุดจาก Excel</span></div>
+          <div class="workspace-quality-stats" id="qualityStats"></div>
+          <div class="surface-card workspace-quality-card">
+            <div class="workspace-panel-heading">
+              <div>
+                <h2>รายการที่ควรตรวจสอบ</h2>
+                <p>เลือกแก้ไขทีละรายการหลังตรวจสอบกับเอกสารหลักฐาน</p>
+              </div><select id="qualityFilter">
+                <option value="all">ปัญหาทั้งหมด</option>
+                <option value="missing">ข้อมูลหลักสูตรไม่ครบ</option>
+                <option value="duplicate">อาจเป็นรายการซ้ำ</option>
+                <option value="degree">ระดับปริญญาสะกดไม่สม่ำเสมอ</option>
+                <option value="download">มีข้อความ download แต่ไม่มีลิงก์</option>
+                <option value="url">ลิงก์เอกสารผิดรูปแบบ</option>
+              </select>
+            </div>
+            <div id="qualityRows" class="workspace-quality-list"></div>
+          </div>
+          <div class="surface-card workspace-quality-card workspace-suggestion-card">
+            <div class="workspace-panel-heading">
+              <div>
+                <h2>รายการจากชีต “ชื่อหลักสูตรที่เพิ่มมา”</h2>
+                <p>ตรวจสอบกับทะเบียนหลักสูตรก่อนเพิ่ม เพื่อป้องกันรายการซ้ำ</p>
+              </div>
+            </div>
+            <div id="qualitySuggestionRows" class="workspace-quality-list"></div>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-users">
+          <div class="page-heading">
+            <div>
+              <h1>จัดการผู้ใช้งาน</h1>
+              <p>ผู้ใช้งานและสิทธิ์ของระบบ</p>
+            </div><button class="btn btn-primary" id="addUserBtn"><i class="bi bi-plus-lg" aria-hidden="true"></i>
+              เพิ่มผู้ใช้งาน</button>
+          </div>
+          <div class="surface-card table-surface">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ชื่อผู้ใช้</th>
+                    <th>ชื่อที่แสดง</th>
+                    <th>บทบาท</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="userRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="view-section hidden" id="view-audit">
+          <div class="page-heading">
+            <div>
+              <h1>ประวัติการทำงาน</h1>
+              <p>บันทึกกิจกรรมภายในระบบ</p>
+            </div><button class="btn btn-outline" id="exportAudit"><i class="bi bi-download" aria-hidden="true"></i>
+              ส่งออก CSV</button>
+          </div>
+          <div class="surface-card table-surface">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>วันเวลา</th>
+                    <th>ผู้ใช้งาน</th>
+                    <th>กิจกรรม</th>
+                    <th>รายละเอียด</th>
+                  </tr>
+                </thead>
+                <tbody id="auditRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="view-section hidden" id="view-settings">
+          <div class="page-heading">
+            <div>
+              <h1>ตั้งค่าระบบ</h1>
+              <p>ข้อมูลต้นทางและการจัดเก็บในเครื่องสำหรับต้นแบบ</p>
+            </div>
+          </div>
+          <div class="workspace-settings-grid">
+            <article class="surface-card workspace-card">
+              <h2>แหล่งข้อมูล Excel</h2>
+              <p id="settingsSourceInfo">กำลังตรวจสอบ…</p>
+              <div class="workspace-info-note">วางไฟล์ .xlsx ไว้ในโฟลเดอร์ data แล้วกด “อ่าน Excel ใหม่”
+                ในเมนูตรวจสอบข้อมูล</div><button class="btn btn-outline" data-go="quality">ไปที่ตรวจสอบข้อมูล</button>
+            </article>
+            <article class="surface-card workspace-card">
+              <h2>การจัดเก็บข้อมูลต้นแบบ</h2>
+              <p>ข้อมูลรายการและความสัมพันธ์จัดเก็บใน Local Storage ส่วนไฟล์ PDF ที่เลือกอัปโหลดจัดเก็บใน IndexedDB
+                ของเบราว์เซอร์นี้</p>
+              <div class="workspace-info-note">การใช้งานจริงหลายเครื่องต้องเชื่อมฐานข้อมูลกลาง ระบบยืนยันตัวตน และ
+                Google Drive API</div><button class="btn btn-danger"
+                id="clearPrototypeData">ล้างข้อมูลต้นแบบในเครื่อง</button>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Document create/edit dialog -->
+  <div class="modal-backdrop hidden" id="documentModal" role="dialog" aria-modal="true"
+    aria-labelledby="documentModalTitle">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <h2 id="documentModalTitle">เพิ่มหนังสือเข้าคลังกลาง</h2>
+          <p>จัดเก็บ PDF เพียงครั้งเดียว แล้วเชื่อมโยงกับหลักสูตรได้หลายรายการ</p>
+        </div><button class="modal-close" data-close-modal="documentModal" aria-label="ปิด"><i class="bi bi-x-lg"
+            aria-hidden="true"></i></button>
+      </div>
+      <form class="modal-form" id="documentForm"><input type="hidden" id="documentEditId">
+        <div class="field"><label for="documentTitle">ชื่อเอกสาร / ชื่อหนังสือ <em>*</em></label><input
+            id="documentTitle" required placeholder="เช่น หนังสือแจ้งผลการรับรองหลักสูตร"></div>
+        <div class="form-grid two-col">
+          <div class="field"><label for="documentType">ประเภทเอกสาร</label><select id="documentType">
+              <option value="gp">ก.พ.</option>
+              <option value="kks">ก.ค.ศ.</option>
+              <option value="other">อื่น ๆ</option>
+            </select></div>
+          <div class="field"><label for="documentDate">วันที่หนังสือ</label>
+            <div class="workspace-date-entry"><input id="documentDate" placeholder="ddmmyy หรือวันที่ตามหนังสือ"><label
+                class="workspace-date-picker-button" for="documentDatePicker" title="เลือกวันที่จากปฏิทิน"
+                aria-label="เลือกวันที่หนังสือ"><i class="bi bi-calendar3" aria-hidden="true"></i><input
+                  id="documentDatePicker" type="date" tabindex="-1" aria-label="เลือกวันที่หนังสือ"></label></div>
+          </div>
         </div>
-      </section>
-
-      <section class="view-section hidden" id="view-curricula">
-        <div class="page-heading"><div><h1>คลังหลักสูตร</h1><p>ค้นหาและจัดการข้อมูลหลักสูตร พร้อมตรวจสอบเอกสารรับรองที่เกี่ยวข้อง</p></div><div class="heading-actions"><button class="btn btn-primary" id="addCurriculumBtn"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button></div></div>
-        <div class="repository-toolbar surface-card workspace-toolbar"><div class="search-box"><span><i class="bi bi-search" aria-hidden="true"></i></span><input id="curriculumSearch" type="search" placeholder="ค้นหาชื่อหลักสูตร คณะ หรือระดับปริญญา…"></div><select id="curriculumFaculty"><option value="">ทุกคณะ/หน่วยงาน</option></select><select id="curriculumDegree"><option value="">ทุกระดับ</option></select></div>
-        <div class="workspace-list-meta"><strong id="curriculumCountLabel">— รายการ</strong><span>เลือกหลักสูตรเพื่อดูข้อมูลและเอกสารรับรอง ก.พ. / ก.ค.ศ.</span></div>
-        <div class="surface-card table-surface"><div class="table-scroll" id="curriculumTableScroll"><table class="data-table workspace-curriculum-table"><colgroup><col class="col-row-number"><col class="col-faculty"><col class="col-program"><col class="col-degree"><col class="col-gp"><col class="col-kks"><col class="col-actions"></colgroup><thead><tr><th class="text-center">ลำดับ</th><th>คณะ/หน่วยงาน</th><th>หลักสูตร-สาขาวิชา</th><th>ระดับ</th><th>เอกสาร ก.พ.</th><th>เอกสาร ก.ค.ศ.</th><th>จัดการ</th></tr></thead><tbody id="curriculumRows"></tbody></table></div><div class="empty-state hidden" id="curriculaEmpty"><strong>ไม่พบหลักสูตร</strong><span>ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มหลักสูตรใหม่</span><button class="btn btn-outline" type="button" id="addCurriculumFromEmpty"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มหลักสูตรใหม่</button></div><div class="table-footer"><span id="curriculumRange"></span><div class="pagination" id="curriculumPagination"></div></div></div>
-      </section>
-
-      <section class="view-section hidden" id="view-course-detail">
-        <div class="page-heading workspace-detail-heading"><div><button class="text-action" data-go="curricula"><i class="bi bi-arrow-left" aria-hidden="true"></i> กลับไปคลังหลักสูตร</button><h1 id="courseDetailTitle">รายละเอียดหลักสูตร</h1><p id="courseDetailSubtitle">ข้อมูลหลักสูตรและประวัติเอกสาร</p></div><div class="heading-actions"><button class="btn btn-outline" id="showOriginalDataBtn">ดูข้อมูลต้นฉบับ</button><button class="btn btn-danger" id="deleteCurriculumBtn">ลบจาก Browser</button><button class="btn btn-primary" id="editCurriculumBtn">แก้ไขข้อมูล</button></div></div>
-        <div class="workspace-course-detail-layout"><article class="surface-card workspace-course-info"><div class="workspace-panel-heading"><div><h2>ข้อมูลหลักสูตร</h2><p>ค่าแสดงผลปัจจุบัน</p></div><span id="courseSourceBadge" class="workspace-source-tag">ข้อมูลต้นทาง</span></div><div id="courseInfoFields" class="workspace-course-fields"></div><div class="workspace-original-panel hidden" id="originalDataPanel"><div class="workspace-panel-heading"><div><h2>เปรียบเทียบข้อมูล</h2><p>ข้อมูลต้นฉบับเทียบกับข้อมูลปัจจุบัน</p></div></div><div id="originalCompareRows"></div></div><div class="workspace-change-history"><h3>ประวัติการแก้ไข</h3><div id="courseChangeHistory"></div></div></article>
-          <article class="surface-card workspace-course-documents"><div class="workspace-panel-heading"><div><h2>เอกสารที่เกี่ยวข้อง</h2><p>แสดงหนังสือทุกฉบับที่เชื่อมโยงกับหลักสูตรนี้</p></div><div class="heading-actions"><button class="btn btn-primary btn-sm hidden" id="saveCourseDocumentChanges" type="button"><i class="bi bi-save" aria-hidden="true"></i> บันทึกข้อมูล</button><button class="btn btn-primary btn-sm" id="linkDocumentToCourse"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มเอกสาร</button></div></div><div id="courseDocumentsList" class="workspace-course-doc-list"></div></article></div>
-      </section>
-
-      <section class="view-section hidden" id="view-quality">
-        <div class="page-heading"><div><h1>ตรวจสอบและแก้ไขข้อมูล</h1><p>ตรวจหารายการที่น่าสงสัย โดยไม่แก้ไขข้อมูลต้นฉบับอัตโนมัติ</p></div><button class="btn btn-outline" id="reloadExcelBtn"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> อ่าน Excel ใหม่</button></div>
-        <div class="workspace-quality-intro"><strong>การจัดเก็บข้อมูลต้นแบบ</strong><span>การเพิ่ม แก้ไข และลบหลักสูตรเก็บใน Browser นี้ ไม่ได้เขียนกลับไฟล์ Excel · เมื่อกด “อ่าน Excel ใหม่” ข้อมูลหลักสูตรใน Browser จะถูกแทนด้วยข้อมูลล่าสุดจาก Excel</span></div>
-        <div class="workspace-quality-stats" id="qualityStats"></div>
-        <div class="surface-card workspace-quality-card"><div class="workspace-panel-heading"><div><h2>รายการที่ควรตรวจสอบ</h2><p>เลือกแก้ไขทีละรายการหลังตรวจสอบกับเอกสารหลักฐาน</p></div><select id="qualityFilter"><option value="all">ปัญหาทั้งหมด</option><option value="missing">ข้อมูลหลักสูตรไม่ครบ</option><option value="duplicate">อาจเป็นรายการซ้ำ</option><option value="degree">ระดับปริญญาสะกดไม่สม่ำเสมอ</option><option value="download">มีข้อความ download แต่ไม่มีลิงก์</option><option value="url">ลิงก์เอกสารผิดรูปแบบ</option></select></div><div id="qualityRows" class="workspace-quality-list"></div></div>
-        <div class="surface-card workspace-quality-card workspace-suggestion-card"><div class="workspace-panel-heading"><div><h2>รายการจากชีต “ชื่อหลักสูตรที่เพิ่มมา”</h2><p>ตรวจสอบกับทะเบียนหลักสูตรก่อนเพิ่ม เพื่อป้องกันรายการซ้ำ</p></div></div><div id="qualitySuggestionRows" class="workspace-quality-list"></div></div>
-      </section>
-
-      <section class="view-section hidden" id="view-users"><div class="page-heading"><div><h1>จัดการผู้ใช้งาน</h1><p>ผู้ใช้งานและสิทธิ์ของระบบ</p></div><button class="btn btn-primary" id="addUserBtn"><i class="bi bi-plus-lg" aria-hidden="true"></i> เพิ่มผู้ใช้งาน</button></div><div class="surface-card table-surface"><div class="table-scroll"><table class="data-table"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>บทบาท</th><th>สถานะ</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
-      <section class="view-section hidden" id="view-audit"><div class="page-heading"><div><h1>ประวัติการทำงาน</h1><p>บันทึกกิจกรรมภายในระบบ</p></div><button class="btn btn-outline" id="exportAudit"><i class="bi bi-download" aria-hidden="true"></i> ส่งออก CSV</button></div><div class="surface-card table-surface"><div class="table-scroll"><table class="data-table"><thead><tr><th>วันเวลา</th><th>ผู้ใช้งาน</th><th>กิจกรรม</th><th>รายละเอียด</th></tr></thead><tbody id="auditRows"></tbody></table></div></div></section>
-      <section class="view-section hidden" id="view-settings"><div class="page-heading"><div><h1>ตั้งค่าระบบ</h1><p>ข้อมูลต้นทางและการจัดเก็บในเครื่องสำหรับต้นแบบ</p></div></div><div class="workspace-settings-grid"><article class="surface-card workspace-card"><h2>แหล่งข้อมูล Excel</h2><p id="settingsSourceInfo">กำลังตรวจสอบ…</p><div class="workspace-info-note">วางไฟล์ .xlsx ไว้ในโฟลเดอร์ data แล้วกด “อ่าน Excel ใหม่” ในเมนูตรวจสอบข้อมูล</div><button class="btn btn-outline" data-go="quality">ไปที่ตรวจสอบข้อมูล</button></article><article class="surface-card workspace-card"><h2>การจัดเก็บข้อมูลต้นแบบ</h2><p>ข้อมูลรายการและความสัมพันธ์จัดเก็บใน Local Storage ส่วนไฟล์ PDF ที่เลือกอัปโหลดจัดเก็บใน IndexedDB ของเบราว์เซอร์นี้</p><div class="workspace-info-note">การใช้งานจริงหลายเครื่องต้องเชื่อมฐานข้อมูลกลาง ระบบยืนยันตัวตน และ Google Drive API</div><button class="btn btn-danger" id="clearPrototypeData">ล้างข้อมูลต้นแบบในเครื่อง</button></article></div></section>
+        <div class="field"><label for="documentRefNo">เลขที่หนังสือ</label><input id="documentRefNo"
+            placeholder="เลขที่ / ที่หนังสือ"></div>
+        <div class="field"><label for="documentFile">เลือกไฟล์ PDF</label><input id="documentFile" type="file"
+            accept="application/pdf,.pdf"><small>ไฟล์จะถูกจัดเก็บในคลังกลางของต้นแบบนี้เพียงครั้งเดียว</small>
+          <div class="workspace-file-current" id="documentFileCurrent"></div>
+        </div>
+        <div class="field"><label for="documentUrl">หรือวางลิงก์ Google Drive / URL เดิม</label><input id="documentUrl"
+            type="url" placeholder="https://drive.google.com/file/d/…"><small>เลือกไฟล์ PDF หรือใส่ URL
+            อย่างใดอย่างหนึ่งก็ได้</small></div>
+        <div class="field"><label for="documentNotes">หมายเหตุ</label><textarea id="documentNotes" rows="2"
+            placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button"
+            data-close-modal="documentModal">ยกเลิก</button><button class="btn btn-primary"
+            type="submit">บันทึกเอกสาร</button></div>
+      </form>
     </div>
-  </main>
-</div>
+  </div>
 
-<!-- Document create/edit dialog -->
-<div class="modal-backdrop hidden" id="documentModal" role="dialog" aria-modal="true" aria-labelledby="documentModalTitle"><div class="modal"><div class="modal-heading"><div><h2 id="documentModalTitle">เพิ่มหนังสือเข้าคลังกลาง</h2><p>จัดเก็บ PDF เพียงครั้งเดียว แล้วเชื่อมโยงกับหลักสูตรได้หลายรายการ</p></div><button class="modal-close" data-close-modal="documentModal" aria-label="ปิด"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><form class="modal-form" id="documentForm"><input type="hidden" id="documentEditId"><div class="field"><label for="documentTitle">ชื่อเอกสาร / ชื่อหนังสือ <em>*</em></label><input id="documentTitle" required placeholder="เช่น หนังสือแจ้งผลการรับรองหลักสูตร"></div><div class="form-grid two-col"><div class="field"><label for="documentType">ประเภทเอกสาร</label><select id="documentType"><option value="gp">ก.พ.</option><option value="kks">ก.ค.ศ.</option><option value="other">อื่น ๆ</option></select></div><div class="field"><label for="documentDate">วันที่หนังสือ</label><div class="workspace-date-entry"><input id="documentDate" placeholder="ddmmyy หรือวันที่ตามหนังสือ"><label class="workspace-date-picker-button" for="documentDatePicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่หนังสือ"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="documentDatePicker" type="date" tabindex="-1" aria-label="เลือกวันที่หนังสือ"></label></div></div></div><div class="field"><label for="documentRefNo">เลขที่หนังสือ</label><input id="documentRefNo" placeholder="เลขที่ / ที่หนังสือ"></div><div class="field"><label for="documentFile">เลือกไฟล์ PDF</label><input id="documentFile" type="file" accept="application/pdf,.pdf"><small>ไฟล์จะถูกจัดเก็บในคลังกลางของต้นแบบนี้เพียงครั้งเดียว</small><div class="workspace-file-current" id="documentFileCurrent"></div></div><div class="field"><label for="documentUrl">หรือวางลิงก์ Google Drive / URL เดิม</label><input id="documentUrl" type="url" placeholder="https://drive.google.com/file/d/…"><small>เลือกไฟล์ PDF หรือใส่ URL อย่างใดอย่างหนึ่งก็ได้</small></div><div class="field"><label for="documentNotes">หมายเหตุ</label><textarea id="documentNotes" rows="2" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea></div><div class="modal-actions"><button class="btn btn-outline" type="button" data-close-modal="documentModal">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกเอกสาร</button></div></form></div></div>
+  <!-- Select one document when a curriculum has multiple documents of the same type -->
+  <div class="modal-backdrop hidden" id="courseDocumentPickerModal" role="dialog" aria-modal="true"
+    aria-labelledby="courseDocumentPickerTitle">
+    <div class="modal modal-large">
+      <div class="modal-heading">
+        <div>
+          <h2 id="courseDocumentPickerTitle">เลือกเอกสาร</h2>
+          <p id="courseDocumentPickerSubtitle">เลือกหนังสือที่ต้องการเปิดอ่าน</p>
+        </div><button class="modal-close" data-close-modal="courseDocumentPickerModal" aria-label="ปิด"><i
+            class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-form">
+        <div id="courseDocumentPickerRows" class="workspace-course-document-picker-list"></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button"
+            data-close-modal="courseDocumentPickerModal">ปิด</button></div>
+      </div>
+    </div>
+  </div>
 
-<!-- Select one document when a curriculum has multiple documents of the same type -->
-<div class="modal-backdrop hidden" id="courseDocumentPickerModal" role="dialog" aria-modal="true" aria-labelledby="courseDocumentPickerTitle"><div class="modal modal-large"><div class="modal-heading"><div><h2 id="courseDocumentPickerTitle">เลือกเอกสาร</h2><p id="courseDocumentPickerSubtitle">เลือกหนังสือที่ต้องการเปิดอ่าน</p></div><button class="modal-close" data-close-modal="courseDocumentPickerModal" aria-label="ปิด"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><div class="modal-form"><div id="courseDocumentPickerRows" class="workspace-course-document-picker-list"></div><div class="modal-actions"><button class="btn btn-outline" type="button" data-close-modal="courseDocumentPickerModal">ปิด</button></div></div></div></div>
+  <!-- Curriculum create/edit dialog -->
+  <div class="modal-backdrop hidden" id="curriculumModal" role="dialog" aria-modal="true"
+    aria-labelledby="curriculumModalTitle">
+    <div class="modal modal-large">
+      <div class="modal-heading">
+        <div>
+          <h2 id="curriculumModalTitle">เพิ่มหลักสูตรใหม่</h2>
+          <p>เพิ่มรายการใหม่ในทะเบียนหลักสูตร</p>
+        </div><button class="modal-close" data-close-modal="curriculumModal" aria-label="ปิด"><i class="bi bi-x-lg"
+            aria-hidden="true"></i></button>
+      </div>
+      <form class="modal-form" id="curriculumForm"><input type="hidden" id="curriculumEditId">
+        <div class="field"><label for="editFaculty">คณะ/หน่วยงาน <em>*</em></label><input id="editFaculty"
+            list="facultySuggestions" autocomplete="off" placeholder="เลือกจากรายการหรือพิมพ์ชื่อคณะ/หน่วยงาน"
+            required><datalist id="facultySuggestions"></datalist><small>เลือกจากรายชื่อที่มี
+            หรือพิมพ์ชื่อใหม่ได้</small></div>
+        <div class="field"><label for="editProgram">หลักสูตร-สาขาวิชา <em>*</em></label><input id="editProgram"
+            list="programSuggestions" autocomplete="off" placeholder="ค้นหาชื่อหลักสูตรเดิมหรือพิมพ์ชื่อใหม่"
+            required><datalist id="programSuggestions"></datalist><small>พิมพ์เพื่อค้นหารายการเดิม
+            หรือกรอกชื่อหลักสูตรใหม่ได้</small></div>
+        <div class="field"><label for="editDegree">ระดับปริญญา</label><input id="editDegree" list="degreeSuggestions"
+            autocomplete="off" placeholder="เลือกระดับหรือพิมพ์ค่าอื่น"><datalist id="degreeSuggestions"></datalist>
+        </div>
+        <div class="form-grid two-col">
+          <div class="field"><label for="editAcademicCommittee">คณะกรรมการวิชาการ</label>
+            <div class="workspace-date-entry"><input id="editAcademicCommittee" type="text" inputmode="text"
+                autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button"
+                for="editAcademicCommitteePicker" title="เลือกวันที่จากปฏิทิน"
+                aria-label="เลือกวันที่ คณะกรรมการวิชาการ"><i class="bi bi-calendar3" aria-hidden="true"></i><input
+                  id="editAcademicCommitteePicker" type="date" tabindex="-1"
+                  aria-label="เลือกวันที่ คณะกรรมการวิชาการ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้
+              หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small>
+          </div>
+          <div class="field"><label for="editCouncilApproved">สภาฯ อนุมัติ</label>
+            <div class="workspace-date-entry"><input id="editCouncilApproved" type="text" inputmode="text"
+                autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button"
+                for="editCouncilApprovedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ สภาฯ อนุมัติ"><i
+                  class="bi bi-calendar3" aria-hidden="true"></i><input id="editCouncilApprovedPicker" type="date"
+                  tabindex="-1" aria-label="เลือกวันที่ สภาฯ อนุมัติ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้
+              หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small>
+          </div>
+          <div class="field field-wide"><label for="editMinistryAcknowledged">ทบวงฯ / สกอ. / อว. รับทราบ</label>
+            <div class="workspace-date-entry"><input id="editMinistryAcknowledged" type="text" inputmode="text"
+                autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button"
+                for="editMinistryAcknowledgedPicker" title="เลือกวันที่จากปฏิทิน"
+                aria-label="เลือกวันที่ ทบวงฯ / สกอ. / อว. รับทราบ"><i class="bi bi-calendar3"
+                  aria-hidden="true"></i><input id="editMinistryAcknowledgedPicker" type="date" tabindex="-1"
+                  aria-label="เลือกวันที่ ทบวงฯ / สกอ. / อว. รับทราบ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้
+              หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small>
+          </div>
+          <div class="field"><label for="editGpCertified">ก.พ. รับรอง</label>
+            <div class="workspace-date-entry"><input id="editGpCertified" type="text" inputmode="text"
+                autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button"
+                for="editGpCertifiedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ ก.พ. รับรอง"><i
+                  class="bi bi-calendar3" aria-hidden="true"></i><input id="editGpCertifiedPicker" type="date"
+                  tabindex="-1" aria-label="เลือกวันที่ ก.พ. รับรอง"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้
+              หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small>
+          </div>
+          <div class="field"><label for="editKksCertified">ก.ค.ศ. รับรอง</label>
+            <div class="workspace-date-entry"><input id="editKksCertified" type="text" inputmode="text"
+                autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button"
+                for="editKksCertifiedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ ก.ค.ศ. รับรอง"><i
+                  class="bi bi-calendar3" aria-hidden="true"></i><input id="editKksCertifiedPicker" type="date"
+                  tabindex="-1" aria-label="เลือกวันที่ ก.ค.ศ. รับรอง"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้
+              หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small>
+          </div>
+          <div class="field field-wide"><label for="editRemarks">หมายเหตุ</label><textarea id="editRemarks"
+              rows="2"></textarea></div>
+        </div>
+        <div class="workspace-date-guidance">ช่องวันที่รองรับการพิมพ์แบบ ddmmyy และการเลือกจากปฏิทิน
+          หากข้อมูลต้นฉบับมีเลขที่หนังสือหรือข้อความประกอบ สามารถเก็บข้อความเหล่านั้นไว้ในช่องเดียวกันได้</div>
+        <div class="form-grid two-col field-wide">
+          <div class="field"><label for="editEvidenceGpDocId">เอกสาร ก.พ. (ถ้ามี)</label><select
+              id="editEvidenceGpDocId">
+              <option value="">ไม่ระบุเอกสาร ก.พ.</option>
+            </select></div>
+          <div class="field"><label for="editEvidenceKksDocId">เอกสาร ก.ค.ศ. (ถ้ามี)</label><select
+              id="editEvidenceKksDocId">
+              <option value="">ไม่ระบุเอกสาร ก.ค.ศ.</option>
+            </select></div>
+        </div>
+        <div class="workspace-original-edit hidden" id="editOriginalHint"></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button"
+            data-close-modal="curriculumModal">ยกเลิก</button><button class="btn btn-primary"
+            type="submit">บันทึกข้อมูล</button></div>
+      </form>
+    </div>
+  </div>
 
-<!-- Curriculum create/edit dialog -->
-<div class="modal-backdrop hidden" id="curriculumModal" role="dialog" aria-modal="true" aria-labelledby="curriculumModalTitle"><div class="modal modal-large"><div class="modal-heading"><div><h2 id="curriculumModalTitle">เพิ่มหลักสูตรใหม่</h2><p>เพิ่มรายการใหม่ในทะเบียนหลักสูตร</p></div><button class="modal-close" data-close-modal="curriculumModal" aria-label="ปิด"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><form class="modal-form" id="curriculumForm"><input type="hidden" id="curriculumEditId"><div class="field"><label for="editFaculty">คณะ/หน่วยงาน <em>*</em></label><input id="editFaculty" list="facultySuggestions" autocomplete="off" placeholder="เลือกจากรายการหรือพิมพ์ชื่อคณะ/หน่วยงาน" required><datalist id="facultySuggestions"></datalist><small>เลือกจากรายชื่อที่มี หรือพิมพ์ชื่อใหม่ได้</small></div><div class="field"><label for="editProgram">หลักสูตร-สาขาวิชา <em>*</em></label><input id="editProgram" list="programSuggestions" autocomplete="off" placeholder="ค้นหาชื่อหลักสูตรเดิมหรือพิมพ์ชื่อใหม่" required><datalist id="programSuggestions"></datalist><small>พิมพ์เพื่อค้นหารายการเดิม หรือกรอกชื่อหลักสูตรใหม่ได้</small></div><div class="field"><label for="editDegree">ระดับปริญญา</label><input id="editDegree" list="degreeSuggestions" autocomplete="off" placeholder="เลือกระดับหรือพิมพ์ค่าอื่น"><datalist id="degreeSuggestions"></datalist></div><div class="form-grid two-col"><div class="field"><label for="editAcademicCommittee">คณะกรรมการวิชาการ</label><div class="workspace-date-entry"><input id="editAcademicCommittee" type="text" inputmode="text" autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button" for="editAcademicCommitteePicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ คณะกรรมการวิชาการ"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="editAcademicCommitteePicker" type="date" tabindex="-1" aria-label="เลือกวันที่ คณะกรรมการวิชาการ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้ หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small></div><div class="field"><label for="editCouncilApproved">สภาฯ อนุมัติ</label><div class="workspace-date-entry"><input id="editCouncilApproved" type="text" inputmode="text" autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button" for="editCouncilApprovedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ สภาฯ อนุมัติ"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="editCouncilApprovedPicker" type="date" tabindex="-1" aria-label="เลือกวันที่ สภาฯ อนุมัติ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้ หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small></div><div class="field field-wide"><label for="editMinistryAcknowledged">ทบวงฯ / สกอ. / อว. รับทราบ</label><div class="workspace-date-entry"><input id="editMinistryAcknowledged" type="text" inputmode="text" autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button" for="editMinistryAcknowledgedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ ทบวงฯ / สกอ. / อว. รับทราบ"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="editMinistryAcknowledgedPicker" type="date" tabindex="-1" aria-label="เลือกวันที่ ทบวงฯ / สกอ. / อว. รับทราบ"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้ หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small></div><div class="field"><label for="editGpCertified">ก.พ. รับรอง</label><div class="workspace-date-entry"><input id="editGpCertified" type="text" inputmode="text" autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button" for="editGpCertifiedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ ก.พ. รับรอง"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="editGpCertifiedPicker" type="date" tabindex="-1" aria-label="เลือกวันที่ ก.พ. รับรอง"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้ หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small></div><div class="field"><label for="editKksCertified">ก.ค.ศ. รับรอง</label><div class="workspace-date-entry"><input id="editKksCertified" type="text" inputmode="text" autocomplete="off" placeholder="ddmmyy หรือข้อมูลตามหนังสือ"><label class="workspace-date-picker-button" for="editKksCertifiedPicker" title="เลือกวันที่จากปฏิทิน" aria-label="เลือกวันที่ ก.ค.ศ. รับรอง"><i class="bi bi-calendar3" aria-hidden="true"></i><input id="editKksCertifiedPicker" type="date" tabindex="-1" aria-label="เลือกวันที่ ก.ค.ศ. รับรอง"></label></div><small>พิมพ์วันที่แบบ ddmmyy ได้ หรือเลือกจากปฏิทิน · เก็บเลขที่/ข้อความอ้างอิงต่อท้ายได้</small></div><div class="field field-wide"><label for="editRemarks">หมายเหตุ</label><textarea id="editRemarks" rows="2"></textarea></div></div><div class="workspace-date-guidance">ช่องวันที่รองรับการพิมพ์แบบ ddmmyy และการเลือกจากปฏิทิน หากข้อมูลต้นฉบับมีเลขที่หนังสือหรือข้อความประกอบ สามารถเก็บข้อความเหล่านั้นไว้ในช่องเดียวกันได้</div><div class="form-grid two-col field-wide"><div class="field"><label for="editEvidenceGpDocId">เอกสาร ก.พ. (ถ้ามี)</label><select id="editEvidenceGpDocId"><option value="">ไม่ระบุเอกสาร ก.พ.</option></select></div><div class="field"><label for="editEvidenceKksDocId">เอกสาร ก.ค.ศ. (ถ้ามี)</label><select id="editEvidenceKksDocId"><option value="">ไม่ระบุเอกสาร ก.ค.ศ.</option></select></div></div><div class="workspace-original-edit hidden" id="editOriginalHint"></div><div class="modal-actions"><button class="btn btn-outline" type="button" data-close-modal="curriculumModal">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกข้อมูล</button></div></form></div></div>
+  <div class="modal-backdrop hidden" id="pdfModal" role="dialog" aria-modal="true">
+    <div class="modal modal-wide">
+      <div class="modal-heading">
+        <div>
+          <h2 id="pdfModalTitle">เอกสาร PDF</h2>
+          <p id="pdfModalSubtitle"></p>
+        </div><button class="modal-close" data-close-modal="pdfModal" aria-label="ปิด"><i class="bi bi-x-lg"
+            aria-hidden="true"></i></button>
+      </div>
+      <div class="pdf-viewer" id="pdfModalViewer"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="userModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <h2>เพิ่มผู้ใช้งาน</h2>
+          <p>ต้นแบบสำหรับจัดการรายชื่อและบทบาท</p>
+        </div><button class="modal-close" data-close-modal="userModal" aria-label="ปิด"><i class="bi bi-x-lg"
+            aria-hidden="true"></i></button>
+      </div>
+      <form class="modal-form" id="userForm">
+        <div class="field"><label for="newUsername">ชื่อผู้ใช้</label><input id="newUsername" required></div>
+        <div class="field"><label for="newDisplayName">ชื่อที่แสดง</label><input id="newDisplayName" required></div>
+        <div class="field"><label for="newPassword">รหัสผ่าน</label><input id="newPassword" type="password" required>
+        </div>
+        <div class="field"><label for="newRole">บทบาท</label><select id="newRole">
+            <option value="staff">Staff</option>
+            <option value="admin">IT Administrator</option>
+          </select></div>
+        <div class="modal-actions"><button class="btn btn-outline" type="button"
+            data-close-modal="userModal">ยกเลิก</button><button class="btn btn-primary">เพิ่มผู้ใช้งาน</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/seed-data.js"></script>
+  <script src="assets/js/workspace.js"></script>
+</body>
 
-<div class="modal-backdrop hidden" id="pdfModal" role="dialog" aria-modal="true"><div class="modal modal-wide"><div class="modal-heading"><div><h2 id="pdfModalTitle">เอกสาร PDF</h2><p id="pdfModalSubtitle"></p></div><button class="modal-close" data-close-modal="pdfModal" aria-label="ปิด"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><div class="pdf-viewer" id="pdfModalViewer"></div></div></div>
-<div class="modal-backdrop hidden" id="userModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-heading"><div><h2>เพิ่มผู้ใช้งาน</h2><p>ต้นแบบสำหรับจัดการรายชื่อและบทบาท</p></div><button class="modal-close" data-close-modal="userModal" aria-label="ปิด"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div><form class="modal-form" id="userForm"><div class="field"><label for="newUsername">ชื่อผู้ใช้</label><input id="newUsername" required></div><div class="field"><label for="newDisplayName">ชื่อที่แสดง</label><input id="newDisplayName" required></div><div class="field"><label for="newPassword">รหัสผ่าน</label><input id="newPassword" type="password" required></div><div class="field"><label for="newRole">บทบาท</label><select id="newRole"><option value="staff">Staff</option><option value="admin">IT Administrator</option></select></div><div class="modal-actions"><button class="btn btn-outline" type="button" data-close-modal="userModal">ยกเลิก</button><button class="btn btn-primary">เพิ่มผู้ใช้งาน</button></div></form></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/seed-data.js"></script><script src="assets/js/workspace.js"></script>
-</body></html>
+</html>

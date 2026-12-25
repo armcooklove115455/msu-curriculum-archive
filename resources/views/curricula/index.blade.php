@@ -74,7 +74,8 @@
             </section>
 
             {{-- Results Summary Bar --}}
-            <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1 flex-shrink-0">
+            <section
+                class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1 flex-shrink-0">
                 <h6 class="mb-0 fw-bold" style="color: var(--msu-text-bold);" aria-live="polite" aria-atomic="true">
                     พบ <span data-curriculum-result-count>{{ number_format($curriculumCount) }}</span> หลักสูตร
                 </h6>
@@ -109,13 +110,16 @@
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">คณะ/หน่วยงาน</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">หลักสูตร-สาขาวิชา</th>
                                 <th scope="col" class="position-sticky top-0 bg-body-tertiary z-1">ระดับ</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.พ.
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร
+                                    ก.พ.
                                 </th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร ก.ค.ศ.
+                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">เอกสาร
+                                    ก.ค.ศ.
                                 </th>
 
                                 @if ($isWorkspace)
-                                    <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ</th>
+                                    <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ
+                                    </th>
                                 @endif
                             </tr>
                         </thead>
@@ -158,9 +162,11 @@
 
                                 @foreach ($curricula as $curriculum)
                                     <tr data-curriculum-row data-faculty="{{ $curriculum->faculty }}"
-                                        data-name="{{ $curriculum->name }}" data-degree-level="{{ $curriculum->degree_level }}">
+                                        data-name="{{ $curriculum->name }}"
+                                        data-degree-level="{{ $curriculum->degree_level }}">
 
-                                        <th scope="row" class="text-center fw-semibold text-secondary" data-curriculum-number>
+                                        <th scope="row" class="text-center fw-semibold text-secondary"
+                                            data-curriculum-number>
                                             {{ $loop->iteration }}
                                         </th>
 
@@ -210,12 +216,14 @@
                                             <td class="text-center">
                                                 <div class="d-inline-flex gap-1">
 
-                                                    <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                    <button type="button"
+                                                        class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
                                                         title="ดูรายละเอียด" aria-label="ดูรายละเอียด">
                                                         <i class="bi bi-eye"></i>
                                                     </button>
 
-                                                    <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
+                                                    <button type="button"
+                                                        class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
                                                         title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
                                                         <i class="bi bi-pencil"></i>
                                                     </button>
@@ -258,8 +266,8 @@
                                 <input type="number" name="page" min="1" step="1"
                                     max="{{ max(1, (int) ceil($curriculumCount / 10)) }}"
                                     class="form-control form-control-sm rounded-3 text-center"
-                                    style="width: 68px; height: 34px;" placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ"
-                                    required>
+                                    style="width: 68px; height: 34px;" placeholder="หน้า"
+                                    aria-label="กระโดดไปหน้าที่ระบุ" required>
 
                                 <span class="small text-nowrap text-secondary">
                                     / <span
