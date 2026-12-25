@@ -9,7 +9,8 @@
         <div class="d-flex flex-column gap-3 flex-grow-1 overflow-hidden" style="min-height: 0;">
 
             {{-- Page Header --}}
-            <header class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
+            <header
+                class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
 
                 <div class="d-flex flex-column gap-2">
                     <h1 class="h3 fw-bold mb-0">คลังเอกสาร</h1>
@@ -29,9 +30,7 @@
             <section class="card border rounded-3 flex-shrink-0">
 
                 <div class="card-body p-2">
-                    <div id="documentFilters"
-                        role="search"
-                        aria-label="ค้นหาและกรองเอกสาร"
+                    <div id="documentFilters" role="search" aria-label="ค้นหาและกรองเอกสาร"
                         class="d-flex flex-column flex-md-row gap-2">
 
                         {{-- Search Input --}}
@@ -40,21 +39,15 @@
                                 <i class="bi bi-search" style="color: #9E9D94"></i>
                             </span>
 
-                            <input type="search"
-                                id="documentSearch"
-                                name="search"
+                            <input type="search" id="documentSearch" name="search"
                                 class="form-control border-start-0 rounded-end-3 ps-0"
-                                placeholder="ค้นหาชื่อหนังสือ เลขที่หนังสือ หรือชื่อไฟล์..."
-                                autocomplete="off"
+                                placeholder="ค้นหาชื่อหนังสือ เลขที่หนังสือ หรือชื่อไฟล์..." autocomplete="off"
                                 aria-label="ค้นหาเอกสาร">
                         </div>
 
                         {{-- Document Category Filter --}}
-                        <select id="documentCategory"
-                            name="category"
-                            class="form-select rounded-3 w-auto py-2"
-                            style="min-width: 180px; color: var(--msu-ink-2);"
-                            aria-label="กรองตามประเภทเอกสาร">
+                        <select id="documentCategory" name="category" class="form-select rounded-3 w-auto py-2"
+                            style="min-width: 180px; color: var(--msu-ink-2);" aria-label="กรองตามประเภทเอกสาร">
 
                             <option value="">เอกสารทุกประเภท</option>
                             <option value="gp">ก.พ.</option>
@@ -64,11 +57,8 @@
                         </select>
 
                         {{-- Document Link State Filter --}}
-                        <select id="documentLinkState"
-                            name="link_state"
-                            class="form-select rounded-3 w-auto py-2"
-                            style="min-width: 180px; color: var(--msu-ink-2);"
-                            aria-label="กรองตามสถานะการเชื่อมโยง">
+                        <select id="documentLinkState" name="link_state" class="form-select rounded-3 w-auto py-2"
+                            style="min-width: 180px; color: var(--msu-ink-2);" aria-label="กรองตามสถานะการเชื่อมโยง">
 
                             <option value="">ทุกสถานะ</option>
                             <option value="linked">เชื่อมโยงแล้ว</option>
@@ -78,6 +68,22 @@
 
                     </div>
                 </div>
+
+            </section>
+
+            {{-- Results Summary Bar --}}
+            <section
+                class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1 px-1 flex-shrink-0">
+
+                <h6 class="mb-0 fw-bold" style="color: var(--msu-text-bold);" aria-live="polite" aria-atomic="true">
+
+                    <span data-document-result-count>413</span> รายการ
+
+                </h6>
+
+                <p class="mb-0 small" style="color: var(--msu-muted);">
+                    เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร
+                </p>
 
             </section>
 

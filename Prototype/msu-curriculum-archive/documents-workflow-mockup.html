@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#333432">
+    <title>คลังเอกสาร | MSU Curriculum Archive — UI Mockup</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --msu-yellow: #ffcf24;
+            --msu-yellow-deep: #e2ad00;
+            --msu-yellow-soft: #fff6d8;
+            --msu-ink: #33332f;
+            --msu-ink-2: #494949;
+            --msu-text: #353535;
+            --msu-muted: #858585;
+            --msu-canvas: #f6f6f3;
+            --msu-border: #e9e8e3;
+            --msu-sidebar: #333432;
+            --msu-success: #21835e;
+            --msu-danger: #bd4848;
+            --sidebar-width: 252px;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; }
+        body {
+            margin: 0;
+            color: var(--msu-text);
+            background: var(--msu-canvas);
+            font: 14px/1.55 "IBM Plex Sans Thai", Tahoma, sans-serif;
+        }
+        button, input, select, textarea { font: inherit; }
+        .app-shell { min-height: 100vh; }
+        .workspace-sidebar {
+            --bs-offcanvas-width: var(--sidebar-width);
+            width: var(--sidebar-width);
+            background: var(--msu-sidebar);
+            color: #fff;
+            border: 0;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 8px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            color: #fff;
+            text-decoration: none;
+        }
+        .brand-seal {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--msu-yellow);
+            color: var(--msu-ink);
+            font-weight: 700;
+        }
+        .sidebar-brand strong { display: block; font-size: 13px; line-height: 1.35; }
+        .sidebar-brand small { color: #bdbdb5; font-size: 9px; letter-spacing: .08em; }
+        .sidebar-caption {
+            margin: 23px 10px 8px;
+            color: #aaa99f;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .08em;
+        }
+        .workspace-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 9px 12px;
+            color: #f1f1ec;
+            border-radius: 9px;
+            text-decoration: none;
+            transition: background-color .15s, color .15s;
+        }
+        .workspace-nav-link:hover { color: #fff; background: rgba(255,255,255,.09); }
+        .workspace-nav-link.active { color: var(--msu-ink); background: var(--msu-yellow); font-weight: 700; }
+        .workspace-nav-link i { font-size: 18px; }
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 16px 10px 4px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            color: #bdbdb5;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+        .main-column { min-width: 0; min-height: 100vh; }
+        .mobile-workspace-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 58px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid var(--msu-border);
+            backdrop-filter: blur(10px);
+        }
+        .mobile-workspace-bar .btn { border-color: var(--msu-border); }
+        .page-container {
+            width: 100%;
+            max-width: 1600px;
+            min-height: calc(100vh - 58px);
+            margin: 0 auto;
+            padding: 27px 32px 36px;
+        }
+        .page-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 19px;
+        }
+        .page-heading h1 {
+            margin: 0 0 4px;
+            color: var(--msu-ink);
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .page-heading h1::before {
+            display: inline-block;
+            width: 7px;
+            height: .72em;
+            margin-right: .55em;
+            border-radius: 1px;
+            background: var(--msu-yellow);
+            vertical-align: .02em;
+            content: "";
+        }
+        .page-heading p { margin: 0; color: var(--msu-muted); font-size: 13px; }
+        .btn-msu-primary {
+            --bs-btn-color: var(--msu-ink);
+            --bs-btn-bg: var(--msu-yellow);
+            --bs-btn-border-color: var(--msu-yellow);
+            --bs-btn-hover-color: var(--msu-ink);
+            --bs-btn-hover-bg: #f2c01c;
+            --bs-btn-hover-border-color: #f2c01c;
+            --bs-btn-active-bg: var(--msu-yellow-deep);
+            --bs-btn-active-border-color: var(--msu-yellow-deep);
+            font-weight: 600;
+        }
+        .btn-msu-outline {
+            --bs-btn-color: var(--msu-ink-2);
+            --bs-btn-bg: #fff;
+            --bs-btn-border-color: var(--msu-border);
+            --bs-btn-hover-color: var(--msu-ink);
+            --bs-btn-hover-bg: #faf9f4;
+            --bs-btn-hover-border-color: #d8d5ca;
+        }
+        .toolbar-card, .surface-card {
+            border: 1px solid var(--msu-border);
+            border-radius: 11px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(40,40,30,.025);
+        }
+        .toolbar-card { padding: 9px; margin-bottom: 13px; }
+        .toolbar-card .form-control, .toolbar-card .form-select {
+            min-height: 42px;
+            border-color: #e7e5de;
+            border-radius: 8px;
+            color: #5e5d55;
+            font-size: 13px;
+        }
+        .toolbar-card .input-group-text {
+            min-width: 43px;
+            justify-content: center;
+            background: #fff;
+            border-color: #e7e5de;
+            border-right: 0;
+            border-radius: 8px 0 0 8px;
+            color: #9e9d94;
+        }
+        .toolbar-card .input-group .form-control { border-left: 0; border-radius: 0 8px 8px 0; }
+        .form-control:focus, .form-select:focus {
+            border-color: #d3a900;
+            box-shadow: 0 0 0 .2rem rgba(255,207,36,.16);
+        }
+        .results-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 2px 12px;
+        }
+        .results-summary strong { color: #5a554d; font-size: 14px; }
+        .results-summary span { color: var(--msu-muted); font-size: 12px; }
+        .view-switch .btn { font-size: 12px; }
+        .document-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+        .document-card {
+            display: flex;
+            gap: 13px;
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--msu-border);
+            border-radius: 11px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(45,42,25,.025);
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+        .document-card:hover { border-color: #d8c36c; box-shadow: 0 6px 18px rgba(45,42,25,.07); transform: translateY(-1px); }
+        .pdf-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 48px;
+            border-radius: 9px;
+            background: #fff0ef;
+            color: #bd5148;
+            font-size: 23px;
+        }
+        .document-card-main { min-width: 0; flex: 1; }
+        .document-card-title { display: block; margin: 0 0 6px; color: #42423b; font-size: 14px; font-weight: 700; line-height: 1.45; }
+        .document-file-name { overflow: hidden; color: #929187; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+        .document-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .document-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #f0efe9; }
+        .document-relations { color: #77766e; font-size: 11px; }
+        .type-pill, .status-pill, .faculty-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .type-pill { background: #fff6d8; color: #816600; }
+        .type-pill.kks { background: #edf3ff; color: #4d679b; }
+        .type-pill.other { background: #f1f1ed; color: #77766e; }
+        .status-pill.linked { background: #edf7f1; color: #21835e; }
+        .status-pill.unlinked { background: #fff1e9; color: #a65b3e; }
+        .faculty-pill { background: #f2f3f5; color: #60636a; font-weight: 500; }
+        .empty-state { padding: 54px 20px; text-align: center; border: 1px dashed #dcd9cf; border-radius: 12px; background: rgba(255,255,255,.65); }
+        .empty-state i { display: block; margin-bottom: 12px; color: #aaa69a; font-size: 34px; }
+        .empty-state strong { display: block; margin-bottom: 4px; color: #56554e; font-size: 15px; }
+        .empty-state span { display: block; margin-bottom: 15px; color: #929187; font-size: 12px; }
+        .folder-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+        .faculty-folder {
+            width: 100%;
+            padding: 17px;
+            border: 1px solid var(--msu-border);
+            border-radius: 11px;
+            background: #fff;
+            text-align: left;
+            transition: border-color .15s, box-shadow .15s, transform .15s;
+        }
+        .faculty-folder:hover { border-color: #d8c36c; box-shadow: 0 5px 16px rgba(45,42,25,.06); transform: translateY(-1px); }
+        .faculty-folder-icon { color: #d6a900; font-size: 29px; }
+        .faculty-folder strong { display: block; margin: 8px 0 3px; color: #484840; font-size: 13px; }
+        .faculty-folder small { color: #929187; font-size: 11px; }
+        .detail-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 0; border: 0; background: transparent; color: #8b6d00; font-size: 12px; font-weight: 600; }
+        .detail-layout { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(340px,.9fr); gap: 16px; align-items: start; }
+        .preview-card, .detail-panel { overflow: hidden; border: 1px solid var(--msu-border); border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgba(40,40,30,.025); }
+        .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--msu-border); }
+        .panel-heading strong { display: block; color: #4a4a43; font-size: 13px; }
+        .panel-heading small { color: #929187; font-size: 11px; }
+        .pdf-preview-stage { display: flex; align-items: flex-start; justify-content: center; min-height: 610px; padding: 23px; overflow: auto; background: #e9e9e6; }
+        .pdf-mock-page {
+            width: min(100%,560px);
+            min-height: 720px;
+            padding: 48px 48px;
+            background: #fff;
+            box-shadow: 0 4px 18px rgba(0,0,0,.12);
+            color: #303030;
+        }
+        .pdf-mock-page .mock-seal { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 19px; border: 1px solid #bbb; border-radius: 50%; color: #777; font-size: 11px; }
+        .pdf-mock-page h4 { margin: 0 0 5px; text-align: center; font-size: 17px; font-weight: 700; }
+        .pdf-mock-page p { margin: 0 0 12px; text-align: center; color: #777; font-size: 10px; }
+        .pdf-mock-page .mock-line { height: 7px; margin: 14px 0; border-radius: 3px; background: #ededed; }
+        .pdf-mock-page .mock-line.short { width: 65%; }
+        .pdf-mock-page .mock-paragraph { margin: 24px 0; color: #555; font-size: 11px; line-height: 2.1; text-align: justify; }
+        .pdf-mock-page .mock-signature { width: 160px; margin: 60px 18px 0 auto; color: #777; font-size: 10px; text-align: center; }
+        .preview-frame { width: 100%; min-height: 610px; border: 0; background: #d8d8d8; }
+        .detail-body { padding: 16px; }
+        .detail-document-title { margin: 0 0 7px; color: #3e3e38; font-size: 17px; font-weight: 700; line-height: 1.5; }
+        .detail-meta-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 13px 0 17px; }
+        .detail-meta-item small { display: block; margin-bottom: 3px; color: #96958c; font-size: 10px; }
+        .detail-meta-item strong { color: #55554d; font-size: 12px; font-weight: 600; }
+        .section-divider { margin: 15px 0; border: 0; border-top: 1px solid #efeee8; opacity: 1; }
+        .linked-course-group { margin-bottom: 12px; }
+        .linked-course-faculty { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: #56554e; font-size: 12px; font-weight: 700; }
+        .linked-course-item { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid #efeee8; border-radius: 8px; background: #fff; }
+        .linked-course-item + .linked-course-item { margin-top: 6px; }
+        .linked-course-item .course-copy { min-width: 0; flex: 1; }
+        .linked-course-item strong { display: block; color: #55554d; font-size: 11px; line-height: 1.5; }
+        .linked-course-item small { color: #929187; font-size: 10px; }
+        .linked-course-item .btn { flex: 0 0 auto; padding: 3px 7px; }
+        .folder-note { display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; border: 1px solid #f0e7bf; border-radius: 9px; background: #fffdf3; color: #7c6b2e; font-size: 11px; }
+        .modal-header { border-bottom-color: var(--msu-border); }
+        .modal-footer { border-top-color: var(--msu-border); }
+        .modal-title { color: #3f3f39; font-size: 18px; font-weight: 700; }
+        .modal-subtitle { margin-top: 2px; color: #929187; font-size: 12px; }
+        .form-label { margin-bottom: 5px; color: #55554d; font-size: 12px; font-weight: 600; }
+        .form-text { color: #96958c; font-size: 10px; }
+        .form-control, .form-select { min-height: 41px; border-color: #e5e3dc; border-radius: 8px; font-size: 13px; }
+        textarea.form-control { min-height: 82px; }
+        .source-option {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            min-height: 74px;
+            padding: 12px;
+            border: 1px solid var(--msu-border);
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .source-option:has(input:checked) { border-color: #d5ad19; background: #fffdf3; box-shadow: 0 0 0 2px rgba(255,207,36,.12); }
+        .source-option i { color: #8c7a39; font-size: 20px; }
+        .source-option strong { display: block; color: #4d4d46; font-size: 12px; }
+        .source-option small { display: block; margin-top: 2px; color: #929187; font-size: 10px; }
+        .selected-file-box { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--msu-border); border-radius: 9px; background: #fafaf8; }
+        .selected-file-box i { color: #bd5148; font-size: 22px; }
+        .selected-file-box .file-copy { min-width: 0; flex: 1; }
+        .selected-file-box strong { display: block; overflow: hidden; color: #55554d; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+        .selected-file-box small { color: #929187; font-size: 10px; }
+        .upload-progress { height: 6px; border-radius: 10px; }
+        .course-picker-list { max-height: 310px; overflow: auto; border: 1px solid var(--msu-border); border-radius: 9px; }
+        .course-picker-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f1f0eb; }
+        .course-picker-row:last-child { border-bottom: 0; }
+        .course-picker-row strong { display: block; color: #52524b; font-size: 12px; }
+        .course-picker-row small { color: #929187; font-size: 10px; }
+        .toast-container { z-index: 1100; }
+        .mockup-note { color: #96958c; font-size: 10px; }
+        .hidden { display: none !important; }
+
+        @media (min-width: 992px) {
+            .app-shell { display: flex; }
+            .workspace-sidebar { position: sticky; top: 0; flex: 0 0 var(--sidebar-width); height: 100vh; }
+            .workspace-sidebar .offcanvas-body { overflow-y: auto; }
+            .main-column { flex: 1; }
+            .mobile-workspace-bar { display: none; }
+            .page-container { min-height: 100vh; }
+            .page-heading { flex-direction: row; align-items: center; }
+        }
+        @media (max-width: 1199.98px) {
+            .detail-layout { grid-template-columns: minmax(0,1.2fr) minmax(310px,.9fr); }
+            .folder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 991.98px) {
+            .page-container { padding: 22px 20px 30px; }
+            .workspace-sidebar { height: 100vh; }
+            .detail-layout { grid-template-columns: 1fr; }
+            .pdf-preview-stage { min-height: 490px; }
+            .preview-frame { min-height: 490px; }
+        }
+        @media (max-width: 767.98px) {
+            .document-grid { grid-template-columns: 1fr; }
+            .results-summary { align-items: flex-start; flex-direction: column; gap: 3px; }
+            .toolbar-card .form-select { width: 100%; }
+            .folder-grid { grid-template-columns: 1fr 1fr; }
+            .pdf-preview-stage { min-height: 380px; padding: 12px; }
+            .pdf-mock-page { min-height: 520px; padding: 28px 22px; }
+            .preview-frame { min-height: 440px; }
+        }
+        @media (max-width: 575.98px) {
+            .page-container { padding: 18px 13px 25px; }
+            .page-heading h1 { font-size: 23px; }
+            .page-heading .btn { width: 100%; }
+            .document-card { padding: 12px; gap: 10px; }
+            .document-card-footer { align-items: flex-start; flex-direction: column; }
+            .folder-grid { grid-template-columns: 1fr; }
+            .detail-meta-list { grid-template-columns: 1fr 1fr; }
+            .panel-heading { align-items: flex-start; }
+            .panel-heading .btn-group { flex-wrap: wrap; justify-content: flex-end; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <!-- Workspace Sidebar -->
+    <aside class="offcanvas-lg offcanvas-start workspace-sidebar d-flex flex-column flex-shrink-0 p-3" tabindex="-1" id="workspaceSidebar" aria-labelledby="workspaceSidebarLabel">
+        <div class="offcanvas-header d-lg-none px-1 pt-1 pb-3">
+            <h2 class="offcanvas-title fs-6 fw-semibold text-white" id="workspaceSidebarLabel">เมนู Workspace</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="ปิดเมนู"></button>
+        </div>
+        <a class="sidebar-brand" href="#documents" aria-label="MSU Curriculum Archive">
+            <span class="brand-seal">MSU</span>
+            <span><strong>ระบบสืบค้นเอกสาร<br>รับรองหลักสูตร</strong><small>MAHASARAKHAM UNIVERSITY</small></span>
+        </a>
+        <div class="sidebar-caption">WORKSPACE</div>
+        <nav class="d-grid gap-2" aria-label="เมนูหลัก">
+            <a class="workspace-nav-link" href="#curricula" data-mock-nav="curricula"><i class="bi bi-journal-bookmark"></i><span>คลังหลักสูตร</span></a>
+            <a class="workspace-nav-link active" href="#documents" data-mock-nav="documents"><i class="bi bi-folder2-open"></i><span>คลังเอกสาร</span></a>
+        </nav>
+        <div class="sidebar-footer">กองทะเบียนและประมวลผล<br>มหาวิทยาลัยมหาสารคาม<br><span class="text-white-50">UI Workflow Mockup</span></div>
+    </aside>
+
+    <div class="main-column">
+        <!-- Temporary responsive menu button, matching current workspace layout -->
+        <div class="mobile-workspace-bar">
+            <button class="btn btn-sm btn-msu-outline d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#workspaceSidebar" aria-controls="workspaceSidebar">
+                <i class="bi bi-list fs-5"></i><span>เมนู</span>
+            </button>
+            <strong class="small">MSU Curriculum Archive</strong>
+        </div>
+
+        <main class="page-container">
+            <!-- Documents List View -->
+            <section id="documentsView">
+                <header class="page-heading">
+                    <div>
+                        <h1>คลังเอกสาร</h1>
+                        <p>เอกสาร PDF ที่จัดเก็บไว้ในคลังกลาง และรายการหลักสูตรที่เชื่อมโยง</p>
+                    </div>
+                    <button class="btn btn-msu-primary rounded-3 px-4 py-2" type="button" id="openAddDocument">
+                        <i class="bi bi-plus-lg me-1"></i> เพิ่มเอกสารใหม่
+                    </button>
+                </header>
+
+                <section class="toolbar-card" aria-label="ค้นหาและกรองเอกสาร">
+                    <div class="row g-2">
+                        <div class="col-12 col-lg">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input class="form-control" id="documentSearch" type="search" placeholder="ค้นหาชื่อหนังสือ เลขที่หนังสือ หรือชื่อไฟล์..." autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-auto">
+                            <select class="form-select" id="categoryFilter" aria-label="กรองประเภทเอกสาร">
+                                <option value="">เอกสารทุกประเภท</option>
+                                <option value="gp">ก.พ.</option>
+                                <option value="kks">ก.ค.ศ.</option>
+                                <option value="other">อื่น ๆ</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-auto">
+                            <select class="form-select" id="linkStateFilter" aria-label="กรองสถานะการเชื่อมโยง">
+                                <option value="">ทุกสถานะ</option>
+                                <option value="linked">เชื่อมโยงแล้ว</option>
+                                <option value="unlinked">ยังไม่เชื่อมโยง</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="results-summary">
+                    <strong id="documentCount" aria-live="polite">3 รายการ</strong>
+                    <span>เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร</span>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <div class="btn-group btn-group-sm view-switch" role="group" aria-label="รูปแบบการแสดงเอกสาร">
+                        <button class="btn btn-dark active" type="button" data-view-mode="list"><i class="bi bi-grid me-1"></i> รายการเอกสาร</button>
+                        <button class="btn btn-outline-secondary" type="button" data-view-mode="faculty"><i class="bi bi-folder me-1"></i> เรียกดูตามคณะ</button>
+                    </div>
+                    <span class="mockup-note"><i class="bi bi-info-circle me-1"></i>ข้อมูลตัวอย่างสำหรับทดลองหน้าจอ</span>
+                </div>
+
+                <div id="documentListPanel">
+                    <div class="document-grid" id="documentGrid"></div>
+                    <div class="empty-state d-none" id="documentEmpty">
+                        <i class="bi bi-file-earmark-x"></i>
+                        <strong>ไม่พบเอกสาร</strong>
+                        <span>ลองเปลี่ยนคำค้นหาหรือตัวกรอง หรือเพิ่มเอกสารใหม่เข้าคลังกลาง</span>
+                        <button class="btn btn-msu-primary btn-sm" type="button" id="emptyAddDocument">เพิ่มเอกสารใหม่</button>
+                    </div>
+                </div>
+                <div id="facultyFolderPanel" class="d-none">
+                    <div class="folder-grid" id="facultyFolderGrid"></div>
+                    <div class="empty-state d-none" id="facultyFolderEmpty"><i class="bi bi-folder2-open"></i><strong>ยังไม่มีเอกสารในหมวดนี้</strong><span>เอกสารที่ยังไม่เชื่อมโยงหลักสูตรจะอยู่ในหมวดรอจัดหมวดหมู่</span></div>
+                </div>
+            </section>
+
+            <!-- Faculty Folder Detail -->
+            <section id="facultyDetailView" class="d-none">
+                <button class="detail-back" type="button" id="backToFacultyFolders"><i class="bi bi-arrow-left"></i> กลับไปยังคณะ</button>
+                <header class="page-heading">
+                    <div>
+                        <h1 id="facultyDetailTitle">คณะ</h1>
+                        <p>เอกสารที่เชื่อมโยงกับหลักสูตรภายในคณะนี้</p>
+                    </div>
+                </header>
+                <div class="results-summary"><strong id="facultyDocumentCount">0 รายการ</strong><span>เอกสารเดียวกันอาจปรากฏในหลายคณะ แต่จัดเก็บ PDF ต้นฉบับเพียงครั้งเดียว</span></div>
+                <div class="document-grid" id="facultyDocumentGrid"></div>
+            </section>
+
+            <!-- Document Detail -->
+            <section id="documentDetailView" class="d-none">
+                <button class="detail-back" type="button" id="backToDocuments"><i class="bi bi-arrow-left"></i> กลับไปคลังเอกสาร</button>
+                <header class="page-heading">
+                    <div>
+                        <h1>รายละเอียดเอกสาร</h1>
+                        <p>ตรวจสอบ PDF และจัดการหลักสูตรที่เกี่ยวข้อง</p>
+                    </div>
+                    <button class="btn btn-msu-outline rounded-3" type="button" id="editDocumentButton"><i class="bi bi-pencil me-1"></i> แก้ไขข้อมูล</button>
+                </header>
+                <div class="detail-layout">
+                    <section class="preview-card">
+                        <div class="panel-heading">
+                            <div><strong><i class="bi bi-file-earmark-pdf me-1 text-danger"></i> PDF Preview</strong><small id="previewFileName">ตัวอย่างเอกสาร</small></div>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-msu-outline" type="button" id="openPdfNewTab"><i class="bi bi-box-arrow-up-right"></i><span class="d-none d-sm-inline ms-1">เปิดแท็บใหม่</span></button>
+                            </div>
+                        </div>
+                        <div id="pdfPreviewStage" class="pdf-preview-stage"></div>
+                    </section>
+                    <aside class="detail-panel">
+                        <div class="panel-heading"><div><strong>ข้อมูลเอกสาร</strong><small>รายละเอียดและสถานะไฟล์</small></div><span id="detailCategoryBadge" class="type-pill">ก.พ.</span></div>
+                        <div class="detail-body">
+                            <h2 class="detail-document-title" id="detailDocumentTitle">ชื่อเอกสาร</h2>
+                            <div class="detail-meta-list">
+                                <div class="detail-meta-item"><small>เลขที่หนังสือ</small><strong id="detailReference">—</strong></div>
+                                <div class="detail-meta-item"><small>วันที่หนังสือ</small><strong id="detailDate">—</strong></div>
+                                <div class="detail-meta-item"><small>ชื่อไฟล์</small><strong id="detailFileName" class="text-break">—</strong></div>
+                                <div class="detail-meta-item"><small>แหล่งที่มา</small><strong id="detailSource">PDF ในเครื่อง (Mock)</strong></div>
+                            </div>
+                            <div class="folder-note mb-3" id="storageFolderNote"><i class="bi bi-folder2-open fs-5"></i><span><strong class="d-block">ตำแหน่งจัดเก็บ (จำลอง)</strong><span id="storageFolderName">รอจัดหมวดหมู่</span></span></div>
+                            <hr class="section-divider">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div><strong class="d-block" style="font-size:13px;color:#4a4a43">หลักสูตรที่เชื่อมโยง</strong><small class="text-secondary" style="font-size:10px" id="linkedCourseCount">0 หลักสูตร</small></div>
+                                <button class="btn btn-sm btn-msu-primary" type="button" id="addExistingCourse"><i class="bi bi-plus-lg me-1"></i> เพิ่มหลักสูตร</button>
+                            </div>
+                            <div id="linkedCourseGroups"></div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button class="btn btn-msu-outline btn-sm" type="button" id="createCourseFromDocument"><i class="bi bi-plus-circle me-1"></i> เพิ่มหลักสูตรใหม่</button>
+                            </div>
+                            <p class="mockup-note mt-3 mb-0">การเชื่อมโยงใน Mockup เป็นข้อมูลชั่วคราว ยังไม่บันทึกลง Google Sheets หรือฐานข้อมูล</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Add / Edit Document Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <form id="documentForm">
+                <div class="modal-header px-4 py-3">
+                    <div><h2 class="modal-title" id="documentModalTitle">เพิ่มเอกสารเข้าคลังกลาง</h2><div class="modal-subtitle">จัดเก็บ PDF เพียงครั้งเดียว แล้วเชื่อมโยงกับหลักสูตรได้หลายรายการ</div></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                </div>
+                <div class="modal-body px-4 py-3">
+                    <div class="mb-3">
+                        <label class="form-label d-block">แหล่งที่มาของเอกสาร</label>
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <label class="source-option w-100">
+                                    <input class="form-check-input mt-1" type="radio" name="documentSource" value="upload" checked>
+                                    <i class="bi bi-file-earmark-arrow-up"></i><span><strong>อัปโหลด PDF จากเครื่อง</strong><small>เลือกไฟล์ PDF ที่สแกนไว้</small></span>
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="source-option w-100">
+                                    <input class="form-check-input mt-1" type="radio" name="documentSource" value="link">
+                                    <i class="bi bi-google"></i><span><strong>ใช้ Google Drive URL</strong><small>สำหรับไฟล์ที่อัปโหลดไว้แล้ว</small></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="uploadSourceFields" class="mb-3">
+                        <label for="documentFile" class="form-label">เลือกไฟล์ PDF <span class="text-danger">*</span></label>
+                        <input class="form-control" id="documentFile" type="file" accept="application/pdf,.pdf">
+                        <div class="form-text">รองรับ PDF เท่านั้น ชื่อไฟล์จะถูกนำมาเป็นชื่อเอกสารเริ่มต้นและแก้ไขได้</div>
+                        <div class="selected-file-box mt-2 d-none" id="selectedFileBox">
+                            <i class="bi bi-file-earmark-pdf"></i><div class="file-copy"><strong id="selectedFileName">document.pdf</strong><small id="selectedFileSize">0 KB</small></div>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" id="clearSelectedFile" aria-label="นำไฟล์ออก"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                    </div>
+                    <div id="linkSourceFields" class="mb-3 d-none">
+                        <label for="documentUrl" class="form-label">Google Drive URL <span class="text-danger">*</span></label>
+                        <input class="form-control" id="documentUrl" type="url" placeholder="https://drive.google.com/file/d/...">
+                        <div class="form-text">ระบบจะอ้างอิงไฟล์เดิม ไม่ย้ายไฟล์และไม่เปลี่ยนสิทธิ์การแชร์ใน Mockup นี้</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="documentTitle" class="form-label">ชื่อเอกสาร / ชื่อหนังสือ <span class="text-danger">*</span></label>
+                        <input class="form-control" id="documentTitle" type="text" required placeholder="เช่น หนังสือแจ้งผลการรับรองหลักสูตร">
+                        <div class="form-text" id="documentTitleHint">เลือกไฟล์ก่อน ระบบจะเสนอชื่อจากชื่อไฟล์ให้อัตโนมัติ</div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="documentCategory" class="form-label">ประเภทเอกสาร</label>
+                            <select class="form-select" id="documentCategory"><option value="gp">ก.พ.</option><option value="kks">ก.ค.ศ.</option><option value="other">อื่น ๆ</option></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="documentDate" class="form-label">วันที่หนังสือ</label>
+                            <input class="form-control" id="documentDate" type="date">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="documentReference" class="form-label">เลขที่หนังสือ</label>
+                            <input class="form-control" id="documentReference" type="text" placeholder="เลขที่ / ที่หนังสือ">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="documentNotes" class="form-label">หมายเหตุ</label>
+                            <input class="form-control" id="documentNotes" type="text" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)">
+                        </div>
+                    </div>
+
+                    <div class="folder-note">
+                        <i class="bi bi-info-circle fs-5"></i>
+                        <span><strong class="d-block">การจัดเก็บใน Google Drive</strong>Mockup นี้กำหนดให้ไฟล์ใหม่อยู่ใน “รอจัดหมวดหมู่” ก่อน เมื่อเชื่อมโยงหลักสูตรแล้วจึงค่อยพิจารณาจัด Folder ตามคณะที่เกี่ยวข้อง โดยไม่อัปโหลด PDF ซ้ำ</span>
+                    </div>
+                    <div class="mt-3 d-none" id="uploadProgressArea">
+                        <div class="d-flex justify-content-between mb-1"><small class="text-secondary">กำลังจำลองการบันทึกเอกสาร...</small><small id="uploadPercent" class="fw-semibold">0%</small></div>
+                        <div class="progress upload-progress"><div id="uploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%"></div></div>
+                    </div>
+                </div>
+                <div class="modal-footer px-4 py-3">
+                    <button class="btn btn-msu-outline rounded-3" type="button" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button class="btn btn-msu-primary rounded-3 px-4" type="submit" id="saveDocumentButton"><span id="saveDocumentButtonLabel"><i class="bi bi-cloud-arrow-up me-1"></i> บันทึกเอกสาร</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add existing curricula Modal -->
+<div class="modal fade" id="coursePickerModal" tabindex="-1" aria-labelledby="coursePickerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header px-4 py-3"><div><h2 class="modal-title" id="coursePickerTitle">เชื่อมโยงหลักสูตร</h2><div class="modal-subtitle">เลือกได้หลายหลักสูตร รวมถึงหลักสูตรจากหลายคณะ</div></div><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+            <div class="modal-body px-4 py-3">
+                <div class="input-group mb-3"><span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span><input class="form-control" id="courseSearch" placeholder="ค้นหาชื่อหลักสูตรหรือคณะ..."></div>
+                <div class="course-picker-list" id="coursePickerList"></div>
+                <div class="small text-secondary mt-2" id="coursePickerSelectedCount">เลือกแล้ว 0 หลักสูตร</div>
+            </div>
+            <div class="modal-footer px-4 py-3"><button class="btn btn-msu-outline" type="button" data-bs-dismiss="modal">ยกเลิก</button><button class="btn btn-msu-primary" type="button" id="confirmCourseSelection">บันทึกการเชื่อมโยง</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Curriculum Modal -->
+<div class="modal fade" id="curriculumModal" tabindex="-1" aria-labelledby="curriculumModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <form id="curriculumForm">
+                <div class="modal-header px-4 py-3"><div><h2 class="modal-title" id="curriculumModalTitle">เพิ่มหลักสูตรใหม่</h2><div class="modal-subtitle">เพิ่มหลักสูตรและเชื่อมโยงกับเอกสารฉบับนี้</div></div><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+                <div class="modal-body px-4 py-3">
+                    <div class="mb-3"><label class="form-label" for="newCurriculumFaculty">คณะ / หน่วยงาน <span class="text-danger">*</span></label><select class="form-select" id="newCurriculumFaculty" required><option value="">เลือกคณะ / หน่วยงาน</option></select></div>
+                    <div class="mb-3"><label class="form-label" for="newCurriculumName">ชื่อหลักสูตร <span class="text-danger">*</span></label><input class="form-control" id="newCurriculumName" required placeholder="ชื่อหลักสูตร / สาขาวิชา"></div>
+                    <div><label class="form-label" for="newCurriculumDegree">ระดับหลักสูตร</label><select class="form-select" id="newCurriculumDegree"><option>ปริญญาตรี</option><option>ปริญญาโท</option><option>ปริญญาเอก</option><option>ประกาศนียบัตรบัณฑิต</option></select></div>
+                    <div class="folder-note mt-3"><i class="bi bi-info-circle fs-5"></i><span>หลักสูตรที่เพิ่มจะถูกเชื่อมโยงกับเอกสารที่กำลังเปิดอยู่โดยอัตโนมัติใน Mockup นี้</span></div>
+                </div>
+                <div class="modal-footer px-4 py-3"><button class="btn btn-msu-outline" type="button" data-bs-dismiss="modal">ยกเลิก</button><button class="btn btn-msu-primary" type="submit">เพิ่มและเชื่อมโยง</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast border-0 shadow" id="appToast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex"><div class="toast-body" id="toastMessage">บันทึกเรียบร้อย</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="ปิด"></button></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+    const faculties = [
+        'คณะศึกษาศาสตร์',
+        'คณะมนุษยศาสตร์และสังคมศาสตร์',
+        'คณะวิทยาการสารสนเทศ',
+        'คณะวิทยาศาสตร์',
+        'คณะการบัญชีและการจัดการ',
+        'คณะนิติศาสตร์',
+        'คณะวิศวกรรมศาสตร์',
+        'วิทยาลัยการเมืองการปกครอง'
+    ];
+
+    const curricula = [
+        { id: 'c1', faculty: faculties[0], name: 'หลักสูตรการศึกษาบัณฑิต สาขาวิชาคณิตศาสตร์', degree: 'ปริญญาตรี' },
+        { id: 'c2', faculty: faculties[0], name: 'หลักสูตรการศึกษาบัณฑิต สาขาวิชาภาษาไทย', degree: 'ปริญญาตรี' },
+        { id: 'c3', faculty: faculties[0], name: 'หลักสูตรการศึกษามหาบัณฑิต สาขาวิชาการบริหารการศึกษา', degree: 'ปริญญาโท' },
+        { id: 'c4', faculty: faculties[1], name: 'หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาภาษาอังกฤษ', degree: 'ปริญญาตรี' },
+        { id: 'c5', faculty: faculties[1], name: 'หลักสูตรศิลปศาสตรมหาบัณฑิต สาขาวิชาภาษาไทย', degree: 'ปริญญาโท' },
+        { id: 'c6', faculty: faculties[2], name: 'หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ', degree: 'ปริญญาตรี' },
+        { id: 'c7', faculty: faculties[2], name: 'หลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ', degree: 'ปริญญาโท' },
+        { id: 'c8', faculty: faculties[3], name: 'หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาชีววิทยา', degree: 'ปริญญาตรี' },
+        { id: 'c9', faculty: faculties[4], name: 'หลักสูตรบัญชีบัณฑิต', degree: 'ปริญญาตรี' },
+        { id: 'c10', faculty: faculties[5], name: 'หลักสูตรนิติศาสตรบัณฑิต', degree: 'ปริญญาตรี' }
+    ];
+
+    let documents = [
+        {
+            id: 'd1', title: 'หนังสือแจ้งผลการรับรองหลักสูตรระดับปริญญาตรี', fileName: 'หนังสือรับรองหลักสูตร_ฉบับที่_123.pdf', category: 'gp',
+            date: '2026-11-18', reference: 'อว 0605.2/1234', notes: 'ตัวอย่างเอกสารที่ครอบคลุมหลักสูตรมากกว่าหนึ่งคณะ',
+            source: 'mock', file: null, driveUrl: '', curriculaIds: ['c1', 'c2', 'c4', 'c6'], uploadedAt: '2026-11-20'
+        },
+        {
+            id: 'd2', title: 'หนังสือรับรองคุณวุฒิและหลักสูตร', fileName: 'หนังสือรับรองคุณวุฒิ_กคศ.pdf', category: 'kks',
+            date: '2026-10-06', reference: 'ศธ 0206.5/987', notes: '',
+            source: 'mock', file: null, driveUrl: '', curriculaIds: ['c3', 'c5'], uploadedAt: '2026-10-08'
+        },
+        {
+            id: 'd3', title: 'หนังสือแจ้งผลการพิจารณาหลักสูตร (รอเชื่อมโยง)', fileName: 'หนังสือแจ้งผล_รอเชื่อมโยง.pdf', category: 'other',
+            date: '2026-09-21', reference: 'มม 0100/456', notes: 'เอกสารตัวอย่างที่ยังไม่ได้เชื่อมโยงหลักสูตร',
+            source: 'mock', file: null, driveUrl: '', curriculaIds: [], uploadedAt: '2026-09-22'
+        }
+    ];
+
+    let currentDocumentId = null;
+    let currentFaculty = null;
+    let currentMode = 'list';
+    let selectedFile = null;
+    let currentPreviewUrl = null;
+    let titleWasEdited = false;
+    let pickerSelection = new Set();
+    let editDocumentId = null;
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const categoryLabels = { gp: 'ก.พ.', kks: 'ก.ค.ศ.', other: 'อื่น ๆ' };
+    const documentModal = bootstrap.Modal.getOrCreateInstance($('#documentModal'));
+    const coursePickerModal = bootstrap.Modal.getOrCreateInstance($('#coursePickerModal'));
+    const curriculumModal = bootstrap.Modal.getOrCreateInstance($('#curriculumModal'));
+    const appToast = bootstrap.Toast.getOrCreateInstance($('#appToast'), { delay: 2800 });
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
+    }
+
+    function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+        return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function formatDate(value) {
+        if (!value) return 'ไม่ระบุ';
+        const date = new Date(`${value}T00:00:00`);
+        if (Number.isNaN(date.getTime())) return value;
+        return new Intl.DateTimeFormat('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+    }
+
+    function facultyNames(documentRecord) {
+        return [...new Set(documentRecord.curriculaIds.map(id => curricula.find(course => course.id === id)?.faculty).filter(Boolean))];
+    }
+
+    function categoryClass(category) {
+        return category === 'kks' ? 'kks' : category === 'other' ? 'other' : '';
+    }
+
+    function showToast(message) {
+        $('#toastMessage').textContent = message;
+        appToast.show();
+    }
+
+    function getFilteredDocuments() {
+        const query = $('#documentSearch').value.trim().toLocaleLowerCase('th');
+        const category = $('#categoryFilter').value;
+        const linkState = $('#linkStateFilter').value;
+        return documents.filter(record => {
+            const searchable = [record.title, record.fileName, record.reference, record.notes, categoryLabels[record.category], ...facultyNames(record)].join(' ').toLocaleLowerCase('th');
+            const matchesQuery = !query || searchable.includes(query);
+            const matchesCategory = !category || record.category === category;
+            const matchesLinkState = !linkState || (linkState === 'linked' ? record.curriculaIds.length > 0 : record.curriculaIds.length === 0);
+            return matchesQuery && matchesCategory && matchesLinkState;
+        }).sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
+    }
+
+    function renderDocumentCard(record) {
+        const facultiesForDocument = facultyNames(record);
+        const facultyBadges = facultiesForDocument.length
+            ? facultiesForDocument.slice(0, 2).map(name => `<span class="faculty-pill">${escapeHtml(name.replace(/^คณะ/, ''))}</span>`).join('')
+            : '<span class="faculty-pill">รอเชื่อมโยงหลักสูตร</span>';
+        const category = categoryLabels[record.category] || categoryLabels.other;
+        const status = record.curriculaIds.length ? `<span class="status-pill linked"><i class="bi bi-link-45deg me-1"></i>เชื่อมโยง ${record.curriculaIds.length} หลักสูตร</span>` : '<span class="status-pill unlinked">ยังไม่เชื่อมโยง</span>';
+        return `
+            <article class="document-card">
+                <div class="pdf-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+                <div class="document-card-main">
+                    <h2 class="document-card-title">${escapeHtml(record.title)}</h2>
+                    <div class="document-file-name"><i class="bi bi-paperclip me-1"></i>${escapeHtml(record.fileName || 'Google Drive URL')}</div>
+                    <div class="document-meta"><span class="type-pill ${categoryClass(record.category)}">${category}</span><span class="text-secondary small">${escapeHtml(record.reference || 'ไม่ระบุเลขที่')}</span><span class="text-secondary small">${formatDate(record.date)}</span></div>
+                    <div class="document-meta">${facultyBadges}${facultiesForDocument.length > 2 ? `<span class="faculty-pill">+${facultiesForDocument.length - 2} คณะ</span>` : ''}</div>
+                    <div class="document-card-footer"><div>${status}</div><button class="btn btn-sm btn-msu-outline rounded-3" type="button" data-open-document="${escapeHtml(record.id)}">เปิดรายละเอียด <i class="bi bi-arrow-right ms-1"></i></button></div>
+                </div>
+            </article>`;
+    }
+
+    function renderDocuments() {
+        const filtered = getFilteredDocuments();
+        $('#documentCount').textContent = `${filtered.length.toLocaleString('en-US')} รายการ`;
+        $('#documentGrid').innerHTML = filtered.map(renderDocumentCard).join('');
+        $('#documentEmpty').classList.toggle('d-none', filtered.length > 0);
+        $('#documentListPanel').classList.toggle('d-none', currentMode !== 'list');
+        $('#facultyFolderPanel').classList.toggle('d-none', currentMode !== 'faculty');
+        $$('[data-view-mode]').forEach(button => {
+            const active = button.dataset.viewMode === currentMode;
+            button.classList.toggle('btn-dark', active);
+            button.classList.toggle('active', active);
+            button.classList.toggle('btn-outline-secondary', !active);
+        });
+        if (currentMode === 'faculty') renderFacultyFolders(filtered);
+    }
+
+    function renderFacultyFolders(filteredDocuments = getFilteredDocuments()) {
+        const grouped = new Map();
+        filteredDocuments.forEach(record => {
+            const names = facultyNames(record);
+            if (!names.length) {
+                if (!grouped.has('รอจัดหมวดหมู่')) grouped.set('รอจัดหมวดหมู่', []);
+                grouped.get('รอจัดหมวดหมู่').push(record);
+            } else {
+                names.forEach(name => {
+                    if (!grouped.has(name)) grouped.set(name, []);
+                    grouped.get(name).push(record);
+                });
+            }
+        });
+        $('#facultyFolderGrid').innerHTML = [...grouped.entries()].map(([name, records]) => `
+            <button class="faculty-folder" type="button" data-open-faculty="${escapeHtml(name)}">
+                <i class="bi bi-folder-fill faculty-folder-icon"></i>
+                <strong>${escapeHtml(name)}</strong>
+                <small>${records.length.toLocaleString('en-US')} รายการเอกสารที่เกี่ยวข้อง</small>
+                <span class="d-flex align-items-center justify-content-between mt-3 small text-secondary"><span>เปิดโฟลเดอร์</span><i class="bi bi-arrow-right"></i></span>
+            </button>`).join('');
+        $('#facultyFolderEmpty').classList.toggle('d-none', grouped.size > 0);
+    }
+
+    function showView(viewName) {
+        $('#documentsView').classList.toggle('d-none', viewName !== 'documents');
+        $('#documentDetailView').classList.toggle('d-none', viewName !== 'detail');
+        $('#facultyDetailView').classList.toggle('d-none', viewName !== 'faculty-detail');
+        if (viewName === 'documents') renderDocuments();
+    }
+
+    function mockPdfPage(record) {
+        return `
+            <div class="pdf-mock-page">
+                <div class="mock-seal">ตราครุฑ</div>
+                <h4>หนังสือราชการ</h4>
+                <p>มหาวิทยาลัยมหาสารคาม · เอกสารตัวอย่างสำหรับ UI Mockup</p>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-paragraph">เรื่อง ${escapeHtml(record.title)}<br><br>เรียน อธิการบดีมหาวิทยาลัยมหาสารคาม<br><br>ตามที่ได้มีการเสนอข้อมูลหลักสูตรเพื่อประกอบการพิจารณารับรองคุณวุฒิและหลักสูตรนั้น หน่วยงานได้พิจารณารายละเอียดและมีผลการพิจารณาตามเอกสารฉบับนี้ จึงเรียนมาเพื่อโปรดทราบและดำเนินการในส่วนที่เกี่ยวข้องต่อไป<br><br>รายละเอียดหลักสูตรและหน่วยงานที่เกี่ยวข้องปรากฏตามเอกสารแนบ</div>
+                <div class="mock-line"></div><div class="mock-line"></div><div class="mock-line short"></div>
+                <div class="mock-signature">ขอแสดงความนับถือ<br><br><strong>ผู้มีอำนาจลงนาม</strong></div>
+            </div>`;
+    }
+
+    function getDrivePreviewUrl(url) {
+        const value = String(url || '').trim();
+        const match = value.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/i);
+        return match ? `https://drive.google.com/file/d/${match[1]}/preview` : value;
+    }
+
+    function renderDocumentDetail(record) {
+        currentDocumentId = record.id;
+        $('#detailDocumentTitle').textContent = record.title;
+        $('#detailCategoryBadge').textContent = categoryLabels[record.category] || 'อื่น ๆ';
+        $('#detailCategoryBadge').className = `type-pill ${categoryClass(record.category)}`;
+        $('#detailReference').textContent = record.reference || 'ไม่ระบุ';
+        $('#detailDate').textContent = formatDate(record.date);
+        $('#detailFileName').textContent = record.fileName || 'Google Drive URL';
+        $('#detailSource').textContent = record.source === 'upload' ? 'ไฟล์ที่เลือกจากเครื่อง (Mock)' : record.source === 'link' ? 'Google Drive URL' : 'ข้อมูลตัวอย่าง';
+        const facultiesForDocument = facultyNames(record);
+        $('#storageFolderName').textContent = facultiesForDocument.length === 0 ? 'รอจัดหมวดหมู่' : facultiesForDocument.length === 1 ? facultiesForDocument[0] : 'หลายคณะ / ส่วนกลาง';
+        $('#previewFileName').textContent = record.fileName || record.title;
+
+        if (currentPreviewUrl && currentPreviewUrl.startsWith('blob:')) URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = null;
+        if (record.file instanceof File) {
+            currentPreviewUrl = URL.createObjectURL(record.file);
+            $('#pdfPreviewStage').innerHTML = `<iframe class="preview-frame" title="ตัวอย่าง PDF" src="${currentPreviewUrl}"></iframe>`;
+        } else if (record.source === 'link' && record.driveUrl) {
+            const previewUrl = getDrivePreviewUrl(record.driveUrl);
+            currentPreviewUrl = previewUrl;
+            $('#pdfPreviewStage').innerHTML = `<iframe class="preview-frame" title="ตัวอย่าง PDF จาก Google Drive" src="${escapeHtml(previewUrl)}" allow="autoplay"></iframe>`;
+        } else {
+            $('#pdfPreviewStage').innerHTML = mockPdfPage(record);
+        }
+
+        const groups = new Map();
+        record.curriculaIds.forEach(id => {
+            const course = curricula.find(item => item.id === id);
+            if (!course) return;
+            if (!groups.has(course.faculty)) groups.set(course.faculty, []);
+            groups.get(course.faculty).push(course);
+        });
+        $('#linkedCourseCount').textContent = `${record.curriculaIds.length.toLocaleString('en-US')} หลักสูตร · ${groups.size.toLocaleString('en-US')} คณะ`;
+        $('#linkedCourseGroups').innerHTML = groups.size ? [...groups.entries()].map(([faculty, courses]) => `
+            <div class="linked-course-group">
+                <div class="linked-course-faculty"><span>${escapeHtml(faculty)}</span><span class="text-secondary fw-normal">${courses.length} หลักสูตร</span></div>
+                ${courses.map(course => `<div class="linked-course-item"><div class="course-copy"><strong>${escapeHtml(course.name)}</strong><small>${escapeHtml(course.degree)}</small></div><button class="btn btn-sm btn-outline-danger" type="button" title="นำหลักสูตรออก" aria-label="นำ ${escapeHtml(course.name)} ออกจากเอกสาร" data-remove-course="${escapeHtml(course.id)}"><i class="bi bi-x-lg"></i></button></div>`).join('')}
+            </div>`).join('') : '<div class="text-center text-secondary py-4 small border rounded-3">ยังไม่มีหลักสูตรที่เชื่อมโยงกับเอกสารนี้</div>';
+        showView('detail');
+    }
+
+    function openAddDocument(isEdit = false) {
+        editDocumentId = isEdit ? currentDocumentId : null;
+        selectedFile = null;
+        titleWasEdited = false;
+        $('#documentForm').reset();
+        $('#selectedFileBox').classList.add('d-none');
+        $('#uploadProgressArea').classList.add('d-none');
+        $('#saveDocumentButton').disabled = false;
+        $('#saveDocumentButtonLabel').innerHTML = '<i class="bi bi-cloud-arrow-up me-1"></i> บันทึกเอกสาร';
+        $$('input[name="documentSource"]').forEach(input => input.checked = input.value === 'upload');
+        toggleSourceFields();
+
+        if (editDocumentId) {
+            const record = documents.find(item => item.id === editDocumentId);
+            if (record) {
+                $('#documentModalTitle').textContent = 'แก้ไขข้อมูลเอกสาร';
+                $('#documentTitle').value = record.title;
+                $('#documentCategory').value = record.category;
+                $('#documentDate').value = record.date || '';
+                $('#documentReference').value = record.reference || '';
+                $('#documentNotes').value = record.notes || '';
+                titleWasEdited = true;
+                if (record.source === 'link') {
+                    $$('input[name="documentSource"]').forEach(input => input.checked = input.value === 'link');
+                    $('#documentUrl').value = record.driveUrl || '';
+                    toggleSourceFields();
+                }
+            }
+        } else {
+            $('#documentModalTitle').textContent = 'เพิ่มเอกสารเข้าคลังกลาง';
+        }
+        documentModal.show();
+    }
+
+    function toggleSourceFields() {
+        const source = $('input[name="documentSource"]:checked')?.value || 'upload';
+        $('#uploadSourceFields').classList.toggle('d-none', source !== 'upload');
+        $('#linkSourceFields').classList.toggle('d-none', source !== 'link');
+        $('#documentFile').required = source === 'upload' && !editDocumentId;
+        $('#documentUrl').required = source === 'link';
+        if (source === 'link') $('#documentTitleHint').textContent = 'กรอกชื่อเอกสารที่ต้องการแสดงในคลัง';
+        else $('#documentTitleHint').textContent = 'เลือกไฟล์ก่อน ระบบจะเสนอชื่อจากชื่อไฟล์ให้อัตโนมัติ';
+    }
+
+    function handleFileSelection(file) {
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            showToast('กรุณาเลือกไฟล์ PDF เท่านั้น');
+            $('#documentFile').value = '';
+            selectedFile = null;
+            return;
+        }
+        selectedFile = file;
+        $('#selectedFileBox').classList.remove('d-none');
+        $('#selectedFileName').textContent = file.name;
+        $('#selectedFileSize').textContent = formatBytes(file.size);
+        if (!titleWasEdited || !$('#documentTitle').value.trim()) {
+            $('#documentTitle').value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
+            titleWasEdited = false;
+        }
+    }
+
+    function simulateUploadProgress(done) {
+        const progressArea = $('#uploadProgressArea');
+        const progressBar = $('#uploadProgressBar');
+        const percent = $('#uploadPercent');
+        const saveButton = $('#saveDocumentButton');
+        progressArea.classList.remove('d-none');
+        saveButton.disabled = true;
+        $('#saveDocumentButtonLabel').innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> กำลังบันทึก...';
+        let value = 0;
+        const timer = window.setInterval(() => {
+            value = Math.min(100, value + Math.floor(Math.random() * 18) + 9);
+            progressBar.style.width = `${value}%`;
+            percent.textContent = `${value}%`;
+            if (value >= 100) {
+                window.clearInterval(timer);
+                window.setTimeout(done, 250);
+            }
+        }, 140);
+    }
+
+    function submitDocument(event) {
+        event.preventDefault();
+        const source = $('input[name="documentSource"]:checked')?.value || 'upload';
+        const title = $('#documentTitle').value.trim();
+        const url = $('#documentUrl').value.trim();
+        if (!title) { $('#documentTitle').focus(); return; }
+        if (source === 'upload' && !selectedFile && !editDocumentId) { $('#documentFile').focus(); showToast('กรุณาเลือกไฟล์ PDF'); return; }
+        if (source === 'link' && !url) { $('#documentUrl').focus(); return; }
+
+        const previousRecord = editDocumentId ? documents.find(item => item.id === editDocumentId) : null;
+        const record = {
+            id: previousRecord?.id || `d${Date.now()}`,
+            title,
+            fileName: source === 'upload' ? (selectedFile?.name || previousRecord?.fileName || '') : (url.split('/').pop() || 'Google Drive PDF'),
+            category: $('#documentCategory').value,
+            date: $('#documentDate').value,
+            reference: $('#documentReference').value.trim(),
+            notes: $('#documentNotes').value.trim(),
+            source,
+            file: source === 'upload' ? (selectedFile || previousRecord?.file || null) : null,
+            driveUrl: source === 'link' ? url : '',
+            curriculaIds: previousRecord?.curriculaIds || [],
+            uploadedAt: previousRecord?.uploadedAt || new Date().toISOString().slice(0,10)
+        };
+
+        simulateUploadProgress(() => {
+            if (previousRecord) documents = documents.map(item => item.id === record.id ? record : item);
+            else documents.unshift(record);
+            documentModal.hide();
+            currentDocumentId = record.id;
+            renderDocumentDetail(record);
+            showToast(source === 'upload' ? 'บันทึก Mockup สำเร็จ — จำลองการอัปโหลด PDF แล้ว' : 'บันทึก Mockup สำเร็จ — เพิ่มลิงก์เอกสารแล้ว');
+            $('#saveDocumentButton').disabled = false;
+        });
+    }
+
+    function openCoursePicker() {
+        const record = documents.find(item => item.id === currentDocumentId);
+        if (!record) return;
+        pickerSelection = new Set(record.curriculaIds);
+        $('#courseSearch').value = '';
+        renderCoursePicker();
+        coursePickerModal.show();
+    }
+
+    function renderCoursePicker() {
+        const query = $('#courseSearch').value.trim().toLocaleLowerCase('th');
+        const filtered = curricula.filter(course => `${course.name} ${course.faculty} ${course.degree}`.toLocaleLowerCase('th').includes(query));
+        const groups = new Map();
+        filtered.forEach(course => {
+            if (!groups.has(course.faculty)) groups.set(course.faculty, []);
+            groups.get(course.faculty).push(course);
+        });
+        $('#coursePickerList').innerHTML = groups.size ? [...groups.entries()].map(([faculty, courses]) => `
+            <div class="px-3 py-2 bg-light border-bottom small fw-semibold text-secondary">${escapeHtml(faculty)}</div>
+            ${courses.map(course => `<label class="course-picker-row"><input class="form-check-input mt-1" type="checkbox" value="${escapeHtml(course.id)}" data-course-choice ${pickerSelection.has(course.id) ? 'checked' : ''}><span class="flex-grow-1"><strong>${escapeHtml(course.name)}</strong><small>${escapeHtml(course.degree)}</small></span></label>`).join('')}`).join('') : '<div class="p-4 text-center text-secondary small">ไม่พบหลักสูตร</div>';
+        $('#coursePickerSelectedCount').textContent = `เลือกแล้ว ${pickerSelection.size} หลักสูตร`;
+    }
+
+    function addFacultyOptions() {
+        $('#newCurriculumFaculty').innerHTML = '<option value="">เลือกคณะ / หน่วยงาน</option>' + faculties.map(faculty => `<option value="${escapeHtml(faculty)}">${escapeHtml(faculty)}</option>`).join('');
+    }
+
+    function removeLinkedCourse(courseId) {
+        const record = documents.find(item => item.id === currentDocumentId);
+        if (!record) return;
+        record.curriculaIds = record.curriculaIds.filter(id => id !== courseId);
+        renderDocumentDetail(record);
+        showToast('นำหลักสูตรออกจากความสัมพันธ์ใน Mockup แล้ว');
+    }
+
+    function openFacultyDetail(facultyName) {
+        currentFaculty = facultyName;
+        const related = getFilteredDocuments().filter(record => facultyName === 'รอจัดหมวดหมู่' ? facultyNames(record).length === 0 : facultyNames(record).includes(facultyName));
+        $('#facultyDetailTitle').textContent = facultyName;
+        $('#facultyDocumentCount').textContent = `${related.length} รายการเอกสารที่เกี่ยวข้อง`;
+        $('#facultyDocumentGrid').innerHTML = related.map(renderDocumentCard).join('') || '<div class="empty-state"><i class="bi bi-folder-x"></i><strong>ไม่พบเอกสาร</strong></div>';
+        showView('faculty-detail');
+    }
+
+    function bindEvents() {
+        $('#openAddDocument').addEventListener('click', () => openAddDocument(false));
+        $('#emptyAddDocument').addEventListener('click', () => openAddDocument(false));
+        $('#editDocumentButton').addEventListener('click', () => openAddDocument(true));
+        $('#documentSearch').addEventListener('input', renderDocuments);
+        $('#categoryFilter').addEventListener('change', renderDocuments);
+        $('#linkStateFilter').addEventListener('change', renderDocuments);
+        $$('[data-view-mode]').forEach(button => button.addEventListener('click', () => { currentMode = button.dataset.viewMode; renderDocuments(); }));
+        $('#documentFile').addEventListener('change', event => handleFileSelection(event.target.files[0]));
+        $('#clearSelectedFile').addEventListener('click', () => { selectedFile = null; $('#documentFile').value = ''; $('#selectedFileBox').classList.add('d-none'); });
+        $('#documentTitle').addEventListener('input', () => { titleWasEdited = true; });
+        $$('input[name="documentSource"]').forEach(input => input.addEventListener('change', toggleSourceFields));
+        $('#documentForm').addEventListener('submit', submitDocument);
+        $('#documentGrid').addEventListener('click', event => {
+            const button = event.target.closest('[data-open-document]');
+            if (button) {
+                const record = documents.find(item => item.id === button.dataset.openDocument);
+                if (record) renderDocumentDetail(record);
+            }
+        });
+        $('#facultyDocumentGrid').addEventListener('click', event => {
+            const button = event.target.closest('[data-open-document]');
+            if (button) {
+                const record = documents.find(item => item.id === button.dataset.openDocument);
+                if (record) renderDocumentDetail(record);
+            }
+        });
+        $('#facultyFolderGrid').addEventListener('click', event => {
+            const button = event.target.closest('[data-open-faculty]');
+            if (button) openFacultyDetail(button.dataset.openFaculty);
+        });
+        $('#backToDocuments').addEventListener('click', () => showView('documents'));
+        $('#backToFacultyFolders').addEventListener('click', () => { showView('documents'); currentMode = 'faculty'; renderDocuments(); });
+        $('#addExistingCourse').addEventListener('click', openCoursePicker);
+        $('#courseSearch').addEventListener('input', renderCoursePicker);
+        $('#coursePickerList').addEventListener('change', event => {
+            if (!event.target.matches('[data-course-choice]')) return;
+            if (event.target.checked) pickerSelection.add(event.target.value);
+            else pickerSelection.delete(event.target.value);
+            $('#coursePickerSelectedCount').textContent = `เลือกแล้ว ${pickerSelection.size} หลักสูตร`;
+        });
+        $('#confirmCourseSelection').addEventListener('click', () => {
+            const record = documents.find(item => item.id === currentDocumentId);
+            if (!record) return;
+            record.curriculaIds = [...pickerSelection];
+            coursePickerModal.hide();
+            renderDocumentDetail(record);
+            showToast(`เชื่อมโยงแล้ว ${record.curriculaIds.length} หลักสูตร (Mockup)`);
+        });
+        $('#createCourseFromDocument').addEventListener('click', () => {
+            $('#curriculumForm').reset();
+            addFacultyOptions();
+            curriculumModal.show();
+        });
+        $('#curriculumForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const faculty = $('#newCurriculumFaculty').value;
+            const name = $('#newCurriculumName').value.trim();
+            if (!faculty || !name) return;
+            const course = { id: `c${Date.now()}`, faculty, name, degree: $('#newCurriculumDegree').value };
+            curricula.push(course);
+            const record = documents.find(item => item.id === currentDocumentId);
+            if (record && !record.curriculaIds.includes(course.id)) record.curriculaIds.push(course.id);
+            curriculumModal.hide();
+            if (record) renderDocumentDetail(record);
+            showToast('เพิ่มหลักสูตรและเชื่อมโยงแล้ว (Mockup)');
+        });
+        $('#pdfPreviewStage').addEventListener('load', () => {});
+        $('#openPdfNewTab').addEventListener('click', () => {
+            const record = documents.find(item => item.id === currentDocumentId);
+            if (!record) return;
+            if (record.file instanceof File) {
+                const url = URL.createObjectURL(record.file);
+                window.open(url, '_blank', 'noopener');
+            } else if (record.driveUrl) {
+                window.open(getDrivePreviewUrl(record.driveUrl), '_blank', 'noopener');
+            } else {
+                showToast('เอกสารตัวอย่างนี้ไม่มี PDF จริงให้เปิด');
+            }
+        });
+        $$('[data-mock-nav]').forEach(link => link.addEventListener('click', event => {
+            event.preventDefault();
+            if (link.dataset.mockNav === 'documents') showView('documents');
+            else showToast('ส่วนคลังหลักสูตรอยู่นอกขอบเขต Mockup นี้');
+            const sidebar = $('#workspaceSidebar');
+            if (window.innerWidth < 992) bootstrap.Offcanvas.getOrCreateInstance(sidebar).hide();
+        }));
+    }
+
+    bindEvents();
+    renderDocuments();
+})();
+</script>
+</body>
+</html>
