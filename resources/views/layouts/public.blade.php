@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
 @section('body')
-
     <div class="d-flex flex-column vh-100 overflow-hidden">
 
         {{-- Public Header: รอใช้ดีไซน์ Header ที่เตรียมไว้ --}}
-        <header class="bg-white border-bottom flex-shrink-0">
+        {{-- <header class="bg-white border-bottom flex-shrink-0">
 
             <nav class="navbar navbar-expand-lg container-fluid px-4">
 
@@ -43,13 +42,13 @@
 
             </nav>
 
-        </header>
+        </header> --}}
 
-        <main class="flex-grow-1 d-flex flex-column overflow-hidden"
-            style="min-height: 0;">
+        @include('layouts.partials.public-header')
+
+        <main class="flex-grow-1 d-flex flex-column overflow-hidden" style="min-height: 0;">
             @yield('content')
         </main>
 
     </div>
-
 @endsection

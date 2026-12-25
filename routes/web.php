@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\Auth\EmailLoginController;
+use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
+use Illuminate\Support\Facades\Route;
 
 // Route::get('/documents', function () {
 //     return view('documents.index');

@@ -1,4 +1,3 @@
-
 /* Bootstrap CSS */
 @import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -335,8 +334,58 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .google-login-btn,
     .google-login-icon {
         transition: none;
     }
+}
+
+/*=========================== 
+    ||Public Header page||
+================================= */
+
+
+/* Logo brand index public page */
+.brand-logo {
+    width: auto;
+    height: 45px;
+}
+
+/* under-line header */
+.header-accent {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--msu-yellow);
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(105, 79, 0, .12)
+}
+
+/* container brand name */
+.container-brand-name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px
+}
+
+
+/* Name of the navbar */
+.brand-name {
+    font-size: 15pt;
+    line-height: 1.0;
+}
+
+.brand-sub {
+    font-size: 11pt;
+}
+
+/* botton header hover */
+
+.nav-link.active,
+.nav-link:hover {
+    background: #FFC010;
+    color: #25272b !important
 }
