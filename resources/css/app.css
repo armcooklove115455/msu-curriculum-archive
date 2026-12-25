@@ -132,6 +132,25 @@ body {
 }
 
 /* ========================================
+   Document Cards
+======================================== */
+
+.document-card {
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(45, 42, 25, 0.025);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.document-card:hover {
+    border-color: #d8c36c;
+    box-shadow: 0 6px 18px rgba(45, 42, 25, 0.07);
+    transform: translateY(-1px);
+}
+
+/* ========================================
    Curriculum Table
 ======================================== */
 
