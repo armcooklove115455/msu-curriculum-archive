@@ -87,6 +87,30 @@
 
             </section>
 
+            {{-- Document display --}}
+            <section>
+
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="รูปแบบการแสดงเอกสาร">
+                        <button class="btn btn-dark active" type="button" data-view-mode="list">
+                            <i class="bi bi-grid me-1"></i> รายการเอกสาร
+                        </button>
+                        <button class="btn btn-outline-secondary" type="button" data-view-mode="faculty">
+                            <i class="bi bi-folder me-1"></i>
+                            เรียกดูตามคณะ
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            {{-- Document list panel --}}
+            <section>
+
+                
+
+            </section>
+
         </div>
 
     </div>
