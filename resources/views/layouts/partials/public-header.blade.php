@@ -13,12 +13,14 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <ul class="navbar-nav ms-auto alight-item-end pe-5">
+            <ul class="navbar-nav ms-auto alight-item-end pe-5 gap-3">
                 <a class="nav-link btn btn-white" href="#">
-                    คลังหลักสูตร
+                    <span><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
+                    <span>คลังหลักสูตร</span>
                 </a>
                 <a class="nav-link btn btn-white" href="#">
-                    คลังเอกสาร
+                    <span><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+                    <span>คลังเอกสาร</span>
                 </a>
             </ul>
         </div>
