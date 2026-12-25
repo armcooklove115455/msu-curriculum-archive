@@ -107,195 +107,201 @@
             {{-- Document list panel --}}
             <section id="documentListPanel" class="flex-grow-1 overflow-auto">
 
-                <div id="documentGrid" class="row row-cols-1 row-cols-lg-2 g-3" style="max-width: 1225px;">
+                <div class="p-2">
+                    <div id="documentGrid" class="row row-cols-1 row-cols-lg-2 g-3" style="max-width: 1225px;">
 
-                    {{-- Document 1: ก.พ. --}}
-                    <div class="col">
-                        <article class="card document-card h-100 rounded-3">
+                        {{-- Document 1: ก.พ. --}}
+                        <div class="col">
+                            <article class="card document-card h-100 rounded-3">
 
-                            <div class="card-body d-flex gap-3 p-3">
+                                <div class="card-body d-flex gap-3 p-3">
 
-                                <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
-                                    style="width: 44px; height: 48px;">
-                                    <i class="bi bi-file-earmark-pdf fs-3"></i>
+                                    <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="bi bi-file-earmark-pdf fs-3"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1 overflow-hidden">
+
+                                        <h2 class="h6 fw-bold lh-sm mb-1 text-body">
+                                            หนังสือแจ้งผลการรับรองหลักสูตรระดับปริญญาตรี
+                                        </h2>
+
+                                        <div class="small text-secondary text-truncate"
+                                            title="หนังสือรับรองหลักสูตร_ฉบับที่_123.pdf">
+                                            <i class="bi bi-paperclip me-1"></i>
+                                            หนังสือรับรองหลักสูตร_ฉบับที่_123.pdf
+                                        </div>
+
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-warning-subtle text-warning-emphasis">
+                                                ก.พ.
+                                            </span>
+                                            <span class="small text-secondary">อว 0605.2/1234</span>
+                                            <span class="small text-secondary">18 พ.ย. 2569</span>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                ศึกษาศาสตร์
+                                            </span>
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                มนุษยศาสตร์และสังคมศาสตร์
+                                            </span>
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                +1 คณะ
+                                            </span>
+                                        </div>
+
+                                        <div
+                                            class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
+
+                                            <span
+                                                class="badge rounded-3 bg-success-subtle text-success-emphasis align-self-center">
+                                                <i class="bi bi-link-45deg me-1"></i>
+                                                เชื่อมโยง 4 หลักสูตร
+                                            </span>
+
+                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-3"
+                                                data-open-document="d1">
+                                                เปิดรายละเอียด
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
                                 </div>
 
-                                <div class="flex-grow-1 overflow-hidden">
+                            </article>
+                        </div>
 
-                                    <h2 class="h6 fw-bold lh-sm mb-1 text-body">
-                                        หนังสือแจ้งผลการรับรองหลักสูตรระดับปริญญาตรี
-                                    </h2>
+                        {{-- Document 2: ก.ค.ศ. --}}
+                        <div class="col">
+                            <article class="card document-card h-100 rounded-3">
 
-                                    <div class="small text-secondary text-truncate"
-                                        title="หนังสือรับรองหลักสูตร_ฉบับที่_123.pdf">
-                                        <i class="bi bi-paperclip me-1"></i>
-                                        หนังสือรับรองหลักสูตร_ฉบับที่_123.pdf
+                                <div class="card-body d-flex gap-3 p-3">
+
+                                    <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="bi bi-file-earmark-pdf fs-3"></i>
                                     </div>
 
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">
-                                            ก.พ.
-                                        </span>
-                                        <span class="small text-secondary">อว 0605.2/1234</span>
-                                        <span class="small text-secondary">18 พ.ย. 2569</span>
-                                    </div>
+                                    <div class="flex-grow-1 overflow-hidden">
 
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            ศึกษาศาสตร์
-                                        </span>
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            มนุษยศาสตร์และสังคมศาสตร์
-                                        </span>
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            +1 คณะ
-                                        </span>
-                                    </div>
+                                        <h2 class="h6 fw-bold lh-sm mb-1 text-body">
+                                            หนังสือรับรองคุณวุฒิและหลักสูตร
+                                        </h2>
 
-                                    <div
-                                        class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
+                                        <div class="small text-secondary text-truncate"
+                                            title="หนังสือรับรองคุณวุฒิ_กคศ.pdf">
+                                            <i class="bi bi-paperclip me-1"></i>
+                                            หนังสือรับรองคุณวุฒิ_กคศ.pdf
+                                        </div>
 
-                                        <span
-                                            class="badge rounded-pill bg-success-subtle text-success-emphasis align-self-start">
-                                            <i class="bi bi-link-45deg me-1"></i>
-                                            เชื่อมโยง 4 หลักสูตร
-                                        </span>
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-primary-subtle text-primary-emphasis">
+                                                ก.ค.ศ.
+                                            </span>
+                                            <span class="small text-secondary">ศธ 0206.5/987</span>
+                                            <span class="small text-secondary">6 ต.ค. 2569</span>
+                                        </div>
 
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-3"
-                                            data-open-document="d1">
-                                            เปิดรายละเอียด
-                                        </button>
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                ศึกษาศาสตร์
+                                            </span>
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                มนุษยศาสตร์และสังคมศาสตร์
+                                            </span>
+                                        </div>
+
+                                        <div
+                                            class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
+
+                                            <span
+                                                class="badge rounded-3 bg-success-subtle text-success-emphasis align-self-center">
+                                                <i class="bi bi-link-45deg me-1"></i>
+                                                เชื่อมโยง 2 หลักสูตร
+                                            </span>
+
+                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-3"
+                                                data-open-document="d2">
+                                                เปิดรายละเอียด
+                                            </button>
+
+                                        </div>
 
                                     </div>
 
                                 </div>
 
-                            </div>
+                            </article>
+                        </div>
 
-                        </article>
+                        {{-- Document 3: รอเชื่อมโยง --}}
+                        <div class="col">
+                            <article class="card document-card h-100 rounded-3">
+
+                                <div class="card-body d-flex gap-3 p-3">
+
+                                    <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="bi bi-file-earmark-pdf fs-3"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1 overflow-hidden">
+
+                                        <h2 class="h6 fw-bold lh-sm mb-1 text-body">
+                                            หนังสือแจ้งผลการพิจารณาหลักสูตร
+                                        </h2>
+
+                                        <div class="small text-secondary text-truncate"
+                                            title="หนังสือแจ้งผล_รอเชื่อมโยง.pdf">
+                                            <i class="bi bi-paperclip me-1"></i>
+                                            หนังสือแจ้งผล_รอเชื่อมโยง.pdf
+                                        </div>
+
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-secondary-subtle text-secondary-emphasis">
+                                                อื่น ๆ
+                                            </span>
+                                            <span class="small text-secondary">มม 0100/456</span>
+                                            <span class="small text-secondary">21 ก.ย. 2569</span>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                            <span class="badge rounded-3 bg-light text-secondary fw-normal">
+                                                รอเชื่อมโยงหลักสูตร
+                                            </span>
+                                        </div>
+
+                                        <div
+                                            class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
+
+                                            <span
+                                                class="badge rounded-3 bg-warning-subtle text-warning-emphasis align-self-center">
+                                                ยังไม่เชื่อมโยง
+                                            </span>
+
+                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-3"
+                                                data-open-document="d3">
+                                                เปิดรายละเอียด
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+                        </div>
+
                     </div>
-
-                    {{-- Document 2: ก.ค.ศ. --}}
-                    <div class="col">
-                        <article class="card document-card h-100 rounded-3">
-
-                            <div class="card-body d-flex gap-3 p-3">
-
-                                <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
-                                    style="width: 44px; height: 48px;">
-                                    <i class="bi bi-file-earmark-pdf fs-3"></i>
-                                </div>
-
-                                <div class="flex-grow-1 overflow-hidden">
-
-                                    <h2 class="h6 fw-bold lh-sm mb-1 text-body">
-                                        หนังสือรับรองคุณวุฒิและหลักสูตร
-                                    </h2>
-
-                                    <div class="small text-secondary text-truncate" title="หนังสือรับรองคุณวุฒิ_กคศ.pdf">
-                                        <i class="bi bi-paperclip me-1"></i>
-                                        หนังสือรับรองคุณวุฒิ_กคศ.pdf
-                                    </div>
-
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">
-                                            ก.ค.ศ.
-                                        </span>
-                                        <span class="small text-secondary">ศธ 0206.5/987</span>
-                                        <span class="small text-secondary">6 ต.ค. 2569</span>
-                                    </div>
-
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            ศึกษาศาสตร์
-                                        </span>
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            มนุษยศาสตร์และสังคมศาสตร์
-                                        </span>
-                                    </div>
-
-                                    <div
-                                        class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
-
-                                        <span
-                                            class="badge rounded-pill bg-success-subtle text-success-emphasis align-self-start">
-                                            <i class="bi bi-link-45deg me-1"></i>
-                                            เชื่อมโยง 2 หลักสูตร
-                                        </span>
-
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-3"
-                                            data-open-document="d2">
-                                            เปิดรายละเอียด
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-                    </div>
-
-                    {{-- Document 3: รอเชื่อมโยง --}}
-                    <div class="col">
-                        <article class="card document-card h-100 rounded-3">
-
-                            <div class="card-body d-flex gap-3 p-3">
-
-                                <div class="bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
-                                    style="width: 44px; height: 48px;">
-                                    <i class="bi bi-file-earmark-pdf fs-3"></i>
-                                </div>
-
-                                <div class="flex-grow-1 overflow-hidden">
-
-                                    <h2 class="h6 fw-bold lh-sm mb-1 text-body">
-                                        หนังสือแจ้งผลการพิจารณาหลักสูตร
-                                    </h2>
-
-                                    <div class="small text-secondary text-truncate" title="หนังสือแจ้งผล_รอเชื่อมโยง.pdf">
-                                        <i class="bi bi-paperclip me-1"></i>
-                                        หนังสือแจ้งผล_รอเชื่อมโยง.pdf
-                                    </div>
-
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
-                                            อื่น ๆ
-                                        </span>
-                                        <span class="small text-secondary">มม 0100/456</span>
-                                        <span class="small text-secondary">21 ก.ย. 2569</span>
-                                    </div>
-
-                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                                        <span class="badge rounded-pill bg-light text-secondary fw-normal">
-                                            รอเชื่อมโยงหลักสูตร
-                                        </span>
-                                    </div>
-
-                                    <div
-                                        class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-3 pt-2 border-top">
-
-                                        <span
-                                            class="badge rounded-pill bg-warning-subtle text-warning-emphasis align-self-start">
-                                            ยังไม่เชื่อมโยง
-                                        </span>
-
-                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-3"
-                                            data-open-document="d3">
-                                            เปิดรายละเอียด
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-                    </div>
-
                 </div>
+
+
 
             </section>
 
