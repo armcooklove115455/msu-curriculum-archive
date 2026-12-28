@@ -1,9 +1,10 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\Auth\EmailLoginController;
+use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
+use App\Http\Controllers\ValidateDataController;
+use Illuminate\Support\Facades\Route;
 
 // Route::get('/documents', function () {
 //     return view('documents.index');
@@ -38,3 +39,16 @@ Route::get('/auth/email/verify', [EmailLoginController::class, 'verify'])
 
 Route::get('/auth/email/status', [EmailLoginController::class, 'status'])
     ->name('auth.email.status');
+
+// Route::get('/validate_data', function () {
+//     return view('validate_data.index');
+// })->name('validate_data.index');
+
+Route::get('/validate_data', [ValidateDataController::class, 'index'])
+    ->name('validate_data.index');
+
+// Route::patch('/validate_data/{rowIndex}', [ValidateDataController::class, 'update'])
+//     ->name('validate_data.update');
+
+Route::post('/validate_data/resync', [ValidateDataController::class, 'resync'])
+    ->name('validate_data.resync');

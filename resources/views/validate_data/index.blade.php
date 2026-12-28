@@ -1,0 +1,134 @@
+@extends('layouts.workspace')
+
+@section('title', 'ตรวจสอบข้อมูล')
+
+@section('content')
+    <div class="container-fluid px-4 py-4 flex-grow-1 d-flex flex-column overflow-y-auto" style="min-height: 0;">
+
+        <div class="d-flex flex-column gap-3 flex-grow-1" style="min-height: 0;">
+
+            <header
+                class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 flex-shrink-0">
+
+                {{-- Heading section --}}
+                <div class="d-flex flex-column gap-2">
+                    <h1 class="h3 fw-bold mb-0">ตรวจสอบและแก้ไขข้อมูล</h1>
+                    <p class="mb-0" style="color: var(--msu-muted);">
+                        ตรวจหารายการที่น่าสงสัย โดยไม่แก้ไขข้อมูลต้นฉบับอัตโนมัติ
+                    </p>
+                </div>
+            </header>
+
+
+            <section class="card rounded-3 mt-4 flex-shrink-0">
+                <div class="card-body bg-warning bg-opacity-10 border border-warning rounded-3">
+                    <span><strong>การจัดเก็บข้อมูลต้นแบบ</strong> การเพิ่ม แก้ไข และลบหลักสูตรเก็บใน Browser นี้
+                        ไม่ได้เขียนกลับไฟล์ Excel · เมื่อกด “อ่าน Excel ใหม่” ข้อมูลหลักสูตรใน Browser
+                        จะถูกแทนด้วยข้อมูลล่าสุดจาก Excel</span>
+                </div>
+            </section>
+
+            {{-- Summary Card --}}
+            <section>
+                <div class="row row-cols-1  row-cols-xl-5 g-3 ">
+                    <div class="col">
+                        <div class="h-100 rounded-3 border bg-light p-3 shadow-sm">
+                            <div class="h4 fw-bold mb-2">{{ number_format($summary['typo'] ?? 0) }}</div>
+                            <p class="mb-0">คำสะกดผิด / ใช้คำผิด</p>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="h-100 rounded-3 border bg-light p-3 shadow-sm">
+                            <div class="h4 fw-bold mb-2">{{ number_format($summary['missing_url'] ?? 0) }}</div>
+                            <p class="mb-0">download ไม่มี URL</p>
+                        </div>
+                    </div>
+
+                    {{-- button section top --}}
+                    <div class="col pt-5 ms-auto">
+                        <button class="btn btn-msu-secondary fw-semibold rounded-3 px-4 py-2 shadow-sm">
+                            <i class="bi bi-arrow-clockwise"></i> อ่าน Excel ใหม่
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            {{-- Various items --}}
+            <section class="card border shadow rounded-4 flex-grow-1" style="min-height: 0;">
+
+                <div class="card-body bg-white rounded-4">
+
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <strong>รายการที่ควรตรวจสอบ</strong>
+                            <small>เลือกแก้ไขทีละรายการหลังตรวจสอบกับเอกสารหลักฐาน</small>
+                        </div>
+                        <div class="ms-auto">
+                            <form method="GET" action="{{ route('validate_data.index') }}">
+                                <select name="type" id="issueTypeFilter" class="form-select"
+                                    onchange="this.form.submit()">
+                                    <option value="" @selected(($selectedType ?? '') === '' || ($selectedType ?? '') === 'all')>
+                                        ปัญหาทั้งหมด
+                                    </option>
+                                    <option value="1" @selected(($selectedType ?? '') === '1')>
+                                        คำสะกดผิด / ใช้คำผิด
+                                    </option>
+                                    <option value="2" @selected(($selectedType ?? '') === '2')>
+                                        มีข้อความ Dowlond แต่ไม่มีลิงก์
+                                    </option>
+                                </select>
+                            </form>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="list-group list-group-flush">
+                        @forelse ($issues as $issue)
+                            <div
+                                class="list-group-item px-0 py-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                                {{-- ฝั่งซ้าย: ไอคอนเตือน + ชื่อหลักสูตร + รายละเอียดปัญหา --}}
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-10 text-warning flex-shrink-0 mt-1"
+                                        style="width: 36px; height: 36px;">
+                                        {{ $issue['row_number'] }}
+                                    </div>
+
+                                    <div>
+                                        <div class="fw-bold text-dark">
+                                            {{ $issue['curriculum_name'] }}
+                                        </div>
+                                        <div class="small text-muted">
+                                            {{ $issue['message'] }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- ฝั่งขวา: ป้ายหมวดหมู่ + ปุ่มตรวจสอบ --}}
+                                <div class="d-flex align-items-center gap-2 ms-md-auto flex-shrink-0">
+                                    <span class="badge rounded-pill bg-light text-secondary border fw-normal px-3 py-2">
+                                        {{ $issue['label'] }}
+                                    </span>
+
+                                    <button type="button"
+                                        class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-medium">
+                                        ตรวจสอบ
+                                    </button>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="text-center py-5 text-muted">
+                                ไม่พบรายการที่น่าสงสัยในหมวดหมู่นี้
+                            </div>
+                        @endforelse
+                    </div>
+
+                </div>
+            </section>
+
+
+        </div>
+    </div>
+
+@endsection
