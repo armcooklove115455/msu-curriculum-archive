@@ -43,7 +43,7 @@ test('curriculum filter options are built from cached data', function () {
         }
     );
 
-    $response = $this->get(route('curricula.index'));
+    $response = $this->get(route('public.curricula.index'));
 
     $response->assertOk()
         ->assertSee(

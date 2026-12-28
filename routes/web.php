@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::redirect('/', '/curricula')
-    ->name('home');
+Route::get('/', function () {
+    return redirect()->route('public.curricula.index');
+})->name('home');
 
 Route::get('/curricula', [CurriculumController::class, 'publicIndex'])
     ->name('public.curricula.index');

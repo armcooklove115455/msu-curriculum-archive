@@ -1,4 +1,4 @@
-@extends('layouts.workspace')
+@extends($isWorkspace ? 'layouts.workspace' : 'layouts.public')
 
 @section('title', 'คลังเอกสาร')
 
@@ -15,14 +15,20 @@
                 <div class="d-flex flex-column gap-2">
                     <h1 class="h3 fw-bold mb-0">คลังเอกสาร</h1>
                     <p class="mb-0" style="color: var(--msu-muted);">
-                        เอกสาร PDF ที่จัดเก็บไว้ในคลังกลาง และรายการหลักสูตรที่เชื่อมโยง
+                        @if ($isWorkspace)
+                            เอกสาร PDF ที่จัดเก็บไว้ในคลังกลาง และรายการหลักสูตรที่เชื่อมโยง
+                        @else
+                            ค้นหาและเรียกดูเอกสาร PDF พร้อมตรวจสอบหลักสูตรที่เชื่อมโยง
+                        @endif
                     </p>
                 </div>
 
-                <button type="button" class="btn btn-msu-primary fw-semibold rounded-3 px-4 py-2 shadow-sm">
-                    <i class="bi bi-plus-lg me-1"></i>
-                    เพิ่มเอกสารใหม่
-                </button>
+                @if ($isWorkspace)
+                    <button type="button" class="btn btn-msu-primary fw-semibold rounded-3 px-4 py-2 shadow-sm">
+                        <i class="bi bi-plus-lg me-1"></i>
+                        เพิ่มเอกสารใหม่
+                    </button>
+                @endif
 
             </header>
 
@@ -82,7 +88,11 @@
                 </h6>
 
                 <p class="mb-0 small" style="color: var(--msu-muted);">
-                    เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร
+                    @if ($isWorkspace)
+                        เลือกเอกสารเพื่อเปิดอ่านและจัดการหลักสูตร
+                    @else
+                        เลือกเอกสารเพื่อดูรายละเอียดและหลักสูตรที่เชื่อมโยง
+                    @endif
                 </p>
 
             </section>
