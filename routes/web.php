@@ -58,7 +58,7 @@ Route::get('/auth/email/status', [EmailLoginController::class, 'status'])
 
 Route::prefix('workspace')
     ->name('workspace.')
-    ->middleware('auth')
+    ->middleware(['auth', 'active'])
     ->group(function (): void {
 
         Route::get('/', function () {
