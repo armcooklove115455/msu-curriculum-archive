@@ -23,7 +23,7 @@
 
         <div class="p-3" style="border-bottom: 1px solid rgba(255, 255, 255, .12);">
 
-            <a href="{{ route('curricula.index') }}"
+            <a href="{{ route('workspace.curricula.index') }}"
                 class="workspace-sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-white">
 
                 <span class="d-inline-flex align-items-center justify-content-center bg-warning text-dark rounded-circle fw-bold flex-shrink-0"
@@ -61,13 +61,13 @@
         <nav class="d-flex flex-column gap-2 mt-3" aria-label="เมนูหลัก">
 
             {{-- คลังหลักสูตร --}}
-            <a href="{{ route('curricula.index') }}"
+            <a href="{{ route('workspace.curricula.index') }}"
                 @class([
                     'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
-                    'bg-warning text-dark fw-bold' => request()->routeIs('curricula.*'),
-                    'text-white' => !request()->routeIs('curricula.*'),
+                    'bg-warning text-dark fw-bold' => request()->routeIs('workspace.curricula.*'),
+                    'text-white' => !request()->routeIs('workspace.curricula.*'),
                 ])
-                @if (request()->routeIs('curricula.*')) aria-current="page" @endif
+                @if (request()->routeIs('workspace.curricula.*')) aria-current="page" @endif
                 title="คลังหลักสูตร">
 
                 <i class="bi bi-journal-bookmark fs-5" aria-hidden="true"></i>
@@ -76,13 +76,13 @@
             </a>
 
             {{-- คลังเอกสาร --}}
-            <a href="{{ route('documents.index') }}"
+            <a href="{{ route('workspace.documents.index') }}"
                 @class([
                     'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
-                    'bg-warning text-dark fw-bold' => request()->routeIs('documents.*'),
-                    'text-white' => !request()->routeIs('documents.*'),
+                    'bg-warning text-dark fw-bold' => request()->routeIs('workspace.documents.*'),
+                    'text-white' => !request()->routeIs('workspace.documents.*'),
                 ])
-                @if (request()->routeIs('documents.*')) aria-current="page" @endif
+                @if (request()->routeIs('workspace.documents.*')) aria-current="page" @endif
                 title="คลังเอกสาร">
 
                 <i class="bi bi-folder2-open fs-5" aria-hidden="true"></i>

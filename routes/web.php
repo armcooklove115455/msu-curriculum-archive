@@ -1,23 +1,32 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\Auth\EmailLoginController;
+use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
+use Illuminate\Support\Facades\Route;
 
-// Route::get('/documents', function () {
-//     return view('documents.index');
-// })->name('documents.index');
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/', [CurriculumController::class, 'publicIndex'])
+Route::redirect('/', '/curricula')
+    ->name('home');
+
+Route::get('/curricula', [CurriculumController::class, 'publicIndex'])
     ->name('public.curricula.index');
 
-Route::get('/curricula', [CurriculumController::class, 'index'])
-    ->name('curricula.index');
+Route::view('/documents', 'documents.index', [
+    'isWorkspace' => false,
+])->name('public.documents.index');
 
-Route::get('/documents', function () {
-    return view('documents.index');
-})->name('documents.index');
+
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
 
 Route::view('/login', 'auth.login')
     ->name('login');
@@ -38,3 +47,28 @@ Route::get('/auth/email/verify', [EmailLoginController::class, 'verify'])
 
 Route::get('/auth/email/status', [EmailLoginController::class, 'status'])
     ->name('auth.email.status');
+
+
+/*
+|--------------------------------------------------------------------------
+| Workspace Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('workspace')
+    ->name('workspace.')
+    ->middleware('auth')
+    ->group(function (): void {
+
+        Route::get('/', function () {
+            return redirect()->route('workspace.curricula.index');
+        })->name('index');
+
+        Route::get('/curricula', [CurriculumController::class, 'index'])
+            ->name('curricula.index');
+
+        Route::view('/documents', 'documents.index', [
+            'isWorkspace' => true,
+        ])->name('documents.index');
+
+    });
