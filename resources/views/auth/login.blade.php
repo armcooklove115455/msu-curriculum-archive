@@ -163,21 +163,22 @@
 
 
     </main>
-    <script src="assets/js/login.js"></script>
-
     @if (session('email_login_token'))
         <script>
             const checkLoginStatus = async () => {
                 try {
-                    
-                    const response = await fetch("{{ route('auth.email.status') }}", {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    const response = await fetch(
+                        "{{ route('auth.email.status') }}",
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector(
+                                    'meta[name="csrf-token"]'
+                                ).content
+                            }
                         }
-                    });
-
+                    );
 
                     if (!response.ok) {
                         return;
@@ -194,9 +195,13 @@
             };
 
             const timer = setInterval(checkLoginStatus, 2000);
-            setTimeout(() => clearInterval(timer), 15 * 60 * 1000);
-                < />
-    @endif
-</body >
 
-</html >
+            setTimeout(() => {
+                clearInterval(timer);
+            }, 15 * 60 * 1000);
+        </script>
+    @endif
+
+</body>
+
+</html>

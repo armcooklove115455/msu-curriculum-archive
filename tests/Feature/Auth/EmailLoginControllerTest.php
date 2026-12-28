@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Mail\LoginLinkMail;
@@ -280,4 +279,43 @@ test('pending email tokens do not authenticate users', function (): void {
         ]);
 
     $this->assertGuest();
+});
+
+test('confirmation token remains in session when cache lock is unavailable', function (): void {
+    $user = User::factory()->create([
+        'is_active' => true,
+    ]);
+
+    $tokenHash = hash('sha256', Str::random(64));
+
+    Cache::put("email_login:{$tokenHash}", [
+        'status' => 'pending',
+        'user_id' => $user->id,
+        'email' => $user->email,
+    ], now()->addMinutes(15));
+
+    // จำลองว่ามี Request อื่นกำลังถือ Lock อยู่
+    $lock = Cache::lock("email_login_lock:{$tokenHash}", 10);
+
+    expect($lock->get())->toBeTrue();
+
+    try {
+        $this->withSession([
+            'email_login_confirmation' => $tokenHash,
+        ])
+            ->post(route('auth.email.confirm'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('error')
+            ->assertSessionHas('email_login_confirmation', $tokenHash);
+    } finally {
+        $lock->release();
+    }
+
+    $this->assertGuest();
+
+    expect(Cache::get("email_login:{$tokenHash}"))
+        ->toMatchArray([
+            'status' => 'pending',
+            'user_id' => $user->id,
+        ]);
 });

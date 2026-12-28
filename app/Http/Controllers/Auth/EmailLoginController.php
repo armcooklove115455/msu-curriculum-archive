@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Mail\LoginLinkMail;
 use App\Models\User;
-use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -136,26 +135,30 @@ class EmailLoginController extends Controller
 
     public function confirm(Request $request): RedirectResponse
     {
-        $tokenHash = (string) $request->session()->pull(
+        // อ่าน Token โดยยังไม่ลบออกจาก Session
+        $tokenHash = (string) $request->session()->get(
             'email_login_confirmation',
             ''
         );
 
         if (! $this->isTokenHash($tokenHash)) {
+            $request->session()->forget('email_login_confirmation');
+
             return $this->denyVerification();
         }
 
         $cacheKey = $this->cacheKey($tokenHash);
 
-        $confirmed = Cache::lock($this->lockKey($tokenHash), 10)
-            ->get(function () use ($cacheKey): bool {
+        $confirmationResult = Cache::lock($this->lockKey($tokenHash), 10)
+            ->get(function () use ($cacheKey): string {
+
                 $data = Cache::get($cacheKey);
 
                 if (
                     ! is_array($data)
                     || ($data['status'] ?? null) !== 'pending'
                 ) {
-                    return false;
+                    return 'invalid';
                 }
 
                 $user = User::find($data['user_id'] ?? null);
@@ -168,24 +171,38 @@ class EmailLoginController extends Controller
                 ) {
                     Cache::forget($cacheKey);
 
-                    return false;
+                    return 'invalid';
                 }
 
+                // บันทึกสถานะยืนยันอีเมล หากยังไม่เคยยืนยัน
                 if ($user->email_verified_at === null) {
                     $user->forceFill([
                         'email_verified_at' => now(),
                     ])->save();
                 }
 
+                // เปลี่ยน Token จาก pending เป็น verified
                 Cache::put($cacheKey, [
                     'status' => 'verified',
                     'user_id' => $user->id,
                 ], now()->addMinutes(self::VERIFIED_EXPIRES_MINUTES));
 
-                return true;
+                return 'confirmed';
             });
 
-        if (! $confirmed) {
+        // Lock ยังไม่พร้อม ให้เก็บ Token ไว้ใน Session ก่อน
+        if ($confirmationResult === false) {
+            return redirect()->route('login')
+                ->with(
+                    'error',
+                    'ระบบกำลังประมวลผลคำขอ กรุณาเปิดลิงก์จากอีเมลอีกครั้ง'
+                );
+        }
+
+        // เมื่อ Lock ทำงานแล้ว จึงลบ Token ออกจาก Session
+        $request->session()->forget('email_login_confirmation');
+
+        if ($confirmationResult !== 'confirmed') {
             return $this->denyVerification();
         }
 
