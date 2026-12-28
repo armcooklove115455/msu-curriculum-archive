@@ -26,7 +26,6 @@ class ValidateDataController extends Controller
 
         $typeMap = [
             '1' => 'typo',
-            '2' => 'missing_url',
         ];
 
         $filterType = $typeMap[$selectedType] ?? $selectedType;
@@ -43,26 +42,6 @@ class ValidateDataController extends Controller
             'syncedAt' => $snapshot['synced_at'],
         ]);
     }
-
-    // public function update(Request $request, int $rowIndex): RedirectResponse
-    // {
-    //     $validated = $request->validate([
-    //         'field' => ['required', 'string', 'in:faculty,name,degree_level,ocsc_status,otepc_status,note,ocsc_file_id,otepc_file_id'],
-    //         'value' => ['nullable', 'string', 'max:1000'],
-    //     ]);
-
-    //     $snapshot = $this->cacheService->getSnapshot();
-    //     $curricula = $snapshot['curricula'];
-
-    //     if (! isset($curricula[$rowIndex])) {
-    //         return back()->with('error', 'ไม่พบรายการที่ต้องการแก้ไข');
-    //     }
-
-    //     $curricula[$rowIndex][$validated['field']] = $validated['value'] ?? '';
-    //     $this->cacheService->storeSnapshot($curricula);
-
-    //     return back()->with('success', 'แก้ไขข้อมูลในระบบเรียบร้อยแล้ว (ยังไม่กระทบต้นฉบับ Google Sheet)');
-    // }
 
     public function resync(): RedirectResponse
     {

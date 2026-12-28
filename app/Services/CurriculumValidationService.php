@@ -58,6 +58,20 @@ class CurriculumValidationService
         ],
     ];
 
+    /**
+     * ชื่อคอลัมน์ภาษาไทยตามหัวตาราง
+     *
+     * @var array<string, string>
+     */
+    private const FIELD_LABELS = [
+        'faculty' => 'คณะ/หน่วยงาน',
+        'name' => 'หลักสูตร-สาขาวิชา',
+        'degree_level' => 'ระดับปริญญา',
+        'ocsc_status' => 'เอกสาร ก.พ.',
+        'otepc_status' => 'เอกสาร ก.ค.ศ.',
+        'note' => 'หมายเหตุ',
+    ];
+
     public function validateAll(array $curricula): array
     {
         $issues = [];
@@ -85,7 +99,7 @@ class CurriculumValidationService
                         label: 'คำสะกดผิด / ใช้คำผิด',
                         currentValue: $value,
                         suggestedValue: $typoMatch['suggested'],
-                        message: "พบคำผิด \"{$typoMatch['wrong']}\" ควรเปลี่ยนเป็น \"{$typoMatch['correct']}\"",
+                        message: "พบคำผิดคือ \"   {$typoMatch['wrong']}   \" ",
                     );
                 }
             }
@@ -151,49 +165,49 @@ class CurriculumValidationService
         return $matches;
     }
 
-    private function validateDocumentLink(
-        array $row,
-        int $rowIndex,
-        int $rowNumber,
-        mixed $curriculumId,
-        string $curriculumName,
-        string $statusField,
-        string $urlField,
-        array &$issues
-    ): void {
-        $status = (string) ($row[$statusField] ?? '');
-        $url = trim((string) ($row[$urlField] ?? ''));
+    // private function validateDocumentLink(
+    //     array $row,
+    //     int $rowIndex,
+    //     int $rowNumber,
+    //     mixed $curriculumId,
+    //     string $curriculumName,
+    //     string $statusField,
+    //     string $urlField,
+    //     array &$issues
+    // ): void {
+    //     $status = (string) ($row[$statusField] ?? '');
+    //     $url = trim((string) ($row[$urlField] ?? ''));
 
-        if ($status !== '' && preg_match('/down?loa?n?d/i', $status) === 1 && $url === '') {
-            $issues[] = $this->makeIssue(
-                rowIndex: $rowIndex,
-                rowNumber: $rowNumber,
-                curriculumId: $curriculumId,
-                curriculumName: $curriculumName,
-                field: $urlField,
-                type: 'missing_url',
-                label: 'มีข้อความ Download แต่ไม่มีลิงก์',
-                currentValue: $url,
-                suggestedValue: null,
-                message: "ช่อง {$statusField} ระบุว่า \"{$status}\" แต่ไม่พบ URL ใน {$urlField}",
-            );
-        }
+    //     if ($status !== '' && preg_match('/down?loa?n?d/i', $status) === 1 && $url === '') {
+    //         $issues[] = $this->makeIssue(
+    //             rowIndex: $rowIndex,
+    //             rowNumber: $rowNumber,
+    //             curriculumId: $curriculumId,
+    //             curriculumName: $curriculumName,
+    //             field: $urlField,
+    //             type: 'missing_url',
+    //             label: 'มีข้อความ Download แต่ไม่มีลิงก์',
+    //             currentValue: $url,
+    //             suggestedValue: null,
+    //             message: "ช่อง {$statusField} ระบุว่า \"{$status}\" แต่ไม่พบ URL ใน {$urlField}",
+    //         );
+    //     }
 
-        if ($url !== '' && filter_var($url, FILTER_VALIDATE_URL) === false) {
-            $issues[] = $this->makeIssue(
-                rowIndex: $rowIndex,
-                rowNumber: $rowNumber,
-                curriculumId: $curriculumId,
-                curriculumName: $curriculumName,
-                field: $urlField,
-                type: 'invalid_url',
-                label: 'URL ผิดรูปแบบ',
-                currentValue: $url,
-                suggestedValue: null,
-                message: "ลิงก์ \"{$url}\" ไม่ใช่รูปแบบ URL ที่ถูกต้อง",
-            );
-        }
-    }
+    //     if ($url !== '' && filter_var($url, FILTER_VALIDATE_URL) === false) {
+    //         $issues[] = $this->makeIssue(
+    //             rowIndex: $rowIndex,
+    //             rowNumber: $rowNumber,
+    //             curriculumId: $curriculumId,
+    //             curriculumName: $curriculumName,
+    //             field: $urlField,
+    //             type: 'invalid_url',
+    //             label: 'URL ผิดรูปแบบ',
+    //             currentValue: $url,
+    //             suggestedValue: null,
+    //             message: "ลิงก์ \"{$url}\" ไม่ใช่รูปแบบ URL ที่ถูกต้อง",
+    //         );
+    //     }
+    // }
 
     private function makeIssue(
         int $rowIndex,
@@ -213,6 +227,7 @@ class CurriculumValidationService
             'curriculum_id' => $curriculumId,
             'curriculum_name' => $curriculumName,
             'field' => $field,
+            'field_label' => self::FIELD_LABELS[$field] ?? $field,
             'type' => $type,
             'label' => $label,
             'current_value' => $currentValue,

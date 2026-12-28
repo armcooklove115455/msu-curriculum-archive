@@ -38,15 +38,9 @@
                         </div>
                     </div>
 
-                    <div class="col">
-                        <div class="h-100 rounded-3 border bg-light p-3 shadow-sm">
-                            <div class="h4 fw-bold mb-2">{{ number_format($summary['missing_url'] ?? 0) }}</div>
-                            <p class="mb-0">download ไม่มี URL</p>
-                        </div>
-                    </div>
 
                     {{-- button section top --}}
-                    <div class="col pt-5 ms-auto">
+                    <div class="col pt-5 ">
                         <button class="btn btn-msu-secondary fw-semibold rounded-3 px-4 py-2 shadow-sm">
                             <i class="bi bi-arrow-clockwise"></i> อ่าน Excel ใหม่
                         </button>
@@ -56,11 +50,11 @@
             </section>
 
             {{-- Various items --}}
-            <section class="card border shadow rounded-4 flex-grow-1" style="min-height: 0;">
+            <section class="card border shadow rounded-4 flex-grow-1 overflow-hidden" style="min-height: 0;">
 
-                <div class="card-body bg-white rounded-4">
+                <div class="card-body bg-white rounded-4 overflow-auto" style="height : 450px;">
 
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center d-flix">
                         <div>
                             <strong>รายการที่ควรตรวจสอบ</strong>
                             <small>เลือกแก้ไขทีละรายการหลังตรวจสอบกับเอกสารหลักฐาน</small>
@@ -84,23 +78,20 @@
                     </div>
 
                     <hr>
-                    <div class="list-group list-group-flush">
+                    <div class="list-group list-group-flush" id="validateIssuesList">
                         @forelse ($issues as $issue)
-                            <div
+                            <div data-issue-item
                                 class="list-group-item px-0 py-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-                                {{-- ฝั่งซ้าย: ไอคอนเตือน + ชื่อหลักสูตร + รายละเอียดปัญหา --}}
+                                {{-- ฝั่งซ้าย: ลำดับ + ชื่อคอลัมน์ --}}
                                 <div class="d-flex align-items-start gap-3">
                                     <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-10 text-warning flex-shrink-0 mt-1"
                                         style="width: 36px; height: 36px;">
-                                        {{ $issue['row_number'] }}
+                                        {{ $loop->iteration }}
                                     </div>
 
                                     <div>
                                         <div class="fw-bold text-dark">
                                             {{ $issue['curriculum_name'] }}
-                                        </div>
-                                        <div class="small text-muted">
-                                            {{ $issue['message'] }}
                                         </div>
                                     </div>
                                 </div>
@@ -108,11 +99,11 @@
                                 {{-- ฝั่งขวา: ป้ายหมวดหมู่ + ปุ่มตรวจสอบ --}}
                                 <div class="d-flex align-items-center gap-2 ms-md-auto flex-shrink-0">
                                     <span class="badge rounded-pill bg-light text-secondary border fw-normal px-3 py-2">
-                                        {{ $issue['label'] }}
+                                        {{ $issue['message'] }}
                                     </span>
 
                                     <button type="button"
-                                        class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-2 fw-medium">
+                                        class="btn btn-outline-success btn-sm rounded-3 px-3 py-2 fw-medium">
                                         ตรวจสอบ
                                     </button>
                                 </div>
@@ -124,9 +115,50 @@
                         @endforelse
                     </div>
 
+                    {{-- Footer / Pagination --}}
+                    @php
+                        $issueCount = $issues->count();
+                        $totalPages = max(1, (int) ceil($issueCount / 10));
+                    @endphp
+
+                    <div class="card-footer bg-white border-top px-3 py-3 flex-shrink-0">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+
+                            {{-- Results Range --}}
+                            <p class="mb-0 small text-secondary" id="validateRange">
+                                @if ($issueCount > 0)
+                                    แสดง 1–{{ number_format(min($issueCount, 10)) }}
+                                    จาก {{ number_format($issueCount) }} รายการ
+                                @else
+                                    ไม่พบรายการ
+                                @endif
+                            </p>
+
+                            {{-- Pagination --}}
+                            <nav aria-label="Validate Data Pagination"
+                                class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+
+                                <ul class="pagination pagination-sm mb-0 gap-1 msu-pagination" id="validatePagination">
+                                </ul>
+
+                                {{-- Jump to Page --}}
+                                <form id="validatePageJumpForm" class="d-flex align-items-center gap-2">
+                                    <input type="number" name="page" min="1" step="1"
+                                        max="{{ $totalPages }}" class="form-control form-control-sm rounded-3 text-center"
+                                        style="width: 68px; height: 34px;" placeholder="หน้า"
+                                        aria-label="กระโดดไปหน้าที่ระบุ" required>
+
+                                    <span class="small text-nowrap text-secondary">
+                                        / <span id="validatePageCount">{{ number_format($totalPages) }}</span>
+                                    </span>
+                                </form>
+
+                            </nav>
+
+                        </div>
+                    </div>
                 </div>
             </section>
-
 
         </div>
     </div>
