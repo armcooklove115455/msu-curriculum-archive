@@ -46,7 +46,10 @@ Route::get('/auth/email/verify', [EmailLoginController::class, 'verify'])
     ->middleware('signed')
     ->name('auth.email.verify');
 
-Route::get('/auth/email/status', [EmailLoginController::class, 'status'])
+Route::post('/auth/email/confirm', [EmailLoginController::class, 'confirm'])
+    ->name('auth.email.confirm');
+
+Route::post('/auth/email/status', [EmailLoginController::class, 'status'])
     ->name('auth.email.status');
 
 
