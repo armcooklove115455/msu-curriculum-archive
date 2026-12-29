@@ -89,6 +89,17 @@
                 <span data-sidebar-label>ตรวจสอบข้อมูล</span>
             </a>
 
+            <a href="{{ route('admin.user.index') }}" @class([
+                'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                'bg-warning text-dark fw-bold' => request()->routeIs('admin.user.*'),
+                'text-white' => !request()->routeIs('admin.user.*'),
+            ])
+                @if (request()->routeIs('admin.user.*')) aria-current="page" @endif title="จัดการผู้ใช้งาน">
+
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <span data-sidebar-label>จัดการผู้ใช้งาน</span>
+            </a>
+
         </nav>
 
         <div class="mt-auto border-top border-secondary p-3">

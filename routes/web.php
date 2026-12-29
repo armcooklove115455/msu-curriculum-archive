@@ -52,3 +52,15 @@ Route::get('/validate_data', [ValidateDataController::class, 'index'])
 
 Route::post('/validate_data/resync', [ValidateDataController::class, 'resync'])
     ->name('validate_data.resync');
+
+// Route::get('/admin/User', function () {
+//     return view('admin.User.index');
+// })->name('admin.user.index');
+
+use App\Models\User;
+
+Route::get('/admin/User', function () {
+    $users = User::query()->orderBy('id')->get();
+
+    return view('admin.User.index', compact('users'));
+})->name('admin.user.index');
