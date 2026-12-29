@@ -1,29 +1,74 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary shadow">
-    <div class="container-fluid">
-        <div class="navbar-brand d-flex align-items-center gap-2 ps-5">
-            <a class="navbar-brand flex-shrink-0" href="{{ route('public.curricula.index') }}"><img class="brand-logo"
-                    src="{{ Vite::asset('resources/images/Logo MSU CI-02.png') }}"></a>
-            <span class="container-brand-name">
-                <span class="brand-name d-block">ระบบสืบค้นเอกสารรับรองหลักสูตร</span>
-                <span class="brand-sub">มหาวิทยาลัยมหาสารคาม (Mahasarakham University)</span>
+<nav class="navbar navbar-expand-lg public-header bg-white shadow" data-public-header>
+    <div class="container-fluid px-3 px-lg-5">
+
+        {{-- Brand --}}
+        <div class="navbar-brand d-flex align-items-center gap-2 mb-0">
+            <img
+                class="brand-logo flex-shrink-0"
+                src="{{ Vite::asset('resources/images/Logo MSU CI-02.png') }}"
+                alt="มหาวิทยาลัยมหาสารคาม"
+            >
+
+            <span class="brand-copy">
+                <span class="brand-name d-block">
+                    ระบบสืบค้นเอกสารรับรองหลักสูตร
+                </span>
+                <span class="brand-sub">
+                    มหาวิทยาลัยมหาสารคาม (Mahasarakham University)
+                </span>
             </span>
         </div>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+
+        {{-- Mobile Menu Toggle --}}
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#publicNavbarCollapse"
+            aria-controls="publicNavbarCollapse"
+            aria-expanded="false"
+            aria-label="เปิดหรือปิดเมนู"
+        >
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-            <ul class="navbar-nav ms-auto alight-item-end pe-5 gap-3">
-                <a class="nav-link btn btn-white" href="#">
-                    <span><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span>
-                    <span>คลังหลักสูตร</span>
-                </a>
-                <a class="nav-link btn btn-white" href="#">
-                    <span><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
-                    <span>คลังเอกสาร</span>
-                </a>
+
+        {{-- Navigation --}}
+        <div class="collapse navbar-collapse" id="publicNavbarCollapse">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                {{-- Curricula --}}
+                <li class="nav-item">
+                    <a
+                        class="nav-link {{ request()->routeIs('public.curricula.index') ? 'active' : '' }}"
+                        href="{{ route('public.curricula.index') }}"
+                        @if(request()->routeIs('public.curricula.index'))
+                            aria-current="page"
+                        @endif
+                    >
+                        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+                        <span>คลังหลักสูตร</span>
+                    </a>
+                </li>
+
+                {{-- Documents --}}
+                <li class="nav-item">
+                    <a
+                        class="nav-link {{ request()->routeIs('public.documents.index') ? 'active' : '' }}"
+                        href="{{ route('public.documents.index') }}"
+                        @if(request()->routeIs('public.documents.index'))
+                            aria-current="page"
+                        @endif
+                    >
+                        <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                        <span>คลังเอกสาร</span>
+                    </a>
+                </li>
+
             </ul>
         </div>
+
+        {{-- Yellow Accent --}}
+        <div class="header-accent" aria-hidden="true"></div>
+
     </div>
-    <div class="header-accent" aria-hidden="true"></div>
 </nav>
