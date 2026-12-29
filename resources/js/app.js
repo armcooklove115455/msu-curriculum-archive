@@ -12,3 +12,6 @@ import './workspace/sidebar.js';
 
 // Google Drive Picker
 import './workspace/google-drive-picker.js';
+
+// Validate Data Pagination
+import './validate_data/validate-pagination.js';
