@@ -1,5 +1,5 @@
 // Bootstrap
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap';
 
 // Public Header
 import './header/public-header.js';

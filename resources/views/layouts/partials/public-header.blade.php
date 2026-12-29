@@ -39,7 +39,7 @@
                 {{-- Curricula --}}
                 <li class="nav-item">
                     <a
-                        class="nav-link {{ request()->routeIs('public.curricula.index') ? 'active' : '' }}"
+                        class="nav-link py-2 px-3 {{ request()->routeIs('public.curricula.index') ? 'active' : '' }}"
                         href="{{ route('public.curricula.index') }}"
                         @if(request()->routeIs('public.curricula.index'))
                             aria-current="page"
@@ -53,7 +53,7 @@
                 {{-- Documents --}}
                 <li class="nav-item">
                     <a
-                        class="nav-link {{ request()->routeIs('public.documents.index') ? 'active' : '' }}"
+                        class="nav-link py-2 px-3 {{ request()->routeIs('public.documents.index') ? 'active' : '' }}"
                         href="{{ route('public.documents.index') }}"
                         @if(request()->routeIs('public.documents.index'))
                             aria-current="page"
