@@ -13,6 +13,7 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
@@ -20,6 +21,11 @@ return [
         'hosted_domain' => env('GOOGLE_HOSTED_DOMAIN', 'msu.ac.th'),
     ],
 
+    'google_drive' => [
+        'redirect' => env('GOOGLE_DRIVE_REDIRECT_URI'),
+        'picker_api_key' => env('GOOGLE_PICKER_API_KEY'),
+        'project_number' => env('GOOGLE_CLOUD_PROJECT_NUMBER'),
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),

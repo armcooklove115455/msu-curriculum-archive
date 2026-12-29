@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\EmailLoginController;
 use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
+use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,7 +22,6 @@ Route::get('/curricula', [CurriculumController::class, 'publicIndex'])
 Route::view('/documents', 'documents.index', [
     'isWorkspace' => false,
 ])->name('public.documents.index');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -52,7 +52,6 @@ Route::post('/auth/email/confirm', [EmailLoginController::class, 'confirm'])
 Route::post('/auth/email/status', [EmailLoginController::class, 'status'])
     ->name('auth.email.status');
 
-
 /*
 |--------------------------------------------------------------------------
 | Workspace Routes
@@ -75,4 +74,36 @@ Route::prefix('workspace')
             'isWorkspace' => true,
         ])->name('documents.index');
 
+        /*
+        |--------------------------------------------------------------------------
+        | Google Drive Settings Routes
+        |--------------------------------------------------------------------------
+        */
+
+        Route::prefix('settings/google-drive')
+            ->name('settings.google-drive.')
+            ->middleware('can:manage-google-drive')
+            ->group(function (): void {
+
+                Route::get('/', [GoogleDriveConnectionController::class, 'index'])
+                    ->name('index');
+
+                Route::get('/connect', [GoogleDriveConnectionController::class, 'redirect'])
+                    ->name('connect');
+
+                Route::get('/callback', [GoogleDriveConnectionController::class, 'callback'])
+                    ->name('callback');
+
+                Route::delete('/disconnect', [GoogleDriveConnectionController::class, 'disconnect'])
+                    ->name('disconnect');
+
+                Route::get('/picker-token', [GoogleDriveConnectionController::class, 'pickerToken'])
+                    ->name('picker-token');
+
+                Route::put('/folder', [GoogleDriveConnectionController::class, 'saveFolder'])
+                    ->name('folder.update');
+
+                Route::post('/test', [GoogleDriveConnectionController::class, 'test'])
+                    ->name('test');
+            });
     });

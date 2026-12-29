@@ -6,3 +6,6 @@ import './curricula/curricula.js';
 
 // Workspace Sidebar
 import './workspace/sidebar.js';
+
+// Google Drive Picker
+import './workspace/google-drive-picker.js';

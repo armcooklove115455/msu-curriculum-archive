@@ -90,6 +90,23 @@
 
             </a>
 
+            {{-- Google Drive Settings: IT Admin only --}}
+            @can('manage-google-drive')
+                <a href="{{ route('workspace.settings.google-drive.index') }}"
+                    @class([
+                        'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                        'bg-warning text-dark fw-bold' => request()->routeIs('workspace.settings.google-drive.*'),
+                        'text-white' => !request()->routeIs('workspace.settings.google-drive.*'),
+                    ])
+                    @if (request()->routeIs('workspace.settings.google-drive.*')) aria-current="page" @endif
+                    title="ตั้งค่า Google Drive">
+
+                    <i class="bi bi-google fs-5" aria-hidden="true"></i>
+                    <span data-sidebar-label>ตั้งค่า Google Drive</span>
+
+                </a>
+            @endcan
+
         </nav>
 
         <div class="mt-auto border-top border-secondary p-3">
