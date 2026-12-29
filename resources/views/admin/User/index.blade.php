@@ -32,7 +32,7 @@
             {{-- table user data --}}
 
             <section class="flex-grow-1 d-flex flex-column overflow-hidden">
-                <div class="rounded-3 overflow-auto sha-sm border" style="min-height: 500px;">
+                <div class="rounded-3 overflow-auto sha-sm border" style="min-height: 530px;">
                     <table class="table table-striped table-hover mb-0">
                         {{-- header table --}}
                         <thead class="table-dark">
@@ -94,6 +94,7 @@
                                     </td>
                                 </tr>
                             @empty
+                                {{-- No data --}}
                                 <tr>
                                     <td colspan="5" class="text-center py-5">
                                         <div
