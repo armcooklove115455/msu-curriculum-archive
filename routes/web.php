@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\EmailLoginController;
 use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
 use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
+use App\Http\Controllers\ValidateDataController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -105,5 +106,23 @@ Route::prefix('workspace')
 
                 Route::post('/test', [GoogleDriveConnectionController::class, 'test'])
                     ->name('test');
+            });
+
+                /*
+        |--------------------------------------------------------------------------
+        | Validate Data Routes
+        |--------------------------------------------------------------------------
+        */
+
+        Route::prefix('validate-data')
+            ->name('validate-data.')
+            ->group(function (): void {
+
+                Route::get('/', [ValidateDataController::class, 'index'])
+                    ->name('index');
+
+                Route::post('/resync', [ValidateDataController::class, 'resync'])
+                    ->name('resync');
+
             });
     });

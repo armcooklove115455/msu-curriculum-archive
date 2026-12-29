@@ -104,6 +104,25 @@
 
             </a>
 
+            {{-- ตรวจสอบข้อมูล --}}
+            <a
+                href="{{ route('workspace.validate-data.index') }}"
+                @class([
+                    'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                    'bg-warning text-dark fw-bold' => request()->routeIs('workspace.validate-data.*'),
+                    'text-white' => !request()->routeIs('workspace.validate-data.*'),
+                ])
+                @if (request()->routeIs('workspace.validate-data.*'))
+                    aria-current="page"
+                @endif
+                title="ตรวจสอบข้อมูล">
+                <i class="bi bi-clipboard-check fs-5" aria-hidden="true"></i>
+
+                <span data-sidebar-label>
+                    ตรวจสอบข้อมูล
+                </span>
+            </a>
+
             {{-- Google Drive Settings: IT Admin only --}}
             @can('manage-google-drive')
 
