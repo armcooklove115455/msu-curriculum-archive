@@ -8,6 +8,7 @@ use App\Services\GoogleSheetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Throwable;
 
 class ValidateDataController extends Controller
 {
@@ -22,7 +23,7 @@ class ValidateDataController extends Controller
         $snapshot = $this->cacheService->getSnapshot();
         $result = $this->validationService->validateAll($snapshot['curricula']);
 
-        $selectedType = (string) $request->query('type', '');
+        $selectedType = $request->string('type')->toString();
 
         $typeMap = [
             '1' => 'typo',
@@ -45,9 +46,14 @@ class ValidateDataController extends Controller
 
     public function resync(): RedirectResponse
     {
-        $curricula = $this->googleSheetService->getCurricula();
-        $this->cacheService->storeSnapshot($curricula);
+        try {
+            $curricula = $this->googleSheetService->getCurricula();
+            $this->cacheService->storeSnapshot($curricula);
+        } catch (Throwable $e) {
+            return back()->with('error', 'ไม่สามารถซิงค์ข้อมูลได้: '.$e->getMessage());
+        }
 
         return back()->with('success', 'ซิงค์ข้อมูลล่าสุดจาก Google Sheet เรียบร้อยแล้ว');
+
     }
 }
