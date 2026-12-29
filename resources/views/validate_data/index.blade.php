@@ -45,7 +45,7 @@
                             onsubmit="return confirm('ต้องการอ่านข้อมูลล่าสุดจาก Google Sheet ใหม่ใช่หรือไม่?')">
                             @csrf
                             <button type="submit" class="btn btn-msu-secondary fw-semibold rounded-3 px-4 py-2 shadow-sm">
-                                <i class="bi bi-arrow-clockwise"></i> อ่าน Excel ใหม่
+                                <i class="bi bi-arrow-clockwise"></i> อ่านข้อมูลใหม่
                             </button>
                         </form>
                     </div>
