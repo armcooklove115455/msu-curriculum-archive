@@ -30,94 +30,67 @@
             </section>
 
             {{-- table user data --}}
-            <section class="card border shadow-sm rounded-4 overflow-hidden flex-grow-1" style="min-height: 0;">
-                <div class="flex-grow-1 rounded-4 curriculum-table-scroll shadow" style="background-color: #eeeded">
-                    <table class="table table-hover align-middle text-nowrap mb-0 curriculum-table">
-                        {{-- รหัส ID --}}
-                        {{-- ชื่อผู้ใช้ --}}
-                        {{-- บทบาท --}}
-                        {{-- สถานะ --}}
-                        {{-- จัดการ --}}
 
-                        <colgroup>
-                            <col style="width: 10%;">
-                            <col style="width: 30%;">
-                            <col style="width: 20%;">
-                            <col style="width: 20%;">
-                            <col style="width: 20%;">
-
-                        </colgroup>
-
-
-                        <thead class="table-light">
+            <section class="flex-grow-1 d-flex flex-column overflow-hidden">
+                <div class="rounded-3 overflow-auto sha-sm border" style="min-height: 500px;">
+                    <table class="table table-striped table-hover mb-0">
+                        {{-- header table --}}
+                        <thead class="table-dark">
                             <tr>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">รหัส</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">ชื่อผู้ใช้
-                                </th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">บทบาท</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">สถานะ</th>
-                                <th scope="col" class="text-center position-sticky top-0 bg-body-tertiary z-1">จัดการ
-                                </th>
+                                <th>รหัส</th>
+                                <th>ชื่อผู้ใช้</th>
+                                <th>บทบาท</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
                             </tr>
                         </thead>
 
-                        <tbody class="table-light">
+                        {{-- detai user --}}
+                        <tbody>
                             @forelse ($users ?? [] as $user)
                                 <tr>
-                                    {{-- 1. รหัส --}}
-                                    <td scope="row" class="text-center fw-semibold text-secondary">
-                                        {{ $user->id }}
-                                    </td>
-
-                                    {{-- 2. ชื่อผู้ใช้ --}}
+                                    <td>{{ $user->id }}</td>
                                     <td>
-                                        <div class="fw-semibold text-truncate" style="color: var(--msu-ink-2);">
+                                        <div class="fw-bold">
                                             {{ $user->name }}
                                         </div>
-
-                                        <div class="small text-secondary text-truncate">
+                                        <small>
                                             {{ $user->email }}
-                                        </div>
-                                    </td>
+                                        </small>
 
-                                    {{-- 3. บทบาท --}}
+                                    </td>
                                     <td>
                                         @php
                                             $role = $user->role ?? 'user';
                                         @endphp
                                         @if ($role === 'admin')
-                                            <span class="badge rounded-pill text-bg-primary px-3 py-2">ผู้ดูแลระบบ</span>
+                                            <span
+                                                class="badge rounded-pill text-bg-primary mt-2  px-3 py-2">ผู้ดูแลระบบ</span>
                                         @else
                                             <span
-                                                class="badge rounded-pill text-bg-secondary px-3 py-2">ผู้ใช้งานทั่วไป</span>
+                                                class="badge rounded-pill text-bg-secondary mt-2  px-3 py-2">ผู้ใช้งานทั่วไป</span>
                                         @endif
-                                    </td>
 
-                                    {{-- 4. สถานะ --}}
+                                    </td>
                                     <td>
                                         @php
                                             $isActive = $user->is_active ?? true;
                                         @endphp
                                         @if ($isActive)
-                                            <span class="badge rounded-pill text-bg-success px-3 py-2">ใช้งานอยู่</span>
+                                            <span
+                                                class="badge rounded-pill text-bg-success mt-2 px-3 py-2">ใช้งานอยู่</span>
                                         @else
-                                            <span class="badge rounded-pill text-bg-danger px-3 py-2">ระงับการใช้งาน</span>
+                                            <span
+                                                class="badge rounded-pill text-bg-danger mt-2 px-3 py-2">ระงับการใช้งาน</span>
                                         @endif
                                     </td>
-
-                                    {{-- 5. จัดการ --}}
-                                    <td class="text-center">
-                                        <div class="d-inline-flex gap-1">
-                                            <button type="button" class="btn btn-sm btn-msu-secondary rounded-2 px-3 py-2"
-                                                title="แก้ไขข้อมูล" aria-label="แก้ไขข้อมูล">
-                                                <i class="bi bi-pencil"></i>
-                                            </button>
-
-                                            <button type="button" class="btn btn-sm btn-outline-danger rounded-2 px-3 py-2"
-                                                title="ลบผู้ใช้งาน" aria-label="ลบผู้ใช้งาน">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </div>
+                                    <td>
+                                        <button class="btn btn-outline-warning">
+                                            แก้ไข
+                                        </button>
+                                        <button class="btn btn-outline-danger">
+                                            ลบ
+                                        </button>
                                     </td>
                                 </tr>
                             @empty
