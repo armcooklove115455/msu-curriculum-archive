@@ -1,0 +1,14 @@
+*   [33m48d8cd5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/incursion[m[33m)[m merge: preserve User branch history
+[31m|[m[32m\[m  
+[31m|[m * [33m31710d4[m[33m ([m[1;31morigin/User[m[33m)[m Edit size table and comment
+[31m|[m * [33m989fb04[m style(table): refine table layout and visual styling
+[31m|[m * [33mbc7c46a[m Select data user in table
+* [32m|[m [33m08b752b[m[33m ([m[1;31morigin/feat/incursion[m[33m, [m[1;32mbackup/feat-incursion-before-user-merge[m[33m)[m fix(app.jss): add validate pagination js
+* [32m|[m [33mc15d76d[m feat(sidebar): add validate data to sidebar
+* [32m|[m [33m1813f74[m merge: preserve develop validation history
+[33m|[m[32m\[m[32m|[m 
+[33m|[m * [33macb7a17[m[33m ([m[1;31morigin/develop[m[33m)[m edit button reset data
+[33m|[m * [33mc745635[m fix(ui): update card layout and Excel import button
+[33m|[m * [33m3677f66[m add formatted data display in table
+[33m|[m * [33m06cf6cb[m add spelling and duplicate word detection
+* [34m|[m [33m7e4a937[m[33m ([m[1;32mbackup/feat-incursion-before-validation[m[33m)[m feat(login): change login logo

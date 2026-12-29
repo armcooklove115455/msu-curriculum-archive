@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\CurriculumController;
 use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
 use App\Http\Controllers\ValidateDataController;
+use App\Http\Controllers\Workspace\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -74,6 +75,16 @@ Route::prefix('workspace')
         Route::view('/documents', 'documents.index', [
             'isWorkspace' => true,
         ])->name('documents.index');
+
+        Route::prefix('users')
+            ->name('users.')
+            ->middleware('can:manage-users')
+            ->group(function (): void {
+
+                Route::get('/', [UserController::class, 'index'])
+                    ->name('index');
+
+        });
 
         /*
         |--------------------------------------------------------------------------

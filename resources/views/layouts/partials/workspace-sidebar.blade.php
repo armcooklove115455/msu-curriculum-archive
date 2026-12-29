@@ -104,6 +104,28 @@
 
             </a>
 
+            {{-- จัดการผู้ใช้งาน: IT Admin only --}}
+            @can('manage-users')
+                <a
+                    href="{{ route('workspace.users.index') }}"
+                    @class([
+                        'workspace-sidebar-link nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2',
+                        'bg-warning text-dark fw-bold' => request()->routeIs('workspace.users.*'),
+                        'text-white' => !request()->routeIs('workspace.users.*'),
+                    ])
+                    @if (request()->routeIs('workspace.users.*'))
+                        aria-current="page"
+                    @endif
+                    title="จัดการผู้ใช้งาน"
+                >
+                    <i class="bi bi-people fs-5" aria-hidden="true"></i>
+
+                    <span data-sidebar-label>
+                        จัดการผู้ใช้งาน
+                    </span>
+                </a>
+            @endcan
+
             {{-- ตรวจสอบข้อมูล --}}
             <a
                 href="{{ route('workspace.validate-data.index') }}"

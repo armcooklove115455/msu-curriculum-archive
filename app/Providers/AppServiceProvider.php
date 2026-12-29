@@ -25,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
             'manage-google-drive',
             static fn (User $user): bool => $user->isItAdmin(),
         );
+
+        Gate::define(
+            'manage-users',
+            static fn (User $user): bool => $user->isItAdmin(),
+        );
     }
 }
