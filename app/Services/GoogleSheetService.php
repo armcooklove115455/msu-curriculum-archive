@@ -11,7 +11,7 @@ class GoogleSheetService
     public function getCurricula(): array
     {
         $credentialsPath = config(
-            'services.google_service_account.credentials_path'
+            'services.google_sheets.credentials_path'
         );
 
         $spreadsheetId = config('services.google_sheets.spreadsheet_id');
