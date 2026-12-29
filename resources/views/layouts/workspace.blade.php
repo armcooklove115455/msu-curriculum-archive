@@ -15,6 +15,7 @@
             @include('layouts.partials.workspace-sidebar')
 
             <main class="flex-grow-1 d-flex flex-column overflow-hidden" style="min-height: 0; min-width: 0;">
+                @include('layouts.partials.workspace-header')
                 @yield('content')
             </main>
 
