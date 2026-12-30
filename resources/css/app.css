@@ -247,6 +247,23 @@ body {
     white-space: nowrap;
 }
 
+/* Logout Button */
+.workspace-sidebar .workspace-sidebar-logout {
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, .04);
+    color: #e4e3dc;
+    font-size: 14px;
+}
+
+.workspace-sidebar .workspace-sidebar-logout:hover {
+    border-color: rgba(255, 255, 255, .24);
+    background-color: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+
 @media (min-width: 992px) {
     .workspace-sidebar.is-collapsed {
         width: 72px;

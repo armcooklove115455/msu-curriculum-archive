@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\EmailLoginController;
 use App\Http\Controllers\Auth\GoogleLoginController;
+use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CurriculumController;
 use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
 use App\Http\Controllers\ValidateDataController;
@@ -71,6 +72,14 @@ Route::prefix('workspace')
     ->middleware(['auth', 'active'])
     ->group(function (): void {
 
+        // Logout
+        Route::post('/logout', LogoutController::class)
+            ->name('logout');
+
+        Route::get('/', function () {
+            return redirect()->route('workspace.curricula.index');
+        })->name('index');
+
         Route::get('/', function () {
             return redirect()->route('workspace.curricula.index');
         })->name('index');
@@ -91,6 +100,7 @@ Route::prefix('workspace')
                     ->name('index');
 
         });
+        
 
         /*
         |--------------------------------------------------------------------------
