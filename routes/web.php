@@ -80,10 +80,6 @@ Route::prefix('workspace')
             return redirect()->route('workspace.curricula.index');
         })->name('index');
 
-        Route::get('/', function () {
-            return redirect()->route('workspace.curricula.index');
-        })->name('index');
-
         Route::get('/curricula', [CurriculumController::class, 'index'])
             ->name('curricula.index');
 

@@ -44,7 +44,7 @@ class GoogleLoginController extends Controller
                 ->with('error', 'ไม่สามารถเข้าสู่ระบบด้วย Google ได้ กรุณาลองใหม่อีกครั้ง');
         }
 
-        if (!$googleUser instanceof GoogleSocialiteUser) {
+        if (! $googleUser instanceof GoogleSocialiteUser) {
             return $this->denyAccess();
         }
 
@@ -79,9 +79,9 @@ class GoogleLoginController extends Controller
 
         if (
             $googleId === ''
-            || !filter_var($email, FILTER_VALIDATE_EMAIL)
-            || !$emailVerified
-            || !$domainIsAllowed
+            || ! filter_var($email, FILTER_VALIDATE_EMAIL)
+            || ! $emailVerified
+            || ! $domainIsAllowed
         ) {
             return $this->denyAccess();
         }
@@ -92,17 +92,17 @@ class GoogleLoginController extends Controller
             ->first();
 
         // หากยังไม่เคยเชื่อม ให้ค้นหาบัญชีเจ้าหน้าที่จากอีเมล
-        if (!$user) {
+        if (! $user) {
             $user = User::query()
                 ->whereRaw('LOWER(email) = ?', [$email])
                 ->first();
 
-            if (!$user || filled($user->google_id)) {
+            if (! $user || filled($user->google_id)) {
                 return $this->denyAccess();
             }
         }
 
-        if (!$user->isActive()) {
+        if (! $user->isActive()) {
             return $this->denyAccess();
         }
 
