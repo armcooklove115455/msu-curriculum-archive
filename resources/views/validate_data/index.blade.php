@@ -19,6 +19,23 @@
                 </div>
             </header>
 
+            {{-- Sync Status Messages --}}
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show mb-0" role="alert">
+                    {{ session('success') }}
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="ปิด"></button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
+                    {{ session('error') }}
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="ปิด"></button>
+                </div>
+            @endif
+
             {{-- Summary Card --}}
             <section>
                 <div class="row row-cols-1  row-cols-xl-5 g-3 ">
@@ -144,8 +161,8 @@
 
                             {{-- Jump to Page --}}
                             <form id="validatePageJumpForm" class="d-flex align-items-center gap-2">
-                                <input type="number" name="page" min="1" step="1" max="{{ $totalPages }}"
-                                    class="form-control form-control-sm rounded-3 text-center"
+                                <input type="number" name="page" min="1" step="1"
+                                    max="{{ $totalPages }}" class="form-control form-control-sm rounded-3 text-center"
                                     style="width: 68px; height: 34px;" placeholder="หน้า" aria-label="กระโดดไปหน้าที่ระบุ"
                                     required>
 

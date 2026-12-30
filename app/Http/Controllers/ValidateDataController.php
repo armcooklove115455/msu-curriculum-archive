@@ -8,6 +8,7 @@ use App\Services\GoogleSheetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use RuntimeException;
 use Throwable;
 
 class ValidateDataController extends Controller
@@ -47,13 +48,33 @@ class ValidateDataController extends Controller
     public function resync(): RedirectResponse
     {
         try {
+            // อ่านข้อมูลจาก Google Sheets
             $curricula = $this->googleSheetService->getCurricula();
+
+            // ป้องกันข้อมูลว่างเขียนทับ Snapshot เดิม
+            if ($curricula === []) {
+                throw new RuntimeException(
+                    'Google Sheets returned no curriculum rows.'
+                );
+            }
+
+            // บันทึกเมื่อผ่านการตรวจสอบแล้วเท่านั้น
             $this->cacheService->storeSnapshot($curricula);
-        } catch (Throwable $e) {
-            return back()->with('error', 'ไม่สามารถซิงค์ข้อมูลได้: '.$e->getMessage());
+
+        } catch (Throwable $exception) {
+            // บันทึกรายละเอียดข้อผิดพลาดไว้ใน Log
+            report($exception);
+
+            // ไม่เปิดเผยรายละเอียดภายในให้ผู้ใช้งานเห็น
+            return back()->with(
+                'error',
+                'ไม่สามารถซิงค์ข้อมูลจาก Google Sheets ได้ ข้อมูลเดิมยังคงอยู่ กรุณาลองใหม่อีกครั้ง'
+            );
         }
 
-        return back()->with('success', 'ซิงค์ข้อมูลล่าสุดจาก Google Sheet เรียบร้อยแล้ว');
-
+        return back()->with(
+            'success',
+            'ซิงค์ข้อมูลล่าสุดจาก Google Sheets เรียบร้อยแล้ว'
+        );
     }
 }

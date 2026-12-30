@@ -4,8 +4,8 @@ use App\Http\Controllers\Auth\EmailLoginController;
 use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CurriculumController;
-use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
 use App\Http\Controllers\ValidateDataController;
+use App\Http\Controllers\Workspace\GoogleDriveConnectionController;
 use App\Http\Controllers\Workspace\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -99,8 +99,7 @@ Route::prefix('workspace')
                 Route::get('/', [UserController::class, 'index'])
                     ->name('index');
 
-        });
-        
+            });
 
         /*
         |--------------------------------------------------------------------------
@@ -135,7 +134,7 @@ Route::prefix('workspace')
                     ->name('test');
             });
 
-                /*
+        /*
         |--------------------------------------------------------------------------
         | Validate Data Routes
         |--------------------------------------------------------------------------
