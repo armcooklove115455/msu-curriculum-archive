@@ -7,13 +7,13 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-class ProvisionItAdmin extends Command
+class ProvisionStaffCommand extends Command
 {
-    protected $signature = 'users:provision-admin
-                            {email : Email address of the initial IT Administrator}
-                            {name : Display name of the IT Administrator}';
+    protected $signature = 'users:staff
+                            {email : Email address of the Staff}
+                            {name : Display name of the Staff}';
 
-    protected $description = 'Provision the initial IT Administrator account';
+    protected $description = 'Provision a Staff account';
 
     public function handle(): int
     {
@@ -36,36 +36,29 @@ class ProvisionItAdmin extends Command
             return self::FAILURE;
         }
 
-        $existingAdmin = User::query()
-            ->where('role', User::ROLE_IT_ADMIN)
-            ->first();
+        $user = User::query()->firstOrNew([
+            'email' => $email,
+        ]);
 
-        if (
-            $existingAdmin !== null
-            && strcasecmp($existingAdmin->email, $email) !== 0
-        ) {
+        if ($user->exists && $user->isItAdmin()) {
             $this->error(
-                'An IT Administrator already exists. Use user management to add another administrator.'
+                'This email belongs to an IT Administrator. Cannot change the role to Staff.'
             );
 
             return self::FAILURE;
         }
 
-        $user = User::query()->firstOrNew([
-            'email' => $email,
-        ]);
-
         $wasExisting = $user->exists;
 
         $user->name = $name;
-        $user->role = User::ROLE_IT_ADMIN;
+        $user->role = User::ROLE_STAFF;
         $user->is_active = true;
         $user->save();
 
         $this->info(
             $wasExisting
-                ? "Existing user promoted to IT Administrator: {$email}"
-                : "IT Administrator created successfully: {$email}"
+            ? "Existing user updated as Staff: {$email}"
+            : "Staff created successfully: {$email}"
         );
 
         return self::SUCCESS;
