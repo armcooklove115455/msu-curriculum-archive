@@ -14,6 +14,19 @@ return [
     |
     */
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+        'hosted_domain' => env('GOOGLE_HOSTED_DOMAIN', 'msu.ac.th'),
+    ],
+
+    'google_drive' => [
+        'redirect' => env('GOOGLE_DRIVE_REDIRECT_URI'),
+        'picker_api_key' => env('GOOGLE_PICKER_API_KEY'),
+        'project_number' => env('GOOGLE_CLOUD_PROJECT_NUMBER'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
@@ -33,6 +46,12 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    'google_sheets' => [
+        'credentials_path' => storage_path('app/private/google/service-account.json'),
+        'spreadsheet_id' => env('GOOGLE_SHEET_ID'),
+        'sheet_name' => env('GOOGLE_SHEET_NAME', 'ชีต1'),
     ],
 
 ];

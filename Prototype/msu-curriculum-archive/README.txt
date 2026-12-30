@@ -9,7 +9,7 @@
 - assets/js/login.js                 การเข้าสู่ระบบและหน้าจอ Login
 - assets/js/workspace.js             การทำงานของหน้าหลัก การค้นหา และ Workflow
 - assets/js/seed-data.js             ข้อมูลตั้งต้น ใช้เมื่อยังไม่มีไฟล์ Excel
-- server.py                          Local Server และตัวอ่านไฟล์ Excel
+- server.py                            Local Server และตัวอ่านไฟล์ Excel
 - start-local.bat                    เปิดระบบบน Windows
 - data/                              โฟลเดอร์สำหรับวางไฟล์ Excel ต้นฉบับ
 - data/README.txt                    คำแนะนำการเตรียมไฟล์ Excel

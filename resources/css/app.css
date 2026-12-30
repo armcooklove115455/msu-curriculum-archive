@@ -1,12 +1,536 @@
 /* Bootstrap CSS */
-@import 'bootstrap/dist/css/bootstrap.min.css';
+@import "bootstrap/dist/css/bootstrap.min.css";
 
 /* Bootstrap Icons */
-@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import "bootstrap-icons/font/bootstrap-icons.css";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* IBM Plex Sans Thai */
+@import "@fontsource/ibm-plex-sans-thai/400.css";
+@import "@fontsource/ibm-plex-sans-thai/500.css";
+@import "@fontsource/ibm-plex-sans-thai/600.css";
+@import "@fontsource/ibm-plex-sans-thai/700.css";
 
-@theme {
-    --font-sans: 'IBM Plex Sans Thai', Tahoma, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(root) {
+        animation-duration: 180ms;
+    }
+}
+
+:root {
+    --msu-yellow: #ffcf24;
+    --msu-yellow-deep: #e2ad00;
+    --msu-yellow-hover: #f2c01c;
+    --msu-yellow-soft: #fff6d8;
+    --msu-ink: #33332f;
+    --msu-ink-2: #494949;
+    --msu-text: #353535;
+    --msu-text-bold: #5A554D;
+    --msu-muted: #858585;
+    --msu-canvas: #f6f6f3;
+    --msu-border: #e9e8e3;
+
+    --msu-danger: #bd4848;
+    --msu-danger-soft: #fff0ef;
+    --msu-danger-border: #f0d5d3;
+    --msu-danger-border-hover: #e6b7b3;
+    --msu-border-hover: #d8d5ca;
+}
+
+body {
+    background: var(--msu-canvas);
+    color: var(--msu-text);
+    font-family: "IBM Plex Sans Thai", Tahoma, sans-serif;
+}
+
+/* Page Heading */
+.page-heading h1::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: .72em;
+    margin-right: .55em;
+    border-radius: 1px;
+    background: var(--msu-yellow);
+    vertical-align: .02em;
+}
+
+/* ========================================
+   MSU Button Variants
+======================================== */
+
+/* Primary */
+.btn-msu-primary {
+    --bs-btn-color: var(--msu-ink);
+    --bs-btn-bg: var(--msu-yellow);
+    --bs-btn-border-color: var(--msu-yellow);
+
+    --bs-btn-hover-color: var(--msu-ink);
+    --bs-btn-hover-bg: var(--msu-yellow-hover);
+    --bs-btn-hover-border-color: var(--msu-yellow-hover);
+
+    --bs-btn-active-color: var(--msu-ink);
+    --bs-btn-active-bg: var(--msu-yellow-deep);
+    --bs-btn-active-border-color: var(--msu-yellow-deep);
+
+    --bs-btn-disabled-color: var(--msu-ink);
+    --bs-btn-disabled-bg: var(--msu-yellow);
+    --bs-btn-disabled-border-color: var(--msu-yellow);
+
+    --bs-btn-focus-shadow-rgb: 226, 173, 0;
+    --bs-btn-box-shadow: 0 1px 3px rgba(195, 153, 0, 0.08);
+    --bs-btn-active-shadow: none;
+}
+
+/* Secondary */
+.btn-msu-secondary {
+    --bs-btn-color: var(--msu-ink-2);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--msu-border);
+
+    --bs-btn-hover-color: var(--msu-ink-2);
+    --bs-btn-hover-bg: #faf9f4;
+    --bs-btn-hover-border-color: #d8d5ca;
+
+    --bs-btn-active-color: var(--msu-ink-2);
+    --bs-btn-active-bg: #f4f2eb;
+    --bs-btn-active-border-color: #d8d5ca;
+
+    --bs-btn-disabled-color: var(--msu-ink-2);
+    --bs-btn-disabled-bg: #ffffff;
+    --bs-btn-disabled-border-color: var(--msu-border);
+
+    --bs-btn-focus-shadow-rgb: 195, 153, 0;
+    --bs-btn-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --bs-btn-active-shadow: none;
+}
+
+/* Danger */
+.btn-msu-danger {
+    --bs-btn-color: var(--msu-danger);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--msu-danger-border);
+
+    --bs-btn-hover-color: var(--msu-danger);
+    --bs-btn-hover-bg: var(--msu-danger-soft);
+    --bs-btn-hover-border-color: var(--msu-danger-border-hover);
+
+    --bs-btn-active-color: var(--msu-danger);
+    --bs-btn-active-bg: #fce5e3;
+    --bs-btn-active-border-color: var(--msu-danger-border-hover);
+
+    --bs-btn-disabled-color: var(--msu-danger);
+    --bs-btn-disabled-bg: #ffffff;
+    --bs-btn-disabled-border-color: var(--msu-danger-border);
+
+    --bs-btn-focus-shadow-rgb: 189, 72, 72;
+    --bs-btn-box-shadow: 0 1px 3px rgba(189, 72, 72, 0.05);
+    --bs-btn-active-shadow: none;
+}
+
+/* ========================================
+   Document Cards
+======================================== */
+
+.document-card {
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(45, 42, 25, 0.025);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+.document-card:hover {
+    border-color: #d8c36c;
+    box-shadow: 0 6px 18px rgba(45, 42, 25, 0.07);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   Curriculum Table
+======================================== */
+
+.curriculum-table-scroll {
+    min-height: 0;
+}
+
+.curriculum-table {
+    table-layout: fixed;
+    min-width: 1400px;
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    .curriculum-table-scroll {
+        max-height: none;
+    }
+
+    .curriculum-table thead th {
+        position: static !important;
+    }
+}
+
+/* Empty State */
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) .curriculum-table {
+    height: 100%;
+}
+
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) #curriculumEmptyState {
+    height: 100%;
+}
+
+.curriculum-table-scroll:has(#curriculumEmptyState:not([hidden])) #curriculumEmptyState td {
+    height: 100%;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+/* ========================================
+   MSU Pagination
+======================================== */
+
+.msu-pagination {
+    --bs-pagination-color: var(--msu-ink-2);
+    --bs-pagination-bg: #ffffff;
+    --bs-pagination-border-color: var(--msu-border);
+
+    --bs-pagination-hover-color: var(--msu-ink);
+    --bs-pagination-hover-bg: var(--msu-yellow-soft);
+    --bs-pagination-hover-border-color: var(--msu-border-hover);
+
+    --bs-pagination-focus-color: var(--msu-ink);
+    --bs-pagination-focus-bg: var(--msu-yellow-soft);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(226, 173, 0, 0.2);
+
+    --bs-pagination-active-color: var(--msu-ink);
+    --bs-pagination-active-bg: var(--msu-yellow);
+    --bs-pagination-active-border-color: var(--msu-yellow);
+
+    --bs-pagination-disabled-color: #c7c5bc;
+    --bs-pagination-disabled-bg: #ffffff;
+    --bs-pagination-disabled-border-color: var(--msu-border);
+}
+
+.msu-pagination .page-link {
+    min-width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========================================
+   Workspace Sidebar
+======================================== */
+
+.workspace-sidebar {
+    --bs-dark-rgb: 51, 52, 50;
+    --bs-offcanvas-width: 252px;
+
+    width: 252px;
+    flex: 0 0 252px;
+    min-height: 0;
+    transition: width 0.2s ease, flex-basis 0.2s ease;
+}
+
+.workspace-sidebar .offcanvas-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.workspace-sidebar [data-sidebar-label] {
+    white-space: nowrap;
+}
+
+/* Logout Button */
+.workspace-sidebar .workspace-sidebar-logout {
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, .04);
+    color: #e4e3dc;
+    font-size: 14px;
+}
+
+.workspace-sidebar .workspace-sidebar-logout:hover {
+    border-color: rgba(255, 255, 255, .24);
+    background-color: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .workspace-sidebar.is-collapsed {
+        width: 72px;
+        flex-basis: 72px;
+    }
+
+    .workspace-sidebar.is-collapsed [data-sidebar-label] {
+        display: none;
+    }
+
+    .workspace-sidebar.is-collapsed .workspace-sidebar-brand,
+    .workspace-sidebar.is-collapsed .workspace-sidebar-link {
+        justify-content: center;
+    }
+
+    .workspace-sidebar.is-collapsed .workspace-sidebar-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* ========================================
+   Login Page Style
+======================================== */
+
+.bg-left-login {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #ffcc00;
+}
+
+.bg-left-login::before {
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: url("../images/banner-login.png") center / cover no-repeat;
+    filter: blur(4px);
+    content: "";
+}
+
+.login-intro h1 {
+    text-shadow: 3px 3px 1px rgba(0, 0, 0, 0.3);
+}
+
+.login-card-header {
+    isolation: isolate;
+    color: #292300;
+    background: linear-gradient(135deg, #fff9dc 0%, #ffe98a 58%, #f6d447 100%);
+    border-bottom: 1px solid rgba(116, 88, 0, 0.18);
+}
+
+.login-card-header::before,
+.login-card-header::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border: 1px solid rgba(117, 88, 0, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-card-header::before {
+    top: -76px;
+    right: -42px;
+    width: 190px;
+    height: 190px;
+    box-shadow:
+        0 0 0 18px rgba(255, 255, 255, 0.12),
+        0 0 0 38px rgba(255, 255, 255, 0.08);
+}
+
+.login-card-header::after {
+    bottom: -105px;
+    left: -55px;
+    width: 170px;
+    height: 170px;
+    box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.1);
+}
+
+.login-header-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.2;
+    background-image: radial-gradient(#8a6a00 0.7px, transparent 0.7px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(135deg, transparent 15%, #000 100%);
+    pointer-events: none;
+}
+
+.login-header-icon {
+    display: grid;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    color: #fffdf2;
+    background: linear-gradient(145deg, #4d4217, #292510);
+    border-radius: 20px;
+}
+
+.login-header-icon .bi {
+    font-size: 2.5rem;
+}
+
+.google-login-btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.google-login-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.google-login-icon {
+    transition: transform 180ms ease;
+}
+
+.google-login-btn:hover {
+    transform: translateY(-2px);
+    background-color: #bcbcbc;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2) !important;
+}
+
+.google-login-btn:hover .google-login-icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.google-login-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.google-login-btn:focus-visible {
+    outline: 3px solid #e8bd27;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .google-login-btn,
+    .google-login-icon {
+        transition: none;
+    }
+}
+
+/* ========================================
+   Public Header
+======================================== */
+
+.public-header {
+    position: relative;
+    background-color: #ffffff !important;
+    padding-bottom: calc(var(--bs-navbar-padding-y, .5rem) + 5px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025) !important;
+}
+
+.public-header .navbar-brand {
+    min-width: 0;
+    cursor: default;
+}
+
+.public-header .brand-logo {
+    display: block;
+    width: auto;
+    height: 44px;
+    object-fit: contain;
+}
+
+.public-header .brand-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.public-header .brand-name {
+    color: var(--msu-ink);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.public-header .brand-sub {
+    color: var(--msu-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.public-header .navbar-nav {
+    gap: 0.35rem;
+}
+
+.public-header .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 999px;
+    color: var(--msu-ink-2);
+    font-weight: 500;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.public-header .nav-link i {
+    flex: 0 0 auto;
+}
+
+.public-header .nav-link:hover {
+    background-color: var(--msu-yellow-soft);
+    color: var(--msu-ink);
+}
+
+.public-header .nav-link.active {
+    background-color: #ffc010;
+    color: #25272b !important;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(198, 145, 0, 0.2);
+}
+
+.public-header .navbar-toggler {
+    border-color: var(--msu-border);
+}
+
+.public-header .header-accent {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--msu-yellow);
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(105, 79, 0, 0.12);
+}
+
+/* Public Header - Mobile */
+@media (max-width: 991.98px) {
+    .public-header .brand-logo {
+        height: 40px;
+    }
+
+    .public-header .brand-name {
+        font-size: 18px;
+    }
+
+    .public-header .brand-sub {
+        display: none;
+    }
+
+    .public-header .navbar-collapse {
+        padding-top: 0.75rem;
+    }
+
+    .public-header .navbar-nav {
+        align-items: stretch;
+    }
+
+    .public-header .nav-link {
+        width: 100%;
+    }
 }
