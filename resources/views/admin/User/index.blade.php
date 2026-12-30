@@ -61,27 +61,35 @@
                                     </td>
                                     <td>
                                         @php
-                                            $role = $user->role ?? 'user';
+                                            $roleDisplay = match ($user->role) {
+                                                \App\Models\User::ROLE_IT_ADMIN => [
+                                                    'label' => 'ผู้ดูแลระบบ',
+                                                    'class' => 'text-bg-primary',
+                                                ],
+                                                \App\Models\User::ROLE_STAFF => [
+                                                    'label' => 'เจ้าหน้าที่',
+                                                    'class' => 'text-bg-secondary',
+                                                ],
+                                                default => [
+                                                    'label' => 'ไม่ระบุบทบาท',
+                                                    'class' => 'text-bg-light',
+                                                ],
+                                            };
                                         @endphp
-                                        @if ($role === 'admin')
-                                            <span
-                                                class="badge rounded-pill text-bg-primary mt-2  px-3 py-2">ผู้ดูแลระบบ</span>
-                                        @else
-                                            <span
-                                                class="badge rounded-pill text-bg-secondary mt-2  px-3 py-2">ผู้ใช้งานทั่วไป</span>
-                                        @endif
 
+                                        <span class="badge rounded-pill {{ $roleDisplay['class'] }} mt-2 px-3 py-2">
+                                            {{ $roleDisplay['label'] }}
+                                        </span>
                                     </td>
                                     <td>
-                                        @php
-                                            $isActive = $user->is_active ?? true;
-                                        @endphp
-                                        @if ($isActive)
-                                            <span
-                                                class="badge rounded-pill text-bg-success mt-2 px-3 py-2">ใช้งานอยู่</span>
+                                        @if ($user->isActive())
+                                            <span class="badge rounded-pill text-bg-success mt-2 px-3 py-2">
+                                                ใช้งานอยู่
+                                            </span>
                                         @else
-                                            <span
-                                                class="badge rounded-pill text-bg-danger mt-2 px-3 py-2">ระงับการใช้งาน</span>
+                                            <span class="badge rounded-pill text-bg-danger mt-2 px-3 py-2">
+                                                ระงับการใช้งาน
+                                            </span>
                                         @endif
                                     </td>
                                     <td>
@@ -97,8 +105,7 @@
                                 {{-- No data --}}
                                 <tr>
                                     <td colspan="5" class="text-center py-5">
-                                        <div
-                                            class="d-flex flex-column align-items-center justify-content-center gap-2 py-3">
+                                        <div class="d-flex flex-column align-items-center justify-content-center gap-2 py-3">
                                             <div class="fw-bold" style="color: var(--msu-text-bold);">
                                                 ไม่พบข้อมูลผู้ใช้งาน
                                             </div>
