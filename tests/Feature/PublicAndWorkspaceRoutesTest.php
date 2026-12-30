@@ -22,10 +22,10 @@ test('guests are redirected to login from workspace routes', function (string $r
     $this->get(route($routeName))
         ->assertRedirect(route('login'));
 })->with([
-    'workspace home' => 'workspace.index',
-    'workspace curricula' => 'workspace.curricula.index',
-    'workspace documents' => 'workspace.documents.index',
-]);
+            'workspace home' => 'workspace.index',
+            'workspace curricula' => 'workspace.curricula.index',
+            'workspace documents' => 'workspace.documents.index',
+        ]);
 
 test('authenticated users see workspace documents with management controls', function (): void {
     $user = User::factory()->create([
@@ -56,7 +56,18 @@ test('inactive users are logged out from workspace routes', function (string $ro
 
     $this->assertGuest();
 })->with([
-    'workspace home' => 'workspace.index',
-    'workspace curricula' => 'workspace.curricula.index',
-    'workspace documents' => 'workspace.documents.index',
-]);
+            'workspace home' => 'workspace.index',
+            'workspace curricula' => 'workspace.curricula.index',
+            'workspace documents' => 'workspace.documents.index',
+        ]);
+
+test('authenticated users are redirected from login to workspace', function (): void {
+    $user = User::factory()->create([
+        'role' => User::ROLE_STAFF,
+        'is_active' => true,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('login'))
+        ->assertRedirect(route('workspace.curricula.index'));
+});

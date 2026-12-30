@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Login</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -164,33 +165,66 @@
 
     </main>
 
-    @if (session('email_login_token'))
+    @if (session()->has('email_login_token'))
         <script>
-            const checkLoginStatus = async () => {
-                try {
-                    const response = await fetch("{{ route('auth.email.status') }}", {
-                        headers: {
-                            'Accept': 'application/json'
+            (() => {
+                const statusUrl = @json(route('auth.email.status'));
+
+                const csrfToken = document.querySelector(
+                    'meta[name="csrf-token"]'
+                )?.content ?? '';
+
+                let timerId;
+
+                const checkLoginStatus = async () => {
+                    try {
+                        const response = await fetch(statusUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrfToken,
+                            },
+                            credentials: 'same-origin',
+                        });
+
+                        if (!response.ok) {
+                            return;
                         }
-                    });
 
-                    if (!response.ok) {
-                        return;
+                        const data = await response.json();
+
+                        // เข้าสู่ระบบสำเร็จแล้ว
+                        if (data.authenticated && data.redirect) {
+                            window.clearInterval(timerId);
+                            window.location.assign(data.redirect);
+
+                            return;
+                        }
+
+                        // หยุดตรวจสอบเมื่อ Token หมดอายุหรือไม่ถูกต้อง
+                        if (!data.pending) {
+                            window.clearInterval(timerId);
+                        }
+
+                    } catch (error) {
+                        console.error(
+                            'ไม่สามารถตรวจสอบสถานะการเข้าสู่ระบบได้',
+                            error
+                        );
                     }
+                };
 
-                    const data = await response.json();
+                // ตรวจสอบสถานะทุก 2 วินาที
+                timerId = window.setInterval(checkLoginStatus, 2000);
 
-                    if (data.authenticated && data.redirect) {
-                        window.location.href = data.redirect;
-                    }
-                } catch (error) {
-                    console.log(error);
-                    // รอรอบถัดไป
-                }
-            };
+                // หยุดตรวจสอบหลัง 15 นาที
+                window.setTimeout(() => {
+                    window.clearInterval(timerId);
+                }, 15 * 60 * 1000);
 
-            const timer = setInterval(checkLoginStatus, 2000);
-            setTimeout(() => clearInterval(timer), 15 * 60 * 1000); < script
+                // ตรวจสอบทันทีเมื่อเปิดหน้า Login
+                checkLoginStatus();
+            })();
         </script>
     @endif
 

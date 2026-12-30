@@ -31,8 +31,14 @@ Route::view('/documents', 'documents.index', [
 |--------------------------------------------------------------------------
 */
 
-Route::view('/login', 'auth.login')
-    ->name('login');
+Route::get('/login', function () {
+    // ผู้ใช้ที่เข้าสู่ระบบแล้วให้ไป Workspace
+    if (auth()->check()) {
+        return redirect()->route('workspace.curricula.index');
+    }
+
+    return view('auth.login');
+})->name('login');
 
 Route::get('/auth/google/redirect', [GoogleLoginController::class, 'redirect'])
     ->name('google.redirect');
